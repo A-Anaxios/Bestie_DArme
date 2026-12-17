@@ -18,6 +18,8 @@ permissions:
 
 env:
   PROJECT_PATH: Prototype_v27/Bestie_DArme_v27_Offline_Arena
+  UNITY_EMAIL: ${{ secrets.UNITY_EMAIL || secrets.UNITY_MAIL }}
+  UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
 
 jobs:
   build:
@@ -27,6 +29,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Attiva licenza Unity Personal
+        uses: game-ci/unity-activate@v3.0.0-beta.1
 
       - name: Libera spazio sul runner
         uses: jlumbroso/free-disk-space@v1.3.1
@@ -49,10 +54,6 @@ jobs:
 
       - name: Build Android (APK)
         uses: game-ci/unity-builder@v4
-        env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
-          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL || secrets.UNITY_MAIL }}
-          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         with:
           projectPath: ${{ env.PROJECT_PATH }}
           targetPlatform: Android
@@ -60,6 +61,7 @@ jobs:
           buildMethod: BestieBuild.BuildAndroid
           buildName: Bestie_DArme
           versioning: None
+          skipActivation: true
 
       - name: Carica APK come Artifact
         uses: actions/upload-artifact@v4
