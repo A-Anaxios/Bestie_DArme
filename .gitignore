@@ -1,0 +1,27 @@
+# Unity (progetto in Prototype_v27/*)
+Prototype_v27/*/[Ll]ibrary/
+Prototype_v27/*/[Tt]emp/
+Prototype_v27/*/[Oo]bj/
+Prototype_v27/*/[Bb]uild/
+Prototype_v27/*/[Bb]uilds/
+Prototype_v27/*/[Ll]ogs/
+Prototype_v27/*/[Uu]ser[Ss]ettings/
+Prototype_v27/*/MemoryCaptures/
+
+# Output della pipeline CI
+/build/
+
+# File generati dagli IDE
+*.csproj
+*.sln
+*.suo
+*.user
+.vs/
+.idea/
+.vscode/
+
+# Build e sistema
+*.apk
+*.aab
+.DS_Store
+Thumbs.db
