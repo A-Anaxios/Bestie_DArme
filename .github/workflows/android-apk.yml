@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: read
+  contents: write   # serve per pubblicare l'APK come Release
 
 env:
   PROJECT_PATH: Prototype_v28/Bestie_DArme_v28_Offline_Arena
@@ -112,6 +112,21 @@ jobs:
           path: build/Android/*.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Pubblica APK come Release (download diretto)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="build-v28-${{ github.run_number }}"
+          gh release create "$TAG" build/Android/*.apk \
+            --target "$GITHUB_SHA" \
+            --prerelease \
+            --title "Bestie D'Arme v28 - build ${{ github.run_number }}" \
+            --notes "APK Android generato da GitHub Actions (commit ${GITHUB_SHA::7}). Scaricare il file .apk e aprirlo per installarlo. Se e' gia' installata un'altra versione, disinstallarla prima: ogni build ha una firma di debug diversa."
+          {
+            echo "### APK scaricabile"
+            echo "https://github.com/${{ github.repository }}/releases/tag/$TAG"
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Carica log di build (se fallisce)
         if: failure()
