@@ -25,3 +25,4 @@ Prototype_v27/*/MemoryCaptures/
 *.aab
 .DS_Store
 Thumbs.db
+build.log
