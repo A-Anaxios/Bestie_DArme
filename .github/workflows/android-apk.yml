@@ -18,6 +18,9 @@ permissions:
 
 env:
   PROJECT_PATH: Prototype_v27/Bestie_DArme_v27_Offline_Arena
+  GAMECI_CLI_TAG: v0.1.83
+  # Segreti richiesti (Settings > Secrets and variables > Actions):
+  #   UNITY_EMAIL (o UNITY_MAIL) e UNITY_PASSWORD. GitHub li maschera nei log come ***.
   UNITY_EMAIL: ${{ secrets.UNITY_EMAIL || secrets.UNITY_MAIL }}
   UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
 
@@ -25,10 +28,18 @@ jobs:
   build:
     name: Build APK Android
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Verifica segreti Unity (senza stamparli)
+        run: |
+          if [ -z "$UNITY_EMAIL" ] || [ -z "$UNITY_PASSWORD" ]; then
+            echo "::error::Segreti mancanti: servono UNITY_EMAIL (o UNITY_MAIL) e UNITY_PASSWORD."
+            exit 1
+          fi
+          echo "Segreti Unity presenti."
 
       - name: Libera spazio sul runner
         uses: jlumbroso/free-disk-space@v1.3.1
@@ -49,28 +60,64 @@ jobs:
           restore-keys: |
             Library-Android-
 
-      - name: Attiva licenza e compila APK (game-ci CLI)
+      - name: Info runner
         run: |
+          df -h / | tail -1
+          echo "CPU: $(nproc)"
+          free -m | sed -n 2p
+          date -u
+
+      - name: Attiva licenza e compila APK (game-ci CLI)
+        shell: bash
+        timeout-minutes: 100
+        run: |
+          START=$(date +%s)
           mkdir -p "$RUNNER_TEMP/gameci"
-          curl -fsSL https://github.com/game-ci/cli/releases/latest/download/game-ci-linux-x64.tar.gz | tar xz -C "$RUNNER_TEMP/gameci"
+          curl -fsSL "https://github.com/game-ci/cli/releases/download/${GAMECI_CLI_TAG}/game-ci-linux-x64.tar.gz" | tar xz -C "$RUNNER_TEMP/gameci"
           cd "$GITHUB_WORKSPACE"
           "$RUNNER_TEMP/gameci/game-ci" build "$PROJECT_PATH" \
             --targetPlatform Android \
             --androidExportType androidPackage \
             --buildMethod BestieBuild.BuildAndroid \
             --buildName Bestie_DArme \
-            --versioningStrategy None
+            --versioningStrategy None 2>&1 | tee build.log
+          echo "Durata build: $(( $(date +%s) - START )) s" | tee -a build.log
 
-      - name: Mostra file generati
+      - name: Verifica APK
+        run: |
+          ls -la build/Android || true
+          APK=$(ls build/Android/*.apk 2>/dev/null | head -1)
+          if [ -z "$APK" ] || [ ! -s "$APK" ]; then
+            echo "::error::APK non trovato in build/Android"
+            exit 1
+          fi
+          ls -la "$APK"
+          unzip -l "$APK" | grep -E "AndroidManifest.xml|lib/arm64-v8a/libil2cpp.so|lib/arm64-v8a/libunity.so" || { echo "::error::APK incompleto (mancano manifest o librerie ARM64)"; exit 1; }
+
+      - name: Riepilogo diagnostico
         if: always()
         run: |
-          find build -type f 2>/dev/null | head -20 || true
-          find "$PROJECT_PATH" -maxdepth 2 -name '*.apk' 2>/dev/null | head || true
+          {
+            echo "### Diagnostica build Android"
+            echo '```'
+            grep -E "\[BestieBuild\]|error CS|Exception|Durata build" build.log 2>/dev/null | tail -30 || true
+            grep "variants ready" build.log 2>/dev/null | tail -1 || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Carica APK come Artifact
         uses: actions/upload-artifact@v4
         with:
           name: Bestie-DArme-Android-APK
-          path: build/Android
+          path: build/Android/*.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Carica log di build (se fallisce)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
+          if-no-files-found: ignore
+          retention-days: 7
