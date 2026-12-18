@@ -14,13 +14,15 @@ using UnityEngine.Rendering;
 public static class BestieBuild
 {
     private const string ScenePath = "Assets/BestieV27_OfflineArena.unity";
+    private const string GeneratedDir = "Assets/BestieGenerated";
 
     public static void BuildAndroid()
     {
         try
         {
+            Log("Preparazione build Android");
             EnsureScene();
-            EnsureStandardShaderIncluded();
+            PreloadStandardShader();
             ConfigureAndroid();
 
             string apkPath = GetArg("-customBuildPath") ?? "build/Android/Bestie_DArme.apk";
@@ -41,9 +43,14 @@ public static class BestieBuild
                 options = BuildOptions.None
             };
 
+            Log("Avvio BuildPipeline -> " + apkPath);
             BuildReport report = BuildPipeline.BuildPlayer(options);
-            Debug.Log("[BestieBuild] Risultato: " + report.summary.result + " - " + apkPath);
-            if (report.summary.result != BuildResult.Succeeded) EditorApplication.Exit(1);
+            BuildSummary summary = report.summary;
+            Log("Risultato: " + summary.result + " | durata " + summary.totalTime + " | errori " + summary.totalErrors + " | avvisi " + summary.totalWarnings);
+            if (summary.result == BuildResult.Succeeded)
+                Log("APK pronto: " + apkPath + " (" + new FileInfo(apkPath).Length + " byte)");
+            else
+                EditorApplication.Exit(1);
         }
         catch (Exception e)
         {
@@ -63,29 +70,45 @@ public static class BestieBuild
         }
         EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
         AssetDatabase.SaveAssets();
-        Debug.Log("[BestieBuild] Scena creata e aggiunta alla build: " + ScenePath);
+        Log("Scena creata e aggiunta alla build: " + ScenePath);
     }
 
-    // Il codice usa Shader.Find("Standard"): senza questo lo shader puo' essere escluso dall'APK.
-    private static void EnsureStandardShaderIncluded()
+    // Il codice usa Shader.Find("Standard"). Aggiungerlo agli "Always Included Shaders" faceva compilare
+    // ~20.000 varianti (oltre 50 minuti). Qui lo includiamo tramite due materiali precaricati: Unity
+    // compila solo le varianti usate da questi materiali (normale e con emissione per le torce).
+    private static void PreloadStandardShader()
     {
         try
         {
-            var gs = AssetDatabase.LoadAssetAtPath<GraphicsSettings>("ProjectSettings/GraphicsSettings.asset");
             Shader shader = Shader.Find("Standard");
-            if (gs == null || shader == null) { Debug.LogWarning("[BestieBuild] Impossibile aggiungere lo shader Standard."); return; }
-            var so = new SerializedObject(gs);
-            SerializedProperty list = so.FindProperty("m_AlwaysIncludedShaders");
-            if (list == null) return;
-            for (int i = 0; i < list.arraySize; i++)
-                if (list.GetArrayElementAtIndex(i).objectReferenceValue == shader) return;
-            list.arraySize++;
-            list.GetArrayElementAtIndex(list.arraySize - 1).objectReferenceValue = shader;
-            so.ApplyModifiedProperties();
+            if (shader == null) { Debug.LogWarning("[BestieBuild] Shader Standard non trovato."); return; }
+            if (!AssetDatabase.IsValidFolder(GeneratedDir)) AssetDatabase.CreateFolder("Assets", "BestieGenerated");
+
+            Material plain = CreateMaterial("BestiePlain", shader, false);
+            Material glow = CreateMaterial("BestieGlow", shader, true);
+
+            var assets = PlayerSettings.GetPreloadedAssets().Where(a => a != null).ToList();
+            assets.Add(plain);
+            assets.Add(glow);
+            PlayerSettings.SetPreloadedAssets(assets.ToArray());
             AssetDatabase.SaveAssets();
-            Debug.Log("[BestieBuild] Shader Standard aggiunto agli Always Included Shaders.");
+            Log("Shader Standard incluso tramite materiali precaricati.");
         }
         catch (Exception e) { Debug.LogWarning("[BestieBuild] Shader: " + e.Message); }
+    }
+
+    private static Material CreateMaterial(string name, Shader shader, bool emission)
+    {
+        string path = GeneratedDir + "/" + name + ".mat";
+        var m = new Material(shader);
+        m.color = new Color(0.5f, 0.5f, 0.5f);
+        if (emission)
+        {
+            m.EnableKeyword("_EMISSION");
+            m.SetColor("_EmissionColor", new Color(1f, 0.22f, 0.03f));
+        }
+        AssetDatabase.CreateAsset(m, path);
+        return AssetDatabase.LoadAssetAtPath<Material>(path);
     }
 
     // Impostazioni Android esplicite: il file ProjectSettings.asset del pacchetto e' minimale
@@ -100,8 +123,17 @@ public static class BestieBuild
         PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel23;
         PlayerSettings.defaultInterfaceOrientation = UIOrientation.LandscapeLeft;
         PlayerSettings.Android.bundleVersionCode = 1;
+        // Solo OpenGL ES 3: dimezza le varianti di shader da compilare e funziona su tutti i telefoni recenti.
+        PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android, false);
+        PlayerSettings.SetGraphicsAPIs(BuildTarget.Android, new[] { GraphicsDeviceType.OpenGLES3 });
         EditorUserBuildSettings.buildAppBundle = false;
         AssetDatabase.SaveAssets();
+        Log("Android: IL2CPP, ARM64, GLES3, minSdk 23, landscape");
+    }
+
+    private static void Log(string message)
+    {
+        Debug.Log("[BestieBuild] " + message);
     }
 
     private static string GetArg(string name)

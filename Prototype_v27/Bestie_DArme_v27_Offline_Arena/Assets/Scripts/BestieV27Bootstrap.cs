@@ -62,7 +62,7 @@ public class BestieV27Game : MonoBehaviour
             Vector3 pos = new Vector3(i % 2 == 0 ? -10 : 10, 0, i < 2 ? -8 : 8);
             BestieV27Factory.Cube("Torch brazier", pos + Vector3.up * 1.3f, new Vector3(0.45f, 2.6f, 0.45f), new Color(0.32f, 0.2f, 0.12f));
             var flame = GameObject.CreatePrimitive(PrimitiveType.Sphere); flame.name = "Warm torchlight"; flame.transform.position = pos + Vector3.up * 2.8f; flame.transform.localScale = Vector3.one * 0.45f;
-            var m = new Material(Shader.Find("Standard")); m.color = new Color(1f, 0.43f, 0.08f); m.EnableKeyword("_EMISSION"); m.SetColor("_EmissionColor", new Color(1f, 0.22f, 0.03f) * 2f); flame.GetComponent<Renderer>().material = m;
+            var m = new Material(BestieV27Factory.FindLitShader()); m.color = new Color(1f, 0.43f, 0.08f); if (m.HasProperty("_EmissionColor")) { m.EnableKeyword("_EMISSION"); m.SetColor("_EmissionColor", new Color(1f, 0.22f, 0.03f) * 2f); } flame.GetComponent<Renderer>().material = m;
             var point = flame.AddComponent<Light>(); point.type = LightType.Point; point.range = 7; point.intensity = 2.1f; point.color = new Color(1f, 0.38f, 0.1f);
         }
     }
