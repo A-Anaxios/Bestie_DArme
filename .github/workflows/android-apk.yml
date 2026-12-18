@@ -18,6 +18,8 @@ permissions:
 
 env:
   PROJECT_PATH: Prototype_v27/Bestie_DArme_v27_Offline_Arena
+  UNITY_EMAIL: ${{ secrets.UNITY_EMAIL || secrets.UNITY_MAIL }}
+  UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
 
 jobs:
   build:
@@ -47,19 +49,23 @@ jobs:
           restore-keys: |
             Library-Android-
 
-      - name: Build Android (APK)
-        uses: game-ci/unity-builder@v4
-        env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
-          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL || secrets.UNITY_MAIL }}
-          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
-        with:
-          projectPath: ${{ env.PROJECT_PATH }}
-          targetPlatform: Android
-          androidExportType: androidPackage
-          buildMethod: BestieBuild.BuildAndroid
-          buildName: Bestie_DArme
-          versioning: None
+      - name: Attiva licenza e compila APK (game-ci CLI)
+        run: |
+          mkdir -p "$RUNNER_TEMP/gameci"
+          curl -fsSL https://github.com/game-ci/cli/releases/latest/download/game-ci-linux-x64.tar.gz | tar xz -C "$RUNNER_TEMP/gameci"
+          cd "$GITHUB_WORKSPACE"
+          "$RUNNER_TEMP/gameci/game-ci" build "$PROJECT_PATH" \
+            --targetPlatform Android \
+            --androidExportType androidPackage \
+            --buildMethod BestieBuild.BuildAndroid \
+            --buildName Bestie_DArme \
+            --versioningStrategy None
+
+      - name: Mostra file generati
+        if: always()
+        run: |
+          find build -type f 2>/dev/null | head -20 || true
+          find "$PROJECT_PATH" -maxdepth 2 -name '*.apk' 2>/dev/null | head || true
 
       - name: Carica APK come Artifact
         uses: actions/upload-artifact@v4
