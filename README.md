@@ -27,6 +27,7 @@ Prototipo offline Android: Fortezza del Re, Orso giocabile, joystick touch, atta
 
 ## Struttura importata
 - `Prototype_v27/`: sorgenti del prototipo offline v27.
+- `Prototype_v28/`: v28 = v27 + feedback di combattimento (barre della vita e flash al colpo).
 - `Development_Packages/`: pacchetti ZIP delle tappe v01-v27, conservati separatamente per evitare conflitti tra versioni.
 - `Documentation/`: roadmap, architettura e roster.
 

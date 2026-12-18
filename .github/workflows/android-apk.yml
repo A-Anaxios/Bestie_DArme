@@ -17,7 +17,7 @@ permissions:
   contents: read
 
 env:
-  PROJECT_PATH: Prototype_v27/Bestie_DArme_v27_Offline_Arena
+  PROJECT_PATH: Prototype_v28/Bestie_DArme_v28_Offline_Arena
   GAMECI_CLI_TAG: v0.1.83
   # Segreti richiesti (Settings > Secrets and variables > Actions):
   #   UNITY_EMAIL (o UNITY_MAIL) e UNITY_PASSWORD. GitHub li maschera nei log come ***.
@@ -79,7 +79,7 @@ jobs:
             --targetPlatform Android \
             --androidExportType androidPackage \
             --buildMethod BestieBuild.BuildAndroid \
-            --buildName Bestie_DArme \
+            --buildName Bestie_DArme_v28 \
             --versioningStrategy None 2>&1 | tee build.log
           echo "Durata build: $(( $(date +%s) - START )) s" | tee -a build.log
 
@@ -108,7 +108,7 @@ jobs:
       - name: Carica APK come Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Bestie-DArme-Android-APK
+          name: Bestie-DArme-v28-Android-APK
           path: build/Android/*.apk
           if-no-files-found: error
           retention-days: 14
