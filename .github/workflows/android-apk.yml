@@ -58,7 +58,7 @@ jobs:
             --androidExportType androidPackage \
             --buildMethod BestieBuild.BuildAndroid \
             --buildName Bestie_DArme \
-            --versioning None
+            --versioningStrategy None
 
       - name: Mostra file generati
         if: always()
