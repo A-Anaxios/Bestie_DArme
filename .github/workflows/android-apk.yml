@@ -30,13 +30,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Attiva licenza Unity Personal
-        run: |
-          mkdir -p "$RUNNER_TEMP/gameci"
-          curl -fsSL https://github.com/game-ci/cli/releases/latest/download/game-ci-linux-x64.tar.gz | tar xz -C "$RUNNER_TEMP/gameci"
-          ls -la "$RUNNER_TEMP/gameci"
-          "$RUNNER_TEMP/gameci/game-ci" activate "$GITHUB_WORKSPACE/$PROJECT_PATH"
-
       - name: Libera spazio sul runner
         uses: jlumbroso/free-disk-space@v1.3.1
         with:
@@ -56,16 +49,22 @@ jobs:
           restore-keys: |
             Library-Android-
 
-      - name: Build Android (APK)
-        uses: game-ci/unity-builder@v4
-        with:
-          projectPath: ${{ env.PROJECT_PATH }}
-          targetPlatform: Android
-          androidExportType: androidPackage
-          buildMethod: BestieBuild.BuildAndroid
-          buildName: Bestie_DArme
-          versioning: None
-          skipActivation: true
+      - name: Attiva licenza e compila APK (game-ci CLI)
+        run: |
+          mkdir -p "$RUNNER_TEMP/gameci"
+          curl -fsSL https://github.com/game-ci/cli/releases/latest/download/game-ci-linux-x64.tar.gz | tar xz -C "$RUNNER_TEMP/gameci"
+          "$RUNNER_TEMP/gameci/game-ci" build "$GITHUB_WORKSPACE/$PROJECT_PATH" \
+            --targetPlatform Android \
+            --androidExportType androidPackage \
+            --buildMethod BestieBuild.BuildAndroid \
+            --buildName Bestie_DArme \
+            --versioning None
+
+      - name: Mostra file generati
+        if: always()
+        run: |
+          find build -type f 2>/dev/null | head -20 || true
+          find "$PROJECT_PATH" -maxdepth 2 -name '*.apk' 2>/dev/null | head || true
 
       - name: Carica APK come Artifact
         uses: actions/upload-artifact@v4
