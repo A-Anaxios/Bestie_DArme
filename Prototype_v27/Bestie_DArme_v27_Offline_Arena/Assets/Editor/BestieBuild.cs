@@ -3,6 +3,7 @@ using System;
 using System.IO;
 using System.Linq;
 using UnityEditor;
+using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -22,10 +23,13 @@ public static class BestieBuild
             EnsureStandardShaderIncluded();
             ConfigureAndroid();
 
-            string outDir = GetArg("-customBuildPath") ?? "build/Android";
-            string name = GetArg("-customBuildName") ?? "Bestie_DArme";
-            Directory.CreateDirectory(outDir);
-            string apkPath = Path.Combine(outDir, name + ".apk");
+            string apkPath = GetArg("-customBuildPath") ?? "build/Android/Bestie_DArme.apk";
+            if (!apkPath.EndsWith(".apk", StringComparison.OrdinalIgnoreCase))
+            {
+                string name = GetArg("-customBuildName") ?? "Bestie_DArme";
+                apkPath = Path.Combine(apkPath, name + ".apk");
+            }
+            Directory.CreateDirectory(Path.GetDirectoryName(apkPath));
 
             string[] scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
             var options = new BuildPlayerOptions
@@ -84,10 +88,20 @@ public static class BestieBuild
         catch (Exception e) { Debug.LogWarning("[BestieBuild] Shader: " + e.Message); }
     }
 
+    // Impostazioni Android esplicite: il file ProjectSettings.asset del pacchetto e' minimale
+    // e Unity non ne legge tutti i valori, quindi li fissiamo qui.
     private static void ConfigureAndroid()
     {
-        EditorUserBuildSettings.buildAppBundle = false;
+        PlayerSettings.companyName = "Bestie D'Arme Studio";
+        PlayerSettings.productName = "Bestie D'Arme - Offline Arena";
+        PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, "com.bestiedarme.offlinearena");
+        PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
         PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
+        PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel23;
+        PlayerSettings.defaultInterfaceOrientation = UIOrientation.LandscapeLeft;
+        PlayerSettings.Android.bundleVersionCode = 1;
+        EditorUserBuildSettings.buildAppBundle = false;
+        AssetDatabase.SaveAssets();
     }
 
     private static string GetArg(string name)
