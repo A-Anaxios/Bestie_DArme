@@ -6,9 +6,16 @@ public static class BestieV27Factory
     {
         var o = GameObject.CreatePrimitive(PrimitiveType.Cube); o.name = name; o.transform.position = pos; o.transform.localScale = scale; Paint(o, color); return o;
     }
+    // Cerca uno shader illuminato disponibile nella build (Standard, poi alternative di riserva).
+    public static Shader FindLitShader()
+    {
+        string[] names = { "Standard", "Legacy Shaders/Diffuse", "Universal Render Pipeline/Lit", "Sprites/Default" };
+        foreach (string n in names) { Shader s = Shader.Find(n); if (s != null) return s; }
+        return null;
+    }
     public static void Paint(GameObject o, Color color)
     {
-        var shader = Shader.Find("Standard"); if (shader == null) shader = Shader.Find("Universal Render Pipeline/Lit");
+        var shader = FindLitShader();
         var m = new Material(shader); m.color = color; o.GetComponent<Renderer>().material = m;
     }
     public static GameObject CreateHero(string name, Vector3 pos, Color color, bool player)
