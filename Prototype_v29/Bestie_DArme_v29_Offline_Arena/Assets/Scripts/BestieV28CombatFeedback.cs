@@ -23,6 +23,8 @@ public class BestieV28CombatFeedback : MonoBehaviour
     private BestieActor actor;
     private Material bodyMat, backMat, fillMat;
     private Color originalColor = Color.white;
+    private bool telegraphOn, flashing;
+    private static readonly Color TelegraphColor = new Color(1f, 0.62f, 0.12f);
     private Transform barRoot, fill;
     private Camera cachedCamera;
     private Coroutine flashRoutine;
@@ -91,10 +93,24 @@ public class BestieV28CombatFeedback : MonoBehaviour
 
     private IEnumerator Flash()
     {
+        flashing = true;
         bodyMat.color = FlashColor;
         yield return FlashWait;
-        if (bodyMat != null) bodyMat.color = originalColor;
+        flashing = false;
+        ApplyBaseColor();
         flashRoutine = null;
+    }
+
+    // v29 - segnale di attacco imminente: il corpo del bot diventa arancione durante la preparazione.
+    public void SetTelegraph(bool on)
+    {
+        telegraphOn = on;
+        if (!flashing) ApplyBaseColor();
+    }
+
+    private void ApplyBaseColor()
+    {
+        if (bodyMat != null) bodyMat.color = telegraphOn ? TelegraphColor : originalColor;
     }
 
     private void CreateBar()

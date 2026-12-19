@@ -1,44 +1,91 @@
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public static class BestieV27Bootstrap
 {
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void StartPrototype()
     {
-        if (Object.FindObjectOfType<BestieV27Game>() != null) return;
-        var root = new GameObject("BESTIE D'ARME - v27 OFFLINE ARENA");
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+        SceneManager.sceneLoaded += OnSceneLoaded;
+        Spawn();
+    }
+
+    // v29: "RIPROVA" ricarica la scena, ma l'avvio automatico (AfterSceneLoad) scatta una volta sola:
+    // senza questo gancio dopo il riavvio la scena restava vuota.
+    private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        Spawn();
+    }
+
+    private static void Spawn()
+    {
+        if (BestieV27Game.Instance != null) return;
+        GameObject root = new GameObject("BESTIE D'ARME - v29 OFFLINE ARENA");
         root.AddComponent<BestieV27Game>();
     }
 }
 
 public class BestieV27Game : MonoBehaviour
 {
+    public const float ArenaHalfX = 10.5f;
+    public const float ArenaHalfZ = 8.5f;
+    public const int MaxAttackers = 2;     // al massimo 2 bot preparano/eseguono un attacco insieme
+
     public static BestieV27Game Instance;
+
     public BestieActor Player { get; private set; }
+    public BestieV29Input Controls { get; private set; }
+    public readonly List<BestieActor> Bots = new List<BestieActor>();
     public int BotsRemaining { get; private set; }
     public bool GameOver { get; private set; }
     public string Result { get; private set; } = "";
-    private BestieV27HUD hud;
+    public int ActiveAttackers;
+
+    private bool restarting;
 
     private void Awake()
     {
         Instance = this;
         Application.targetFrameRate = 60;
+        Controls = gameObject.AddComponent<BestieV29Input>();
+        gameObject.AddComponent<BestieV29Effects>();
         BuildArena();
+
         var playerObj = BestieV27Factory.CreateHero("Orso Guardia del Re", new Vector3(0, 0.8f, -5), new Color(0.55f, 0.29f, 0.16f), true);
         Player = playerObj.GetComponent<BestieActor>();
+        Player.HitGrace = 0.3f;
         playerObj.AddComponent<BestiePlayerController>();
+
         for (int i = 0; i < 5; i++)
         {
             float a = i * Mathf.PI * 2f / 5f;
             Vector3 p = new Vector3(Mathf.Cos(a) * 7f, 0.8f, Mathf.Sin(a) * 6f + 1f);
             var bot = BestieV27Factory.CreateHero("Bot " + (i + 1), p, new Color(0.23f, 0.38f, 0.52f), false);
             bot.AddComponent<BestieBotAI>();
+            Bots.Add(bot.GetComponent<BestieActor>());
             BotsRemaining++;
         }
+
         var cam = new GameObject("Arena Camera").AddComponent<BestieCameraFollow>();
         cam.Target = playerObj.transform;
-        hud = new GameObject("Game HUD").AddComponent<BestieV27HUD>();
+        new GameObject("Game HUD").AddComponent<BestieV27HUD>();
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this) Instance = null;
+    }
+
+    private void Update()
+    {
+        if (!GameOver || restarting || Controls == null) return;
+        if (Controls.RestartPressed)
+        {
+            Controls.RestartPressed = false;
+            Restart();
+        }
     }
 
     private void BuildArena()
@@ -67,10 +114,31 @@ public class BestieV27Game : MonoBehaviour
         }
     }
 
+    public static Vector3 ClampToArena(Vector3 p)
+    {
+        p.x = Mathf.Clamp(p.x, -ArenaHalfX, ArenaHalfX);
+        p.z = Mathf.Clamp(p.z, -ArenaHalfZ, ArenaHalfZ);
+        return p;
+    }
+
     public void ActorDied(BestieActor actor)
     {
-        if (actor == Player) { GameOver = true; Result = "SEI STATO SCONFITTO"; }
-        else { BotsRemaining = Mathf.Max(0, BotsRemaining - 1); if (BotsRemaining == 0) { GameOver = true; Result = "VITTORIA! ARENA CONQUISTATA"; } }
+        if (actor == Player)
+        {
+            if (!GameOver) { GameOver = true; Result = "SEI STATO SCONFITTO"; }
+            return;
+        }
+        Bots.Remove(actor);
+        BotsRemaining = Mathf.Max(0, BotsRemaining - 1);
+        if (BotsRemaining == 0 && !GameOver) { GameOver = true; Result = "VITTORIA! ARENA CONQUISTATA"; }
     }
-    public void Restart() { UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex); }
+
+    // Nuova partita: ricarica la scena; il gancio sceneLoaded del Bootstrap ricrea arena, giocatore e bot.
+    public void Restart()
+    {
+        if (restarting) return;
+        restarting = true;
+        Scene s = SceneManager.GetActiveScene();
+        if (s.buildIndex >= 0) SceneManager.LoadScene(s.buildIndex); else SceneManager.LoadScene(s.path);
+    }
 }
