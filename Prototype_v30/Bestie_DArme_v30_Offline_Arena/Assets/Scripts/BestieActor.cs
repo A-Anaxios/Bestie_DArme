@@ -1,13 +1,15 @@
 using UnityEngine;
 
-// v29 - Attore di gioco (Orso e bot): vita, invulnerabilita' temporanea, knockback e morte.
+// Attore di gioco (personaggi, bot, Re, manichini): vita, squadra, invulnerabilita', knockback e morte.
 public class BestieActor : MonoBehaviour
 {
     public string HeroName;
-    public bool IsPlayer;
+    public bool IsPlayer, IsKing;
+    public int Team;                        // 0 = squadra del giocatore, 1 = nemici
+    public BestieCharacter Def;
     public float MaxHealth = 100f, Health = 100f, Speed = 4.2f;
-    // Secondi di invulnerabilita' dopo aver subito un colpo: evita danni multipli ravvicinati (usato dal giocatore).
-    public float HitGrace = 0f;
+    public float AttackDamage = 10f;        // danno dei colpi dei bot
+    public float HitGrace = 0f;             // invulnerabilita' dopo un colpo subito (giocatore)
 
     private float invulnUntil, graceUntil, deathTime = -1f;
     private Vector3 knockVelocity;
@@ -26,8 +28,8 @@ public class BestieActor : MonoBehaviour
         bot = GetComponent<BestieBotAI>();
     }
 
-    // Restituisce true solo se il danno e' stato davvero applicato (non in schivata, non in finestra di grazia).
-    public bool Damage(float amount)
+    // Restituisce true solo se il danno e' stato applicato (non in schivata, non in finestra di grazia).
+    public bool Damage(float amount, BestieActor source = null)
     {
         if (Health <= 0f || amount <= 0f) return false;
         float now = Time.time;
@@ -37,14 +39,17 @@ public class BestieActor : MonoBehaviour
         Health = Mathf.Max(0f, Health - amount);
         if (HitGrace > 0f) graceUntil = now + HitGrace;
         if (feedback != null) feedback.OnDamaged();
+        BestieDamageNumbers.Show(transform.position + Vector3.up * 2.7f, amount, Team == 0);
+        if (IsPlayer) { BestieAudio.Sfx(BestieSfx.Hurt); BestieSettings.Vibrate(); }
+        else BestieAudio.Sfx(BestieSfx.Hit);
 
         if (Health <= 0f)
         {
             deathTime = now;
             BestieV29Effects.Spark(transform.position + Vector3.up * 1f, 0.6f, 2.2f, 0.3f, new Color(1f, 0.85f, 0.4f));
-            BestieV27Game game = BestieV27Game.Instance;
-            if (game != null) game.ActorDied(this);
-            // Il giocatore non viene distrutto: HUD e schermata di fine partita devono restare validi.
+            BestieMatch match = BestieMatch.Instance;
+            if (match != null) match.ActorDied(this, source);
+            // Il giocatore non viene distrutto: HUD e schermata dei risultati restano validi.
             if (!IsPlayer) Destroy(gameObject, 0.8f);
         }
         else if (bot != null)
@@ -54,10 +59,7 @@ public class BestieActor : MonoBehaviour
         return true;
     }
 
-    public void Dodge(float seconds)
-    {
-        invulnUntil = Mathf.Max(invulnUntil, Time.time + seconds);
-    }
+    public void Dodge(float seconds) { invulnUntil = Mathf.Max(invulnUntil, Time.time + seconds); }
 
     public void Heal(float amount)
     {
@@ -67,6 +69,7 @@ public class BestieActor : MonoBehaviour
 
     public void Knockback(Vector3 direction, float speed)
     {
+        if (IsKing) return;
         direction.y = 0f;
         if (direction.sqrMagnitude < 0.0001f) return;
         knockVelocity = direction.normalized * speed;
@@ -83,7 +86,7 @@ public class BestieActor : MonoBehaviour
         if (knockVelocity.sqrMagnitude > 0.01f)
         {
             Vector3 p = transform.position + knockVelocity * Time.deltaTime;
-            transform.position = BestieV27Game.ClampToArena(p);
+            transform.position = BestieMatch.ClampToArena(p);
             knockVelocity = Vector3.MoveTowards(knockVelocity, Vector3.zero, 14f * Time.deltaTime);
         }
     }
