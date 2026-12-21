@@ -36,8 +36,8 @@ public class BestieMatch : MonoBehaviour
         Instance = this;
         BestieGameManager gm = BestieGameManager.Instance;
         BestieSession s = gm != null ? gm.Session : new BestieSession();
-        Mode = s.Mode;
-        TutorialRun = s.TutorialRun || s.Mode == BestieModeId.Training;
+        Mode = s.ActiveMode;
+        TutorialRun = s.TutorialRun || s.ActiveMode == BestieModeId.Training;
         Map = BestieDatabase.GetMap(s.MapId);
         PlayerDef = BestieDatabase.GetCharacter(s.CharacterId);
         Time.timeScale = 1f;

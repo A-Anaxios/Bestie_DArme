@@ -173,6 +173,140 @@ map_ghiaccio_h|Nessuno ancora (previsto: ghiaccio scivoloso).|None yet (planned:
 skin_classic|Classica|Classic|Klassisch|Clásica
 skin_night|Notte|Night|Nacht|Noche
 skin_royal|Reale|Royal|Königlich|Real
-#MENU#
+menu_chars|PERSONAGGI|CHARACTERS|CHARAKTERE|PERSONAJES
+menu_modes|MODALITÀ|MODES|MODI|MODOS
+menu_maps|MAPPE|MAPS|KARTEN|MAPAS
+menu_train|ADDESTRAMENTO|TRAINING|TRAINING|ENTRENAMIENTO
+menu_coll|COLLEZIONE|COLLECTION|SAMMLUNG|COLECCIÓN
+menu_prof|PROFILO|PROFILE|PROFIL|PERFIL
+menu_lead|CLASSIFICHE|LEADERBOARDS|RANGLISTEN|CLASIFICACIONES
+menu_opt|OPZIONI|OPTIONS|OPTIONEN|OPCIONES
+menu_cred|CREDITI|CREDITS|CREDITS|CRÉDITOS
+main_sub|Fortezza del Re|The King's Fortress|Die Festung des Königs|La Fortaleza del Rey
+main_char|Personaggio|Character|Charakter|Personaje
+main_mode|Modalità|Mode|Modus|Modo
+main_map|Mappa|Map|Karte|Mapa
+main_level|Livello {0}|Level {0}|Stufe {0}|Nivel {0}
+tut_ask_title|Vuoi fare il tutorial?|Do you want the tutorial?|Möchtest Du das Tutorial?|¿Quieres hacer el tutorial?
+tut_ask_text|Ti guido passo passo in addestramento: movimento, combo, schivata e abilità. Puoi rifarlo quando vuoi da ADDESTRAMENTO.|I will guide you step by step in training: movement, combos, dodge and abilities. You can redo it anytime from TRAINING.|Ich führe Dich Schritt für Schritt durchs Training: Bewegung, Kombos, Ausweichen und Fähigkeiten. Du kannst es jederzeit unter TRAINING wiederholen.|Te guío paso a paso en el entrenamiento: movimiento, combos, esquiva y habilidades. Puedes repetirlo cuando quieras desde ENTRENAMIENTO.
+tut_ask_yes|INIZIA IL TUTORIAL|START THE TUTORIAL|TUTORIAL STARTEN|EMPEZAR EL TUTORIAL
+tut_ask_no|SALTA|SKIP|ÜBERSPRINGEN|OMITIR
+lbl_role|Ruolo|Role|Rolle|Rol
+lbl_hp|Vita|Health|Leben|Vida
+lbl_speed|Velocità|Speed|Tempo|Velocidad
+lbl_damage|Danno|Damage|Schaden|Daño
+lbl_abilities|Abilità|Abilities|Fähigkeiten|Habilidades
+lbl_duration|Durata|Duration|Dauer|Duración
+lbl_cooldown|Ricarica|Cooldown|Abklingzeit|Enfriamiento
+lbl_heal|Cura|Heal|Heilung|Curación
+lbl_strengths|Punti di forza|Strengths|Stärken|Fortalezas
+lbl_weak|Debolezze|Weaknesses|Schwächen|Debilidades
+lbl_secs|s|s|s|s
+hint_rotate|Trascina per ruotare il modello a 360°|Drag to rotate the model 360°|Ziehen, um das Modell um 360° zu drehen|Arrastra para girar el modelo 360°
+lbl_status|Stato|Status|Status|Estado
+lbl_missing|Cosa manca|What is missing|Was fehlt|Qué falta
+status_complete|COMPLETA|COMPLETE|VOLLSTÄNDIG|COMPLETO
+status_beta|PRELIMINARE|PRELIMINARY|VORLÄUFIG|PRELIMINAR
+lbl_size|Dimensioni (unità)|Size (units)|Größe (Einheiten)|Tamaño (unidades)
+lbl_obstacles|Ostacoli|Obstacles|Hindernisse|Obstáculos
+lbl_hazards|Pericoli|Hazards|Gefahren|Peligros
+lbl_preview|Anteprima della pianta|Layout preview|Vorschau des Grundrisses|Vista previa del plano
+obs_cover|ripari|covers|Deckungen|refugios
+obs_tree|alberi|trees|Bäume|árboles
+obs_pillar|pilastri|pillars|Säulen|pilares
+obs_crystal|cristalli|crystals|Kristalle|cristales
+map_note_complete|Mappa completa: è quella del gioco base, con tutte le modalità.|Complete map: the base game map, playable in every mode.|Vollständige Karte: die Karte des Basisspiels, in allen Modi spielbar.|Mapa completo: el del juego base, jugable en todos los modos.
+map_note_beta|Versione preliminare: stessa meccanica di gioco, ostacoli e atmosfera propri, pericoli ambientali ancora da sviluppare.|Preliminary version: same gameplay, its own obstacles and atmosphere, environmental hazards still to be developed.|Vorläufige Version: gleiche Spielmechanik, eigene Hindernisse und Stimmung, Umweltgefahren noch in Entwicklung.|Versión preliminar: misma jugabilidad, obstáculos y ambiente propios, peligros del entorno aún por desarrollar.
+train_text|Tre manichini ti aspettano: non attaccano e rinascono dopo la sconfitta. Il tutorial ti guida a muoverti, concatenare la combo, schivare e usare le abilità.|Three dummies wait for you: they do not attack and respawn after being defeated. The tutorial guides you to move, chain the combo, dodge and use abilities.|Drei Puppen warten auf Dich: Sie greifen nicht an und kehren nach der Niederlage zurück. Das Tutorial zeigt Dir Bewegen, Kombo, Ausweichen und Fähigkeiten.|Tres muñecos te esperan: no atacan y reaparecen al ser derrotados. El tutorial te guía para moverte, encadenar el combo, esquivar y usar habilidades.
+train_info|Si usa il personaggio e la mappa scelti. L'addestramento non assegna esperienza né punteggi.|It uses your chosen character and map. Training gives no experience or scores.|Es werden Dein gewählter Charakter und Deine Karte verwendet. Das Training gibt keine Erfahrung oder Punkte.|Se usan el personaje y el mapa elegidos. El entrenamiento no da experiencia ni puntuaciones.
+train_start|INIZIA L'ADDESTRAMENTO|START TRAINING|TRAINING STARTEN|EMPEZAR EL ENTRENAMIENTO
+lbl_unlocked|SBLOCCATA|UNLOCKED|FREIGESCHALTET|DESBLOQUEADA
+lbl_unlock_level|Si sblocca al livello {0}|Unlocks at level {0}|Wird auf Stufe {0} freigeschaltet|Se desbloquea en el nivel {0}
+coll_note|Le skin cambiano solo i colori e si sbloccano salendo di livello. Nessun acquisto.|Skins only change colors and unlock as you level up. No purchases.|Skins ändern nur Farben und werden mit steigender Stufe freigeschaltet. Keine Käufe.|Las skins solo cambian los colores y se desbloquean al subir de nivel. Sin compras.
+tab_profile|PROFILO|PROFILE|PROFIL|PERFIL
+tab_stats|STATISTICHE|STATISTICS|STATISTIKEN|ESTADÍSTICAS
+tab_missions|MISSIONI|MISSIONS|MISSIONEN|MISIONES
+lbl_name|Nome|Name|Name|Nombre
+lbl_level|Livello|Level|Stufe|Nivel
+lbl_xp|Esperienza|Experience|Erfahrung|Experiencia
+prof_note|Profilo salvato su questo dispositivo. Account online, livelli condivisi e matchmaking sono previsti ma non ancora disponibili.|Profile saved on this device. Online accounts, shared levels and matchmaking are planned but not yet available.|Profil auf diesem Gerät gespeichert. Online-Konten, geteilte Stufen und Matchmaking sind geplant, aber noch nicht verfügbar.|Perfil guardado en este dispositivo. Cuentas en línea, niveles compartidos y emparejamiento están previstos pero aún no disponibles.
+stat_matches|Partite giocate|Matches played|Gespielte Partien|Partidas jugadas
+stat_wins|Vittorie|Wins|Siege|Victorias
+stat_losses|Sconfitte|Losses|Niederlagen|Derrotas
+stat_kills|Nemici sconfitti|Enemies defeated|Besiegte Feinde|Enemigos derrotados
+stat_finishers|Colpi finali a segno|Finishers landed|Gelandete Finisher|Remates acertados
+stat_deaths|Eliminazioni subite|Times defeated|Niederlagen im Kampf|Veces derrotado
+stat_time|Tempo di gioco|Play time|Spielzeit|Tiempo de juego
+stat_mode_wins|Vittorie|Wins|Siege|Victorias
+mis_win|Vinci 1 partita|Win 1 match|Gewinne 1 Partie|Gana 1 partida
+mis_kills|Sconfiggi 10 nemici|Defeat 10 enemies|Besiege 10 Feinde|Derrota a 10 enemigos
+mis_finish|Colpisci con 3 colpi finali|Land 3 finishers|Lande 3 Finisher|Acierta 3 remates
+mis_done|FATTA|DONE|ERLEDIGT|HECHA
+mis_note|Missioni giornaliere: si azzerano ogni giorno. Ogni missione completata dà 50 XP. Nessun acquisto o valuta.|Daily missions: they reset every day. Each completed mission gives 50 XP. No purchases or currency.|Tägliche Missionen: Sie werden täglich zurückgesetzt. Jede abgeschlossene Mission gibt 50 XP. Keine Käufe oder Währung.|Misiones diarias: se reinician cada día. Cada misión completada da 50 XP. Sin compras ni moneda.
+lead_empty|Nessun risultato ancora: gioca una partita per comparire in classifica.|No results yet: play a match to appear on the leaderboard.|Noch keine Ergebnisse: Spiele eine Partie, um in der Rangliste zu erscheinen.|Aún no hay resultados: juega una partida para aparecer en la clasificación.
+lead_online_note|Classifica locale su questo dispositivo. La classifica online non è ancora disponibile.|Local leaderboard on this device. The online leaderboard is not yet available.|Lokale Rangliste auf diesem Gerät. Die Online-Rangliste ist noch nicht verfügbar.|Clasificación local en este dispositivo. La clasificación en línea aún no está disponible.
+cred_text|BESTIE D'ARME - versione 30 (Menu principale e struttura di gioco)\n\nIdea e direzione: Alessandro.\nCodice, sistema di gioco e interfaccia: sviluppati con Claude (Anthropic).\nMotore: Unity 2022.3 LTS. Compilazione automatica: GitHub Actions con GameCI.\nI modelli sono provvisori; grafica e musica definitive verranno dopo.\nSuoni e musica di questa versione sono sintetizzati dal codice.|BESTIE D'ARME - version 30 (Main menu and game structure)\n\nIdea and direction: Alessandro.\nCode, game systems and interface: built with Claude (Anthropic).\nEngine: Unity 2022.3 LTS. Automatic builds: GitHub Actions with GameCI.\nModels are placeholders; final art and music will come later.\nSounds and music in this version are synthesized by code.|BESTIE D'ARME - Version 30 (Hauptmenü und Spielstruktur)\n\nIdee und Leitung: Alessandro.\nCode, Spielsysteme und Oberfläche: mit Claude (Anthropic) entwickelt.\nEngine: Unity 2022.3 LTS. Automatische Builds: GitHub Actions mit GameCI.\nDie Modelle sind Platzhalter; endgültige Grafik und Musik folgen später.\nSounds und Musik dieser Version werden per Code erzeugt.|BESTIE D'ARME - versión 30 (Menú principal y estructura del juego)\n\nIdea y dirección: Alessandro.\nCódigo, sistemas de juego e interfaz: desarrollados con Claude (Anthropic).\nMotor: Unity 2022.3 LTS. Compilación automática: GitHub Actions con GameCI.\nLos modelos son provisionales; el arte y la música definitivos llegarán después.\nLos sonidos y la música de esta versión se generan por código.
+tab_audio|AUDIO|AUDIO|AUDIO|AUDIO
+tab_graphics|GRAFICA|GRAPHICS|GRAFIK|GRÁFICOS
+tab_perf|PRESTAZIONI|PERFORMANCE|LEISTUNG|RENDIMIENTO
+tab_controls|CONTROLLI|CONTROLS|STEUERUNG|CONTROLES
+tab_gameplay|GAMEPLAY|GAMEPLAY|SPIELABLAUF|JUGABILIDAD
+tab_access|ACCESSIBILITÀ|ACCESSIBILITY|BARRIEREFREIHEIT|ACCESIBILIDAD
+tab_lang|LINGUA|LANGUAGE|SPRACHE|IDIOMA
+set_master|Volume generale|Master volume|Gesamtlautstärke|Volumen general
+set_music|Musica|Music|Musik|Música
+set_sfx|Effetti sonori|Sound effects|Soundeffekte|Efectos de sonido
+set_voice|Volume voce|Voice volume|Sprachlautstärke|Volumen de voz
+set_voice_note|Non ci sono ancora voci registrate: il canale voce controlla gli annunci di vittoria e sconfitta (toni sintetici).|There are no recorded voices yet: the voice channel controls the victory and defeat announcements (synthetic tones).|Es gibt noch keine aufgenommenen Stimmen: Der Sprachkanal steuert die Sieg- und Niederlage-Ansagen (synthetische Töne).|Aún no hay voces grabadas: el canal de voz controla los anuncios de victoria y derrota (tonos sintéticos).
+set_quality|Qualità|Quality|Qualität|Calidad
+q_low|BASSA|LOW|NIEDRIG|BAJA
+q_mid|MEDIA|MEDIUM|MITTEL|MEDIA
+q_high|ALTA|HIGH|HOCH|ALTA
+set_shadows|Ombre|Shadows|Schatten|Sombras
+set_particles|Effetti particellari|Particle effects|Partikeleffekte|Efectos de partículas
+set_view|Distanza visiva|View distance|Sichtweite|Distancia de visión
+set_resolution|Risoluzione|Resolution|Auflösung|Resolución
+set_res_note|La risoluzione si applica sui telefoni e tablet (scala dello schermo nativo); sul PC non ha effetto.|Resolution applies on phones and tablets (native screen scale); it has no effect on PC.|Die Auflösung wirkt auf Handys und Tablets (native Bildschirmskalierung); am PC hat sie keine Wirkung.|La resolución se aplica en móviles y tabletas (escala de la pantalla nativa); en PC no tiene efecto.
+set_fps|Fotogrammi al secondo|Frames per second|Bilder pro Sekunde|Fotogramas por segundo
+set_powersaver|Risparmio energetico|Power saving|Energiesparmodus|Ahorro de energía
+set_powersaver_note|Limita a 30 FPS, riduce la risoluzione e spegne ombre ed effetti particellari.|Caps at 30 FPS, lowers resolution and turns off shadows and particle effects.|Begrenzt auf 30 FPS, senkt die Auflösung und schaltet Schatten und Partikeleffekte aus.|Limita a 30 FPS, reduce la resolución y apaga sombras y efectos de partículas.
+set_fps_current|Attuali: {0} FPS - schermo a {1} Hz|Current: {0} FPS - screen at {1} Hz|Aktuell: {0} FPS - Bildschirm mit {1} Hz|Actual: {0} FPS - pantalla a {1} Hz
+set_fps_unsupported|Questo valore non è supportato dallo schermo del dispositivo.|This value is not supported by the device screen.|Dieser Wert wird vom Bildschirm des Geräts nicht unterstützt.|Este valor no lo admite la pantalla del dispositivo.
+sub_touch|TOCCO|TOUCH|TOUCH|TÁCTIL
+sub_keys|TASTIERA|KEYBOARD|TASTATUR|TECLADO
+set_btn_size|Dimensione pulsanti|Button size|Tastengröße|Tamaño de botones
+set_offx|Posizione orizzontale|Horizontal position|Horizontale Position|Posición horizontal
+set_offy|Posizione verticale|Vertical position|Vertikale Position|Posición vertical
+set_stick|Sensibilità joystick|Joystick sensitivity|Joystick-Empfindlichkeit|Sensibilidad del joystick
+set_lefthand|Modalità mancini|Left-handed mode|Linkshändermodus|Modo zurdo
+key_attack|Attacco|Attack|Angriff|Ataque
+key_dodge|Schivata|Dodge|Ausweichen|Esquiva
+key_a1|Abilità 1|Ability 1|Fähigkeit 1|Habilidad 1
+key_a2|Abilità 2|Ability 2|Fähigkeit 2|Habilidad 2
+key_a3|Abilità 3|Ability 3|Fähigkeit 3|Habilidad 3
+key_pause|Pausa|Pause|Pause|Pausa
+key_press|Premi un tasto...|Press a key...|Taste drücken...|Pulsa una tecla...
+key_reset|RIPRISTINA COMANDI|RESET KEYS|TASTEN ZURÜCKSETZEN|RESTABLECER TECLAS
+key_note|Movimento: WASD o frecce (fisso). Su telefono i comandi a tasti non servono.|Movement: WASD or arrows (fixed). Key bindings are not needed on phones.|Bewegung: WASD oder Pfeile (fest). Auf dem Handy werden Tastenbelegungen nicht gebraucht.|Movimiento: WASD o flechas (fijo). En el móvil no hacen falta las teclas.
+set_vibration|Vibrazione|Vibration|Vibration|Vibración
+set_aim|Mira assistita|Aim assist|Zielhilfe|Asistencia de puntería
+set_dmgnum|Numeri dei danni|Damage numbers|Schadenszahlen|Números de daño
+set_bars|Barra vita nemici|Enemy health bars|Lebensbalken der Feinde|Barras de vida enemigas
+set_cooldowns|Cooldown visibili|Show cooldowns|Abklingzeiten anzeigen|Mostrar enfriamientos
+set_hints|Tutorial e suggerimenti|Tutorial and hints|Tutorial und Hinweise|Tutorial y consejos
+set_gameplay_note|Le modifiche valgono dalla prossima partita o subito in partita (barre, numeri, suggerimenti).|Changes apply from the next match or immediately in a match (bars, numbers, hints).|Änderungen gelten ab der nächsten Partie oder sofort im Spiel (Balken, Zahlen, Hinweise).|Los cambios se aplican en la próxima partida o al instante en partida (barras, números, consejos).
+set_textsize|Dimensione testi|Text size|Textgröße|Tamaño del texto
+ts_small|PICCOLO|SMALL|KLEIN|PEQUEÑO
+ts_normal|NORMALE|NORMAL|NORMAL|NORMAL
+ts_large|GRANDE|LARGE|GROSS|GRANDE
+ts_xl|MOLTO GRANDE|EXTRA LARGE|SEHR GROSS|MUY GRANDE
+set_contrast|Contrasto elevato|High contrast|Hoher Kontrast|Contraste alto
+set_colorblind|Daltonismo|Color blindness|Farbenblindheit|Daltonismo
+cb_off|NESSUNO|NONE|KEINE|NINGUNO
+cb_prot|PROTANOPIA|PROTANOPIA|PROTANOPIE|PROTANOPIA
+cb_deut|DEUTERANOPIA|DEUTERANOPIA|DEUTERANOPIE|DEUTERANOPIA
+cb_trit|TRITANOPIA|TRITANOPIA|TRITANOPIE|TRITANOPIA
+cb_sample|Squadra alleata / nemica|Ally / enemy team|Verbündete / Feinde|Equipo aliado / enemigo
+set_language|Lingua dell'interfaccia|Interface language|Sprache der Oberfläche|Idioma de la interfaz
 ";
 }

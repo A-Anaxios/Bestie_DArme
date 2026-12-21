@@ -8,6 +8,7 @@ public class BestieSession
 {
     public string CharacterId = "orso";
     public BestieModeId Mode = BestieModeId.ThreeVsThree;
+    public BestieModeId ActiveMode = BestieModeId.ThreeVsThree;   // modalita' della partita in corso (puo' essere l'addestramento)
     public string MapId = "cortile";
     public bool TutorialRun;
 }
@@ -74,9 +75,9 @@ public class BestieGameManager : MonoBehaviour
 
     public void StartMatch(BestieModeId mode, bool tutorial)
     {
-        Session.Mode = mode;
+        Session.ActiveMode = mode;
         Session.TutorialRun = tutorial;
-        if (mode != BestieModeId.Training) { SaveSession(); }
+        if (mode != BestieModeId.Training) { Session.Mode = mode; SaveSession(); }
         State = BestieState.Loading;
         BestieSceneTransition.Instance.Go(BestieSceneTransition.ArenaScene);
     }
