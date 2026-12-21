@@ -1,18 +1,10 @@
 using UnityEngine;
 
-// v29 - Controllo del giocatore: combo a 3 colpi, abilita' con cooldown, schivata con scatto e invulnerabilita'.
+// Controllo del giocatore: combo a 3 colpi (20/25/35 x moltiplicatore del personaggio), 3 abilita' dal database,
+// schivata con scatto e invulnerabilita'. Funziona con qualunque personaggio (mischia ad arco o attacco a linea).
 public class BestiePlayerController : MonoBehaviour
 {
-    // Combo: danni 20/25/35, il terzo colpo ha portata e arco maggiori.
-    private static readonly float[] ComboDamage = { 20f, 25f, 35f };
-    private static readonly float[] ComboRange = { 2.6f, 2.6f, 3.6f };
-    private static readonly float[] ComboMinDot = { 0.35f, 0.35f, -0.25f };   // coseno dell'arco di colpo
-    private static readonly float[] ComboLockout = { 0.38f, 0.42f, 0.70f };   // attesa minima prima del colpo successivo
-    private static readonly float[] AbilityCooldown = { 5f, 8f, 12f };
-
-    // Finestra per concatenare il colpo successivo: parte quando il colpo e' di nuovo disponibile.
-    // Dal colpo precedente passano quindi circa 1,1 s (0,38 + 0,7 oppure 0,42 + 0,7).
-    private const float ComboWindowAfterLockout = 0.7f;
+    private const float ComboWindowAfterLockout = 0.7f;   // dal colpo precedente passano circa 1,1 s in totale
     private const float InputBuffer = 0.18f;
     private const float HitRadius = 0.5f;
     private const float AimAssistRange = 3.4f;
@@ -31,15 +23,23 @@ public class BestiePlayerController : MonoBehaviour
 
     private BestieActor actor;
     private BestieV29Input controls;
-    private BestieV27Game game;
+    private BestieMatch match;
+    private BestieCharacter def;
 
     private int comboStep;
     private float nextAttackAt, comboExpireAt, bufferedUntil, lastLockout = 0.38f, finisherFlashUntil;
     private float dodgeReadyAt, dashUntil;
     private Vector3 dashDir;
     private readonly float[] abilityReadyAt = new float[3];
+    private float speedBuffUntil, speedBuffMult = 1f;
+    private int ticksLeft;
+    private float nextTickAt, tickInterval;
+    private BestieAbility tickAbility;
+    private Vector3 tickCenter;
+    private bool tickFollow;
 
-    // ---- Stato letto dall'HUD ----
+    // ---- stato letto dall'HUD ----
+    public BestieCharacter Def { get { return def; } }
     public int ComboCount { get { return (comboStep > 0 && Time.time <= comboExpireAt) ? comboStep : 0; } }
     public bool FinisherFlash { get { return Time.time < finisherFlashUntil; } }
     public float ComboWindow01
@@ -73,27 +73,30 @@ public class BestiePlayerController : MonoBehaviour
         {
             case BestieV29Input.ButtonAttack: return lastLockout;
             case BestieV29Input.ButtonDodge: return DodgeCooldown;
-            case BestieV29Input.ButtonAbility1: return AbilityCooldown[0];
-            case BestieV29Input.ButtonAbility2: return AbilityCooldown[1];
-            case BestieV29Input.ButtonAbility3: return AbilityCooldown[2];
+            case BestieV29Input.ButtonAbility1: return def.Abilities[0].Cooldown;
+            case BestieV29Input.ButtonAbility2: return def.Abilities[1].Cooldown;
+            case BestieV29Input.ButtonAbility3: return def.Abilities[2].Cooldown;
             default: return 1f;
         }
     }
 
+    private bool AimAssistOn { get { BestieSettings s = BestieSettings.Instance; return s == null || s.AimAssist; } }
+
     private void Awake()
     {
         actor = GetComponent<BestieActor>();
-        game = BestieV27Game.Instance;
-        controls = game != null ? game.Controls : null;
+        match = BestieMatch.Instance;
+        controls = match != null ? match.Controls : null;
+        def = actor.Def != null ? actor.Def : BestieDatabase.Characters[0];
+        lastLockout = def.Lockout[0];
     }
 
     private void Update()
     {
-        if (game == null || controls == null) return;
-        if (game.GameOver || actor.IsDead) { DiscardInput(); return; }
+        if (match == null || controls == null) return;
+        if (match.Over || match.Paused || actor.IsDead) { DiscardInput(); return; }
 
         float now = Time.time;
-
         // Ogni pressione di un pulsante genera un solo evento (flag consumato subito).
         if (controls.AttackPressed) { controls.AttackPressed = false; TryAttack(now); }
         if (controls.DodgePressed) { controls.DodgePressed = false; TryDodge(now); }
@@ -101,13 +104,14 @@ public class BestiePlayerController : MonoBehaviour
         if (controls.Ability2Pressed) { controls.Ability2Pressed = false; UseAbility(1, now); }
         if (controls.Ability3Pressed) { controls.Ability3Pressed = false; UseAbility(2, now); }
 
-        // Un tocco arrivato poco prima della fine dell'attesa viene eseguito appena possibile (una sola volta).
+        // Un tocco arrivato poco prima della fine dell'attesa viene eseguito una sola volta appena possibile.
         if (bufferedUntil > 0f)
         {
             if (now > bufferedUntil) bufferedUntil = 0f;
             else if (now >= nextAttackAt) { bufferedUntil = 0f; DoAttack(now); }
         }
 
+        if (ticksLeft > 0 && now >= nextTickAt) RunTick();
         MoveActor(now);
     }
 
@@ -126,16 +130,20 @@ public class BestiePlayerController : MonoBehaviour
         Vector2 mv = controls.Move;
         Vector3 input = new Vector3(mv.x, 0f, mv.y);
         Vector3 pos = transform.position;
+        Vector3 start = pos;
         if (now < dashUntil)
         {
             pos += dashDir * (DashSpeed * Time.deltaTime);
         }
         else if (input.sqrMagnitude > 0.01f)
         {
-            pos += Vector3.ClampMagnitude(input, 1f) * (actor.Speed * Time.deltaTime);
+            float spd = actor.Speed * (now < speedBuffUntil ? speedBuffMult : 1f);
+            pos += Vector3.ClampMagnitude(input, 1f) * (spd * Time.deltaTime);
             transform.forward = input;
         }
-        transform.position = BestieV27Game.ClampToArena(pos);
+        pos = BestieMatch.ClampToArena(pos);
+        match.TutMoved += (pos - start).magnitude;
+        transform.position = pos;
     }
 
     // ------------------------------------------------------------------ combo
@@ -149,31 +157,41 @@ public class BestiePlayerController : MonoBehaviour
     {
         if (now > comboExpireAt) comboStep = 0;     // finestra scaduta: la combo riparte dal primo colpo
         int step = comboStep;
+        bool line = def.Shape == BestieAttackShape.Line;
 
-        FaceNearestEnemy(AimAssistRange);
+        if (AimAssistOn) FaceNearestEnemy(line ? def.Range[step] : AimAssistRange);
         Vector3 pos = transform.position;
         Vector3 fwd = Flat(transform.forward);
-        bool finisher = step == 2;
-
-        ApplyComboHits(pos, fwd, step);
+        int hits = line ? ApplyLineHits(pos, fwd, step) : ApplyArcHits(pos, fwd, step);
 
         float yaw = Mathf.Atan2(fwd.x, fwd.z) * Mathf.Rad2Deg;
-        if (finisher)
+        bool finisher = step == 2;
+        Color col = finisher ? FinisherColor : (step == 0 ? SlashLight : SlashMid);
+        if (line)
+        {
+            float len = def.Range[step];
+            Vector3 center = pos + fwd * (len * 0.5f) + Vector3.up * 1f;
+            BestieV29Effects.Slash(center, yaw, new Vector3(0.12f, 0.08f, len), new Vector3(finisher ? 0.5f : 0.28f, 0.08f, len), 0.14f, col);
+        }
+        else if (finisher)
         {
             Vector3 center = pos + fwd * 1.9f + Vector3.up * 1f;
-            BestieV29Effects.Slash(center, yaw, new Vector3(2.4f, 0.08f, 0.5f), new Vector3(4.6f, 0.08f, 0.9f), 0.22f, FinisherColor);
-            BestieV29Effects.Ring(pos, 1.5f, ComboRange[2] * 2f + 1f, 0.3f, FinisherColor);
+            BestieV29Effects.Slash(center, yaw, new Vector3(2.4f, 0.08f, 0.5f), new Vector3(4.6f, 0.08f, 0.9f), 0.22f, col);
         }
         else
         {
             Vector3 center = pos + fwd * 1.3f + Vector3.up * 1f;
-            BestieV29Effects.Slash(center, yaw, new Vector3(1.6f, 0.06f, 0.3f), new Vector3(2.8f, 0.06f, 0.4f), 0.12f, step == 0 ? SlashLight : SlashMid);
+            BestieV29Effects.Slash(center, yaw, new Vector3(1.6f, 0.06f, 0.3f), new Vector3(2.8f, 0.06f, 0.4f), 0.12f, col);
         }
+        if (finisher) BestieV29Effects.Ring(pos, 1.5f, def.Range[2] * 2f + 1f, 0.3f, FinisherColor);
 
-        lastLockout = ComboLockout[step];
+        BestieAudio.Sfx(BestieSfx.Swing);
+        match.TutAttacks++;
+        lastLockout = def.Lockout[step];
         nextAttackAt = now + lastLockout;
         if (finisher)
         {
+            if (hits > 0) match.Finishers++;
             comboStep = 0;
             comboExpireAt = 0f;
             finisherFlashUntil = now + 0.8f;
@@ -185,46 +203,73 @@ public class BestiePlayerController : MonoBehaviour
         }
     }
 
-    // Colpisce tutti i bot nell'arco e nella portata del colpo (nessuna fisica: nessun conflitto con i collider).
-    private void ApplyComboHits(Vector3 pos, Vector3 fwd, int step)
+    private bool HitTarget(BestieActor b, float dmg, Vector3 dir, float knock, bool big)
     {
-        float range = ComboRange[step] + HitRadius;
-        for (int i = game.Bots.Count - 1; i >= 0; i--)
+        Vector3 hp = b.transform.position + Vector3.up * 1f;
+        if (!b.Damage(dmg, actor)) return false;
+        BestieV29Effects.Spark(hp, big ? 0.5f : 0.3f, big ? 1.7f : 0.9f, big ? 0.22f : 0.14f, big ? FinisherColor : SparkColor);
+        if (knock > 0f) b.Knockback(dir, knock);
+        return true;
+    }
+
+    // Mischia: colpisce tutti i nemici nell'arco e nella portata del colpo (nessuna fisica, nessun collider).
+    private int ApplyArcHits(Vector3 pos, Vector3 fwd, int step)
+    {
+        float range = def.Range[step] + HitRadius;
+        float dmg = def.ComboDamage(step);
+        int hits = 0;
+        for (int i = match.Enemies.Count - 1; i >= 0; i--)
         {
-            BestieActor b = game.Bots[i];
+            BestieActor b = match.Enemies[i];
             if (b == null || b.IsDead) continue;
             Vector3 d = b.transform.position - pos;
             d.y = 0f;
             float dist = d.magnitude;
             if (dist > range) continue;
             Vector3 dir = dist > 0.01f ? d / dist : fwd;
-            if (dist > 0.01f && Vector3.Dot(dir, fwd) < ComboMinDot[step]) continue;
-            Vector3 hitPoint = b.transform.position + Vector3.up * 1f;
-            if (b.Damage(ComboDamage[step]))
-            {
-                if (step == 2)
-                {
-                    BestieV29Effects.Spark(hitPoint, 0.5f, 1.7f, 0.22f, FinisherColor);
-                    b.Knockback(dir, FinisherKnockback);
-                }
-                else
-                {
-                    BestieV29Effects.Spark(hitPoint, 0.3f, 0.9f, 0.14f, SparkColor);
-                }
-            }
+            if (dist > 0.01f && Vector3.Dot(dir, fwd) < def.MinDot[step]) continue;
+            if (HitTarget(b, dmg, dir, step == 2 ? FinisherKnockback : 0f, step == 2)) hits++;
         }
+        return hits;
     }
 
-    // Aiuto alla mira su mobile: prima di colpire ci si gira verso il nemico piu' vicino.
+    // Distanza: i primi due colpi colpiscono il nemico piu' vicino sulla linea, il terzo li attraversa tutti.
+    private int ApplyLineHits(Vector3 pos, Vector3 fwd, int step)
+    {
+        float range = def.Range[step];
+        float halfW = def.AttackWidth * 0.5f + HitRadius;
+        float dmg = def.ComboDamage(step);
+        bool pierce = step == 2;
+        Vector3 side = new Vector3(fwd.z, 0f, -fwd.x);
+        BestieActor nearest = null;
+        float nearestF = float.MaxValue;
+        int hits = 0;
+        for (int i = match.Enemies.Count - 1; i >= 0; i--)
+        {
+            BestieActor b = match.Enemies[i];
+            if (b == null || b.IsDead) continue;
+            Vector3 d = b.transform.position - pos;
+            d.y = 0f;
+            float f = Vector3.Dot(d, fwd);
+            if (f < -0.3f || f > range + HitRadius) continue;
+            if (Mathf.Abs(Vector3.Dot(d, side)) > halfW) continue;
+            if (pierce) { if (HitTarget(b, dmg, fwd, FinisherKnockback * 0.5f, true)) hits++; }
+            else if (f < nearestF) { nearestF = f; nearest = b; }
+        }
+        if (!pierce && nearest != null && HitTarget(nearest, dmg, fwd, 0f, false)) hits++;
+        return hits;
+    }
+
+    // Mira assistita (opzione): prima di colpire ci si gira verso il nemico piu' vicino.
     private void FaceNearestEnemy(float range)
     {
         Vector3 pos = transform.position;
         float best = range * range;
         Vector3 bestDir = Vector3.zero;
         bool found = false;
-        for (int i = 0; i < game.Bots.Count; i++)
+        for (int i = 0; i < match.Enemies.Count; i++)
         {
-            BestieActor b = game.Bots[i];
+            BestieActor b = match.Enemies[i];
             if (b == null || b.IsDead) continue;
             Vector3 d = b.transform.position - pos;
             d.y = 0f;
@@ -239,6 +284,8 @@ public class BestiePlayerController : MonoBehaviour
     {
         if (now < dodgeReadyAt) return;
         dodgeReadyAt = now + DodgeCooldown;
+        match.TutDodges++;
+        BestieAudio.Sfx(BestieSfx.Dodge);
 
         Vector2 mv = controls.Move;
         Vector3 dir = new Vector3(mv.x, 0f, mv.y);
@@ -253,51 +300,128 @@ public class BestiePlayerController : MonoBehaviour
     // ------------------------------------------------------------------ abilita'
     private void UseAbility(int index, float now)
     {
+        if (index >= def.Abilities.Length) return;
+        BestieAbility ab = def.Abilities[index];
         if (now < abilityReadyAt[index]) return;
-        abilityReadyAt[index] = now + AbilityCooldown[index];
+        abilityReadyAt[index] = now + ab.Cooldown;
+        match.TutAbilities++;
+        BestieAudio.Sfx(BestieSfx.Ability);
         Vector3 pos = transform.position;
 
-        if (index == 0)
+        switch (ab.Kind)
         {
-            // Carica: scatto in avanti con danno nel punto di arrivo.
-            FaceNearestEnemy(6f);
-            Vector3 target = BestieV27Game.ClampToArena(pos + Flat(transform.forward) * 3.2f);
-            transform.position = target;
-            DamageInRadius(target, 2.3f, 32f, 5f);
-            BestieV29Effects.Ring(target, 1.5f, 4.6f, 0.25f, SlashMid);
-        }
-        else if (index == 1)
-        {
-            // Martello: colpo ad area attorno al giocatore.
-            DamageInRadius(pos, 3.5f, 38f, 6f);
-            BestieV29Effects.Ring(pos, 1.5f, 7.4f, 0.35f, FinisherColor);
-        }
-        else
-        {
-            // Fortezza: cura e breve invulnerabilita'.
-            actor.Heal(35f);
-            actor.Dodge(DodgeInvulnerability);
-            BestieV29Effects.Ring(pos, 1f, 4f, 0.4f, HealColor);
-            BestieV29Effects.Spark(pos + Vector3.up * 2.2f, 0.3f, 1f, 0.35f, HealColor);
+            case BestieAbilityKind.Dash:
+            {
+                if (AimAssistOn) FaceNearestEnemy(6f);
+                Vector3 target = BestieMatch.ClampToArena(pos + Flat(transform.forward) * ab.Range);
+                transform.position = target;
+                if (ab.Invulnerable > 0f) actor.Dodge(ab.Invulnerable);
+                if (ab.Damage > 0f) AreaHit(target, ab.Radius, ab.Damage, ab.Knockback);
+                BestieV29Effects.Ring(target, 1.2f, Mathf.Max(2.4f, ab.Radius * 2f), 0.25f, SlashMid);
+                break;
+            }
+            case BestieAbilityKind.Area:
+            {
+                if (ab.Ticks > 1) StartTicks(ab, true, pos);
+                else AreaHit(pos, ab.Radius, ab.Damage, ab.Knockback);
+                BestieV29Effects.Ring(pos, 1.5f, ab.Radius * 2f, 0.35f, FinisherColor);
+                break;
+            }
+            case BestieAbilityKind.Line:
+            {
+                if (AimAssistOn) FaceNearestEnemy(ab.Range);
+                Vector3 fwd = Flat(transform.forward);
+                LineAbility(pos, fwd, ab);
+                float yaw = Mathf.Atan2(fwd.x, fwd.z) * Mathf.Rad2Deg;
+                BestieV29Effects.Slash(pos + fwd * (ab.Range * 0.5f) + Vector3.up * 1f, yaw,
+                    new Vector3(0.15f, 0.1f, ab.Range), new Vector3(ab.Radius * 0.6f, 0.1f, ab.Range), 0.2f, FinisherColor);
+                break;
+            }
+            case BestieAbilityKind.Zone:
+            {
+                Vector3 center = ZoneCenter(pos, ab);
+                if (ab.Ticks > 1) StartTicks(ab, false, center);
+                else AreaHit(center, ab.Radius, ab.Damage, ab.Knockback);
+                BestieV29Effects.Ring(center, 1.2f, ab.Radius * 2f, Mathf.Max(0.4f, ab.Duration), FinisherColor);
+                break;
+            }
+            default:
+            {
+                if (ab.Heal > 0f) actor.Heal(ab.Heal);
+                if (ab.Invulnerable > 0f) actor.Dodge(ab.Invulnerable);
+                if (ab.SpeedMult > 1f) { speedBuffMult = ab.SpeedMult; speedBuffUntil = now + ab.Duration; }
+                BestieV29Effects.Ring(pos, 1f, 4f, 0.4f, HealColor);
+                BestieV29Effects.Spark(pos + Vector3.up * 2.2f, 0.3f, 1f, 0.35f, HealColor);
+                break;
+            }
         }
     }
 
-    private void DamageInRadius(Vector3 center, float radius, float damage, float knock)
+    private Vector3 ZoneCenter(Vector3 pos, BestieAbility ab)
+    {
+        BestieActor best = null;
+        float bestSq = (ab.Range + 2f) * (ab.Range + 2f);
+        for (int i = 0; i < match.Enemies.Count; i++)
+        {
+            BestieActor b = match.Enemies[i];
+            if (b == null || b.IsDead) continue;
+            Vector3 d = b.transform.position - pos;
+            d.y = 0f;
+            float sq = d.sqrMagnitude;
+            if (sq < bestSq) { bestSq = sq; best = b; }
+        }
+        Vector3 c = best != null ? best.transform.position : pos + Flat(transform.forward) * ab.Range;
+        c.y = pos.y;
+        return BestieMatch.ClampToArena(c);
+    }
+
+    private void LineAbility(Vector3 pos, Vector3 fwd, BestieAbility ab)
+    {
+        float halfW = ab.Radius * 0.5f + HitRadius;
+        Vector3 side = new Vector3(fwd.z, 0f, -fwd.x);
+        for (int i = match.Enemies.Count - 1; i >= 0; i--)
+        {
+            BestieActor b = match.Enemies[i];
+            if (b == null || b.IsDead) continue;
+            Vector3 d = b.transform.position - pos;
+            d.y = 0f;
+            float f = Vector3.Dot(d, fwd);
+            if (f < -0.3f || f > ab.Range + HitRadius) continue;
+            if (Mathf.Abs(Vector3.Dot(d, side)) > halfW) continue;
+            HitTarget(b, ab.Damage, fwd, ab.Knockback, true);
+        }
+    }
+
+    private void StartTicks(BestieAbility ab, bool follow, Vector3 center)
+    {
+        tickAbility = ab;
+        tickFollow = follow;
+        tickCenter = center;
+        ticksLeft = ab.Ticks;
+        tickInterval = ab.Duration / Mathf.Max(1, ab.Ticks);
+        nextTickAt = Time.time;
+    }
+
+    private void RunTick()
+    {
+        Vector3 c = tickFollow ? transform.position : tickCenter;
+        AreaHit(c, tickAbility.Radius, tickAbility.Damage, tickAbility.Knockback);
+        BestieV29Effects.Ring(c, tickAbility.Radius * 1.2f, tickAbility.Radius * 2f, 0.18f, SlashMid);
+        ticksLeft--;
+        nextTickAt += tickInterval;
+    }
+
+    private void AreaHit(Vector3 center, float radius, float damage, float knock)
     {
         float reach = radius + HitRadius;
-        for (int i = game.Bots.Count - 1; i >= 0; i--)
+        for (int i = match.Enemies.Count - 1; i >= 0; i--)
         {
-            BestieActor b = game.Bots[i];
+            BestieActor b = match.Enemies[i];
             if (b == null || b.IsDead) continue;
             Vector3 d = b.transform.position - center;
             d.y = 0f;
             if (d.magnitude > reach) continue;
-            Vector3 hitPoint = b.transform.position + Vector3.up * 1f;
-            if (b.Damage(damage))
-            {
-                BestieV29Effects.Spark(hitPoint, 0.3f, 1.1f, 0.16f, SparkColor);
-                if (knock > 0f) b.Knockback(d, knock);
-            }
+            HitTarget(b, damage, d, knock, false);
         }
     }
 

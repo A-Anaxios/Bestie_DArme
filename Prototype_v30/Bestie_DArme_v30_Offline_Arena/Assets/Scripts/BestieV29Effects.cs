@@ -104,10 +104,19 @@ public class BestieV29Effects : MonoBehaviour
         go[idx].SetActive(true);
     }
 
-    // Scintilla sferica che si espande (impatti, morte, schivata riuscita).
+    private static bool SkipParticles
+    {
+        get
+        {
+            BestieSettings s = BestieSettings.Instance;
+            return Instance == null || (s != null && !s.ParticlesOn);
+        }
+    }
+
+    // Scintilla sferica che si espande (impatti, morte, schivata riuscita). Disattivata con "Effetti particellari" spento.
     public static void Spark(Vector3 pos, float fromScale, float toScale, float seconds, Color color)
     {
-        if (Instance == null) return;
+        if (SkipParticles) return;
         Instance.Play(KindSpark, pos, Quaternion.identity, Vector3.one * fromScale, Vector3.one * toScale, seconds, color);
     }
 
@@ -123,7 +132,7 @@ public class BestieV29Effects : MonoBehaviour
     // Barra del colpo di arma, perpendicolare alla direzione dell'attacco.
     public static void Slash(Vector3 pos, float yawDegrees, Vector3 from, Vector3 to, float seconds, Color color)
     {
-        if (Instance == null) return;
+        if (SkipParticles) return;
         Instance.Play(KindSlash, pos, Quaternion.Euler(0f, yawDegrees, 0f), from, to, seconds, color);
     }
 }
