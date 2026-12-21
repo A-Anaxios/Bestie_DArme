@@ -1,23 +1,25 @@
 #if UNITY_EDITOR
 using UnityEditor;
 using UnityEditor.SceneManagement;
-using UnityEngine;
-using UnityEngine.SceneManagement;
-using System.IO;
 
 public static class BestieV27Setup
 {
-    [MenuItem("Bestie D'Arme/v27 - Crea scena Arena Offline")]
-    public static void CreateScene()
+    [MenuItem("Bestie D'Arme/v30 - Crea scene Menu e Arena")]
+    public static void CreateScenes()
     {
-        var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-        string path = "Assets/BestieV27_OfflineArena.unity";
-        EditorSceneManager.SaveScene(scene, path);
-        var list = new System.Collections.Generic.List<EditorBuildSettingsScene>(EditorBuildSettings.scenes);
-        if (!list.Exists(s => s.path == path)) list.Add(new EditorBuildSettingsScene(path, true));
-        EditorBuildSettings.scenes = list.ToArray();
+        string[] paths = { "Assets/BestieMenu.unity", "Assets/BestieArena.unity" };
+        foreach (string path in paths)
+        {
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            EditorSceneManager.SaveScene(scene, path);
+        }
+        EditorBuildSettings.scenes = new[]
+        {
+            new EditorBuildSettingsScene(paths[0], true),
+            new EditorBuildSettingsScene(paths[1], true)
+        };
         AssetDatabase.SaveAssets();
-        EditorUtility.DisplayDialog("Bestie D'Arme v27", "Scena creata. Premi Play per avviare l'arena offline.", "OK");
+        EditorUtility.DisplayDialog("Bestie D'Arme v30", "Scene create. Apri BestieMenu e premi Play per avviare il gioco dal menu.", "OK");
     }
 }
 #endif

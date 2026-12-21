@@ -21,7 +21,7 @@ public static class BestieBuild
         try
         {
             Log("Preparazione build Android");
-            EnsureScene();
+            EnsureScenes();
             PreloadStandardShader();
             ConfigureAndroid();
 
@@ -59,18 +59,25 @@ public static class BestieBuild
         }
     }
 
-    // Il progetto non contiene una scena salvata: ne crea una vuota (il gioco si avvia da BestieV27Bootstrap).
-    private static void EnsureScene()
+    private static readonly string[] ScenePaths = { "Assets/BestieMenu.unity", "Assets/BestieArena.unity" };
+
+    // Il progetto non contiene scene salvate: crea il menu (indice 0) e l'arena (indice 1), entrambe vuote.
+    // Il contenuto nasce da codice (BestieBootstrap) in base al nome della scena.
+    private static void EnsureScenes()
     {
-        if (EditorBuildSettings.scenes.Any(s => s.enabled)) return;
-        if (!File.Exists(ScenePath))
+        foreach (string path in ScenePaths)
         {
+            if (File.Exists(path)) continue;
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            EditorSceneManager.SaveScene(scene, ScenePath);
+            EditorSceneManager.SaveScene(scene, path);
         }
-        EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
+        EditorBuildSettings.scenes = new[]
+        {
+            new EditorBuildSettingsScene(ScenePaths[0], true),
+            new EditorBuildSettingsScene(ScenePaths[1], true)
+        };
         AssetDatabase.SaveAssets();
-        Log("Scena creata e aggiunta alla build: " + ScenePath);
+        Log("Scene create e aggiunte alla build: " + ScenePaths[0] + ", " + ScenePaths[1]);
     }
 
     // Il codice usa Shader.Find("Standard"). Aggiungerlo agli "Always Included Shaders" faceva compilare
@@ -116,7 +123,7 @@ public static class BestieBuild
     private static void ConfigureAndroid()
     {
         PlayerSettings.companyName = "Bestie D'Arme Studio";
-        PlayerSettings.productName = "Bestie D'Arme - Offline Arena";
+        PlayerSettings.productName = "Bestie D'Arme";
         PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, "com.bestiedarme.offlinearena");
         PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
         PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
