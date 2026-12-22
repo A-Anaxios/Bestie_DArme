@@ -21,6 +21,12 @@ public static class BestieBuild
         try
         {
             Log("Preparazione build Android");
+            if (!BestieSelfTest.RunAll())
+            {
+                Debug.LogError("[BestieBuild] Controlli automatici falliti: build interrotta.");
+                EditorApplication.Exit(1);
+                return;
+            }
             EnsureScenes();
             PreloadStandardShader();
             ConfigureAndroid();
