@@ -32,7 +32,7 @@ public static class BestieSelfTest
     private static void Run(string name, Action test)
     {
         try { test(); }
-        catch (Exception e) { Check(name + " (eccezione)", false, e.GetType().Name + ": " + e.Message); }
+        catch (Exception e) { Check(name + " (eccezione)", false, e.GetType().Name + ": " + e.Message + " | " + e.StackTrace.Replace("\n", " <- ")); }
     }
 
     // ------------------------------------------------------------------ dati
@@ -195,7 +195,7 @@ public static class BestieSelfTest
             Check("statistiche salvate (partite, vittorie, nemici)", p.matches == 1 && p.wins == 1 && p.kills == 10 && p.finishers == 3);
             Check("missioni giornaliere completate", p.dailyDone[0] && p.dailyDone[1] && p.dailyDone[2] && gm.LastMissionsCompleted == 3);
             Check("XP e livello (300 XP = livello 2)", p.xp == 300 && gm.Level == 2 && gm.LastLevelUp);
-            Check("classifica locale registrata", gm.Leaderboard.Top(BestieModeId.ThreeVsThree, 5).Count == 1 && gm.Leaderboard.Top(BestieModeId.ThreeVsThree, 5)[0].score == 1000 + 200);
+            Check("classifica locale registrata", gm.Leaderboard.Top(BestieModeId.ThreeVsThree, 5).Count == 1 && gm.Leaderboard.Top(BestieModeId.ThreeVsThree, 5)[0].score == 1000 + 500 + 200);   // 10 nemici x100 + vittoria 500 + bonus tempo (300 - 100 s)
         }
         finally
         {
