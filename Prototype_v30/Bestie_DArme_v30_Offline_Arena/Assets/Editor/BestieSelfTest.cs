@@ -105,6 +105,14 @@ public static class BestieSelfTest
         "stat", "mis", "lead", "lbl", "status", "btn", "obs", "train", "coll", "prof", "cred", "main", "hint", "profile"
     };
 
+    // Esclude falsi positivi: "btn_scale" (chiave PlayerPrefs), "tip_" (chiave costruita a runtime) e le basi dei nomi
+    // delle abilita' ("ab_orso1" diventa ab_orso1_n e ab_orso1_i, controllate dal database).
+    private static void AddKey(HashSet<string> keys, string k)
+    {
+        if (k == "btn_scale" || k.EndsWith("_") || Regex.IsMatch(k, "^ab_[a-z]+[0-9]$")) return;
+        keys.Add(k);
+    }
+
     private static void TestLocalization()
     {
         HashSet<string> keys = new HashSet<string>();
@@ -128,8 +136,8 @@ public static class BestieSelfTest
         {
             if (file.EndsWith("BestieLoc.cs")) continue;
             string text = File.ReadAllText(file);
-            foreach (Match mt in call.Matches(text)) keys.Add(mt.Groups[1].Value);
-            foreach (Match mt in lit.Matches(text)) if (mt.Groups[1].Value != "btn_scale") keys.Add(mt.Groups[1].Value);
+            foreach (Match mt in call.Matches(text)) AddKey(keys, mt.Groups[1].Value);
+            foreach (Match mt in lit.Matches(text)) AddKey(keys, mt.Groups[1].Value);
         }
 
         BestieLang saved = BestieLoc.Current;
@@ -138,12 +146,14 @@ public static class BestieSelfTest
         foreach (string k in keys)
         {
             string[] texts = new string[4];
+            bool miss = false;
             for (int l = 0; l < 4; l++)
             {
                 BestieLoc.Current = (BestieLang)l;
                 texts[l] = BestieLoc.T(k);
-                if (texts[l].Length == 0 || texts[l] == "[" + k + "]") { missing.Add(k + "@" + l); break; }
+                if (texts[l].Length == 0 || texts[l] == "[" + k + "]") { missing.Add(k + "@" + l); miss = true; break; }
             }
+            if (miss) continue;
             int ph = texts[0].Split('{').Length;
             for (int l = 1; l < 4; l++) if (texts[l].Split('{').Length != ph) { badFormat.Add(k); break; }
         }
