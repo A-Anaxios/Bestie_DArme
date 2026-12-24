@@ -1,0 +1,247 @@
+{
+  "schema_version": "2.0",
+  "project": "Bestie D'Arme",
+  "status": "design_specification_not_integrated",
+  "heroes": [
+    {
+      "id": "bear",
+      "name": "Orso Guardia del Re",
+      "role": "tank_heavy",
+      "placeholder_stats": {
+        "hp": 1200,
+        "damage": 45,
+        "speed": 3.2
+      },
+      "weapons": [
+        [
+          "Martello del Guardiano",
+          "arco orizzontale pesante",
+          [
+            "Martellata Devastante",
+            "Fortezza Vivente",
+            "Onda d'Urto"
+          ]
+        ],
+        [
+          "Ascia da Guerra",
+          "fendente frontale penetrante",
+          [
+            "Taglio Perforante",
+            "Guardia Aggressiva",
+            "Turbine Devastante"
+          ]
+        ],
+        [
+          "Maglio Corazzato",
+          "colpo verticale lento",
+          [
+            "Schianto Stordente",
+            "Corazza Rinforzata",
+            "Terremoto"
+          ]
+        ]
+      ],
+      "perfect_combo": "prossimo colpo potenziato",
+      "dodge": "rotolata corta e pesante"
+    },
+    {
+      "id": "wolf",
+      "name": "Lupo Arciere",
+      "role": "ranged_controller",
+      "placeholder_stats": {
+        "hp": 800,
+        "damage": 65,
+        "speed": 4.5
+      },
+      "weapons": [
+        [
+          "Arco Lungo",
+          "freccia lenta e potente",
+          [
+            "Freccia Perforante",
+            "Pioggia di Frecce",
+            "Passo del Cacciatore"
+          ]
+        ],
+        [
+          "Arco Ricurvo",
+          "frecce rapide",
+          [
+            "Raffica Rapida",
+            "Frecce Incrociate",
+            "Passo del Cacciatore"
+          ]
+        ],
+        [
+          "Balestra",
+          "dardo lento e penetrante",
+          [
+            "Dardo Perforante",
+            "Ricarica Tattica",
+            "Tiro Devastante"
+          ]
+        ]
+      ],
+      "perfect_combo": "prossimo tiro potenziato",
+      "dodge": "scivolata da cacciatore"
+    },
+    {
+      "id": "deer",
+      "name": "Cervo Paladino",
+      "role": "defender_support",
+      "placeholder_stats": {
+        "hp": 1000,
+        "damage": 50,
+        "speed": 3.8
+      },
+      "weapons": [
+        [
+          "Spada e Scudo",
+          "colpo equilibrato",
+          [
+            "Colpo Sacro",
+            "Scudo della Foresta",
+            "Benedizione Ancestrale"
+          ]
+        ],
+        [
+          "Spadone",
+          "ampio arco pesante",
+          [
+            "Fendente Sacro",
+            "Guardia Potenziata",
+            "Onda Benedetta"
+          ]
+        ],
+        [
+          "Lancia",
+          "affondo lungo",
+          [
+            "Affondo Sacro",
+            "Muro di Lance",
+            "Carica del Paladino"
+          ]
+        ]
+      ],
+      "perfect_combo": "piccola cura immediata",
+      "dodge": "schivata difensiva"
+    },
+    {
+      "id": "fox",
+      "name": "Volpe Ladra",
+      "role": "assassin_skirmisher",
+      "placeholder_stats": {
+        "hp": 750,
+        "damage": 75,
+        "speed": 5.0
+      },
+      "weapons": [
+        [
+          "Doppio Pugnale",
+          "combo rapida",
+          [
+            "Doppio Fendente",
+            "Ombra Furtiva",
+            "Colpo alle Spalle"
+          ]
+        ],
+        [
+          "Artigli",
+          "colpi ravvicinati rapidi",
+          [
+            "Raffica di Artigli",
+            "Balzo Predatore",
+            "Squarcio"
+          ]
+        ],
+        [
+          "Lama Ricurva",
+          "fendente penetrante",
+          [
+            "Taglio Profondo",
+            "Passo d'Ombra",
+            "Danza delle Lame"
+          ]
+        ]
+      ],
+      "perfect_combo": "breve bonus velocità",
+      "dodge": "scatto rapido"
+    },
+    {
+      "id": "owl",
+      "name": "Gufo Mago",
+      "role": "mage_controller",
+      "placeholder_stats": {
+        "hp": 850,
+        "damage": 60,
+        "speed": 3.6
+      },
+      "weapons": [
+        [
+          "Bastone Arcano",
+          "proiettile arcano medio",
+          [
+            "Dardo Arcano",
+            "Catena di Ghiaccio",
+            "Tempesta Arcana"
+          ]
+        ],
+        [
+          "Scettro",
+          "dardo rapido preciso",
+          [
+            "Lama di Luce",
+            "Sigillo Vincolante",
+            "Raggio Arcano"
+          ]
+        ],
+        [
+          "Grimorio",
+          "incantesimo lento ad area",
+          [
+            "Runa Esplosiva",
+            "Maledizione Gelida",
+            "Portale Arcano"
+          ]
+        ]
+      ],
+      "perfect_combo": "prossimo incantesimo potenziato",
+      "dodge": "blink magico breve"
+    }
+  ],
+  "rules": {
+    "all_15_weapons_available_immediately": true,
+    "all_ability_variants_available_immediately": true,
+    "progression_cosmetics_only": true,
+    "cosmetics_change_stats": false,
+    "basic_attack": "manual_press_drag_release_skillshot",
+    "right_joystick": false,
+    "left_joystick": "movement",
+    "multitouch_finger_ids": true,
+    "voluntary_channel_cancel_cooldown_fraction_default": 0.4,
+    "combo": "timed_windows_with_small_hero_specific_perfect_bonus",
+    "dodge_directions": 8,
+    "dodge_cooldown": "per_hero_weapon_modifiable_with_limits",
+    "status_resistance": "individual_plus_temporary_repeated_control_protection",
+    "interruptions": "hybrid",
+    "simultaneous_valid_hits": "batch_same_simulation_interval",
+    "arena_respawn": false,
+    "king_defense_respawn": "enabled_after_tested_delay",
+    "real_player_team_size": [
+      1,
+      2,
+      3
+    ],
+    "disconnect_bot_takeover": true,
+    "interactive_maps": true,
+    "environment_events": {
+      "main": 1,
+      "secondary": [
+        1,
+        2
+      ],
+      "selection": "random"
+    },
+    "hero_environment_special_interactions": "undecided"
+  }
+}
