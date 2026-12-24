@@ -42,24 +42,31 @@ public abstract class BestieModeRules
         return BestieDatabase.Characters[0];
     }
 
+    // Armi dei bot: solo estetica (i bot usano sempre l'attacco ravvicinato di base).
+    protected static string RandomWeapon(BestieCharacter d)
+    {
+        BestieWeapon[] ws = BestieWeaponDatabase.ForCharacter(d.Id);
+        return ws.Length > 0 ? ws[Random.Range(0, ws.Length)].Id : null;
+    }
+
     protected BestieActor SpawnPlayer(Vector3 pos)
     {
         BestieGameManager gm = BestieGameManager.Instance;
         int skin = gm != null ? gm.SelectedSkin(BestieDatabase.CharacterIndex(m.PlayerDef.Id)) : 0;
         string name = gm != null ? gm.Profile.name : "Player";
-        return m.SpawnFighter(m.PlayerDef, 0, pos, true, skin, 1f, 1f, false, name);
+        return m.SpawnFighter(m.PlayerDef, 0, pos, true, skin, 1f, 1f, false, name, BestieWeaponSelection.Get(m.PlayerDef.Id));
     }
 
     protected BestieActor SpawnAlly(int n, Vector3 pos)
     {
         BestieCharacter d = AllyDef(m.PlayerDef, n);
-        return m.SpawnFighter(d, 0, pos, false, 0, 1f, 1f, false, BestieLoc.T(d.NameKey));
+        return m.SpawnFighter(d, 0, pos, false, 0, 1f, 1f, false, BestieLoc.T(d.NameKey), RandomWeapon(d));
     }
 
     protected BestieActor SpawnEnemy(Vector3 pos, float hpMult, float dmgMult)
     {
         BestieCharacter d = RandomDef();
-        return m.SpawnFighter(d, 1, pos, false, Random.Range(0, 3), hpMult, dmgMult, false, BestieLoc.T(d.NameKey));
+        return m.SpawnFighter(d, 1, pos, false, Random.Range(0, 3), hpMult, dmgMult, false, BestieLoc.T(d.NameKey), RandomWeapon(d));
     }
 
     protected static int CountFighters(System.Collections.Generic.List<BestieActor> list)

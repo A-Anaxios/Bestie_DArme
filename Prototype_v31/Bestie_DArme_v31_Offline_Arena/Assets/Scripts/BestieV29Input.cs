@@ -1,7 +1,8 @@
 using UnityEngine;
 
-// Input unificato. I tocchi sono letti uno per uno (fingerId): joystick e pulsanti funzionano insieme
-// (IMGUI gestisce un solo tocco). Layout, dimensioni, lato (mancini) e sensibilita' vengono dalle Opzioni.
+// Input unificato. I tocchi sono letti uno per uno (fingerId): joystick, pulsanti e puntamento delle abilita' funzionano
+// insieme (multitouch). Abilita': tieni premuto = indicatore, trascina = mira, rilascia = esegue; tornare sul pulsante
+// prima di rilasciare annulla. Mouse/tastiera: tieni premuto il pulsante o il tasto, il puntatore mira, rilascia.
 public class BestieV29Input : MonoBehaviour
 {
     public const int ButtonAttack = 0;
@@ -13,7 +14,15 @@ public class BestieV29Input : MonoBehaviour
     public const int ButtonCount = 6;
 
     public Vector2 Move;
-    public bool AttackPressed, DodgePressed, Ability1Pressed, Ability2Pressed, Ability3Pressed, PausePressed;
+    public bool AttackPressed, DodgePressed, PausePressed;
+    // Stato delle 3 abilita' (indici 0..2): premuta/rilasciata (eventi), tenuta, trascinamento e annullamento.
+    public readonly bool[] AbilityPressed = new bool[3];
+    public readonly bool[] AbilityReleased = new bool[3];
+    public readonly bool[] AbilityHeld = new bool[3];
+    public readonly bool[] AbilityDragged = new bool[3];
+    public readonly bool[] AbilityReleaseOnButton = new bool[3];
+    public readonly bool[] AbilityMouseAim = new bool[3];
+    public readonly Vector2[] AbilityDrag = new Vector2[3];       // frazione del raggio di mira; y verso l'alto
     public int OverlayCount;                  // 0 = nessun pannello, 2 = risultati, 3 = pausa
     public int OverlayPressed = -1;           // indice del pulsante del pannello toccato
     public readonly bool[] Held = new bool[ButtonCount];
@@ -24,7 +33,10 @@ public class BestieV29Input : MonoBehaviour
     public Vector2 StickBaseGui, StickThumbGui;
 
     private readonly int[] buttonFinger = new int[ButtonCount];
+    private readonly Vector2[] abilityOrigin = new Vector2[3];
+    private readonly bool[] everDragged = new bool[3];
     private int moveFinger = -1;
+    private int mouseAbility = -1;
     private Vector2 moveOrigin, touchMove;
     private int lastWidth = -1, lastHeight = -1;
 
@@ -101,20 +113,53 @@ public class BestieV29Input : MonoBehaviour
         return -1;
     }
 
-    private void Press(int button)
-    {
-        if (button == ButtonAttack) AttackPressed = true;
-        else if (button == ButtonDodge) DodgePressed = true;
-        else if (button == ButtonAbility1) Ability1Pressed = true;
-        else if (button == ButtonAbility2) Ability2Pressed = true;
-        else if (button == ButtonAbility3) Ability3Pressed = true;
-        else if (button == ButtonPause) PausePressed = true;
-    }
-
     private KeyCode Key(int action)
     {
         BestieSettings st = BestieSettings.Instance;
         return st != null ? st.Keys[action] : BestieSettings.DefaultKeys[action];
+    }
+
+    // ------------------------------------------------------------------ abilita': premuta / trascinata / rilasciata
+    private void BeginAbility(int ai, bool mouseAim)
+    {
+        AbilityPressed[ai] = true;
+        AbilityHeld[ai] = true;
+        AbilityReleased[ai] = false;
+        AbilityDragged[ai] = false;
+        AbilityReleaseOnButton[ai] = false;
+        AbilityMouseAim[ai] = mouseAim;
+        AbilityDrag[ai] = Vector2.zero;
+        everDragged[ai] = false;
+    }
+
+    private void EndAbility(int ai, bool cancel)
+    {
+        if (!AbilityHeld[ai]) return;
+        AbilityHeld[ai] = false;
+        AbilityReleased[ai] = true;
+        // Annullamento: gesto esplicito, oppure dito riportato sul pulsante dopo aver trascinato.
+        AbilityReleaseOnButton[ai] = cancel || (!AbilityMouseAim[ai] && everDragged[ai] && AbilityDrag[ai].magnitude < 0.3f);
+    }
+
+    private void UpdateDrag(int ai, Vector2 screenPos)
+    {
+        float radius = Screen.height * 0.22f;
+        Vector2 d = (screenPos - abilityOrigin[ai]) / radius;
+        AbilityDrag[ai] = d;
+        if (d.magnitude > 0.2f) { AbilityDragged[ai] = true; everDragged[ai] = true; }
+    }
+
+    private void Press(int button)
+    {
+        if (button == ButtonAttack) AttackPressed = true;
+        else if (button == ButtonDodge) DodgePressed = true;
+        else if (button == ButtonPause) PausePressed = true;
+    }
+
+    private int FingerButton(int id)
+    {
+        for (int b = 0; b < ButtonCount; b++) if (buttonFinger[b] == id) return b;
+        return -1;
     }
 
     private void Update()
@@ -146,7 +191,7 @@ public class BestieV29Input : MonoBehaviour
 
         BestieSettings st = BestieSettings.Instance;
         float sens = st != null ? Mathf.Max(0.4f, st.StickSensitivity) : 1f;
-        float radius = Screen.height * 0.10f / sens;      // sensibilita' alta = raggio piccolo = risposta piu' pronta
+        float radius = Screen.height * 0.10f / sens;
         for (int i = 0; i < count; i++)
         {
             Touch t = Input.GetTouch(i);
@@ -163,9 +208,16 @@ public class BestieV29Input : MonoBehaviour
                 int b = HitButton(g);
                 if (b >= 0)
                 {
-                    Press(b);
                     buttonFinger[b] = id;
                     Held[b] = true;
+                    if (b >= ButtonAbility1 && b <= ButtonAbility3)
+                    {
+                        int ai = b - ButtonAbility1;
+                        Rect r = ButtonRects[b];
+                        abilityOrigin[ai] = new Vector2(r.center.x * GuiScale, Screen.height - r.center.y * GuiScale);
+                        BeginAbility(ai, false);
+                    }
+                    else Press(b);
                 }
                 else if (moveFinger < 0 && InStickZone(t.position))
                 {
@@ -176,20 +228,28 @@ public class BestieV29Input : MonoBehaviour
             }
             else if (t.phase == TouchPhase.Ended || t.phase == TouchPhase.Canceled)
             {
-                ReleaseFinger(id);
+                ReleaseFinger(id, t.phase == TouchPhase.Canceled);
             }
-            else if (id == moveFinger)
+            else
             {
-                // Joystick flottante: l'origine segue il dito se si allontana oltre il raggio.
-                Vector2 delta = t.position - moveOrigin;
-                float len = delta.magnitude;
-                if (len > radius)
+                int fb = FingerButton(id);
+                if (fb >= ButtonAbility1 && fb <= ButtonAbility3)
                 {
-                    moveOrigin = t.position - delta / len * radius;
-                    delta = t.position - moveOrigin;
-                    len = radius;
+                    UpdateDrag(fb - ButtonAbility1, t.position);
                 }
-                touchMove = len < radius * 0.12f ? Vector2.zero : delta / radius;
+                else if (id == moveFinger)
+                {
+                    // Joystick flottante: l'origine segue il dito se si allontana oltre il raggio.
+                    Vector2 delta = t.position - moveOrigin;
+                    float len = delta.magnitude;
+                    if (len > radius)
+                    {
+                        moveOrigin = t.position - delta / len * radius;
+                        delta = t.position - moveOrigin;
+                        len = radius;
+                    }
+                    touchMove = len < radius * 0.12f ? Vector2.zero : delta / radius;
+                }
             }
         }
 
@@ -201,12 +261,15 @@ public class BestieV29Input : MonoBehaviour
         }
     }
 
-    private void ReleaseFinger(int id)
+    private void ReleaseFinger(int id, bool canceled)
     {
         if (id == moveFinger) { moveFinger = -1; touchMove = Vector2.zero; StickActive = false; }
         for (int b = 0; b < ButtonCount; b++)
         {
-            if (buttonFinger[b] == id) { buttonFinger[b] = -1; Held[b] = false; }
+            if (buttonFinger[b] != id) continue;
+            buttonFinger[b] = -1;
+            Held[b] = false;
+            if (b >= ButtonAbility1 && b <= ButtonAbility3) EndAbility(b - ButtonAbility1, canceled);
         }
     }
 
@@ -215,21 +278,44 @@ public class BestieV29Input : MonoBehaviour
         moveFinger = -1;
         touchMove = Vector2.zero;
         StickActive = false;
-        for (int b = 0; b < ButtonCount; b++) { buttonFinger[b] = -1; Held[b] = false; }
+        for (int b = 0; b < ButtonCount; b++)
+        {
+            if (buttonFinger[b] >= 0 && b >= ButtonAbility1 && b <= ButtonAbility3) EndAbility(b - ButtonAbility1, true);
+            buttonFinger[b] = -1;
+            Held[b] = false;
+        }
     }
 
     private void ProcessMouse(bool overlay)
     {
-        if (!Input.GetMouseButtonDown(0)) return;
         Vector2 g = ToGui(Input.mousePosition);
-        if (overlay)
+        if (Input.GetMouseButtonDown(0))
         {
-            int o = HitOverlay(g);
-            if (o >= 0) OverlayPressed = o;
-            return;
+            if (overlay)
+            {
+                int o = HitOverlay(g);
+                if (o >= 0) OverlayPressed = o;
+                return;
+            }
+            int b = HitButton(g);
+            if (b >= ButtonAbility1 && b <= ButtonAbility3)
+            {
+                mouseAbility = b - ButtonAbility1;
+                BeginAbility(mouseAbility, true);
+            }
+            else if (b >= 0) Press(b);
+            else AttackPressed = true;
         }
-        int b = HitButton(g);
-        if (b >= 0) Press(b); else AttackPressed = true;
+        if (mouseAbility >= 0)
+        {
+            bool over = ButtonRects[ButtonAbility1 + mouseAbility].Contains(g);
+            if (!over) everDragged[mouseAbility] = true;
+            if (Input.GetMouseButtonUp(0))
+            {
+                EndAbility(mouseAbility, over && everDragged[mouseAbility]);
+                mouseAbility = -1;
+            }
+        }
     }
 
     private void ProcessKeyboard(bool overlay, BestieMatch m)
@@ -246,9 +332,12 @@ public class BestieV29Input : MonoBehaviour
         }
         if (Input.GetKeyDown(Key(BestieSettings.KeyDodge))) DodgePressed = true;
         if (Input.GetKeyDown(Key(BestieSettings.KeyAttack))) AttackPressed = true;
-        if (Input.GetKeyDown(Key(BestieSettings.KeyAbility1))) Ability1Pressed = true;
-        if (Input.GetKeyDown(Key(BestieSettings.KeyAbility2))) Ability2Pressed = true;
-        if (Input.GetKeyDown(Key(BestieSettings.KeyAbility3))) Ability3Pressed = true;
+        for (int i = 0; i < 3; i++)
+        {
+            KeyCode k = Key(BestieSettings.KeyAbility1 + i);
+            if (Input.GetKeyDown(k) && !AbilityHeld[i]) BeginAbility(i, true);
+            if (Input.GetKeyUp(k) && AbilityHeld[i] && mouseAbility != i) EndAbility(i, false);
+        }
     }
 
     // Movimento da tastiera: tasti diretti, indipendenti dalla configurazione dell'Input Manager.

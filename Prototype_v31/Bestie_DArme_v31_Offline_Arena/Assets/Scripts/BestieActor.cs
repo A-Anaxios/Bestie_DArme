@@ -15,6 +15,7 @@ public class BestieActor : MonoBehaviour
     private Vector3 knockVelocity;
     private BestieV28CombatFeedback feedback;
     private BestieBotAI bot;
+    private BestiePlayerController controller;
     private bool refsCached;
 
     public bool Invulnerable { get { return Time.time < invulnUntil; } }
@@ -39,6 +40,11 @@ public class BestieActor : MonoBehaviour
         Health = Mathf.Max(0f, Health - amount);
         if (HitGrace > 0f) graceUntil = now + HitGrace;
         if (feedback != null) feedback.OnDamaged();
+        if (IsPlayer)
+        {
+            if (controller == null) controller = GetComponent<BestiePlayerController>();
+            if (controller != null) controller.OnDamaged();      // interrompe un'abilita' in preparazione (se interrompibile)
+        }
         BestieDamageNumbers.Show(transform.position + Vector3.up * 2.7f, amount, Team == 0);
         if (IsPlayer) { BestieAudio.Sfx(BestieSfx.Hurt); BestieSettings.Vibrate(); }
         else BestieAudio.Sfx(BestieSfx.Hit);

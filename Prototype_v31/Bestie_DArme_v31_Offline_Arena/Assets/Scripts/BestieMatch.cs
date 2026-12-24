@@ -108,9 +108,9 @@ public class BestieMatch : MonoBehaviour
 
     // ------------------------------------------------------------------ squadre
     public BestieActor SpawnFighter(BestieCharacter def, int team, Vector3 pos, bool isPlayer, int skin,
-        float hpMult, float dmgMult, bool passive, string displayName)
+        float hpMult, float dmgMult, bool passive, string displayName, string weaponId = null)
     {
-        GameObject go = BestieCharacterFactory.CreateHero(def, displayName, pos, team, skin, isPlayer);
+        GameObject go = BestieCharacterFactory.CreateHero(def, displayName, pos, team, skin, isPlayer, weaponId);
         BestieActor a = go.GetComponent<BestieActor>();
         a.MaxHealth = def.MaxHealth * hpMult;
         a.Health = a.MaxHealth;

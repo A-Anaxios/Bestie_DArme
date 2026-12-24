@@ -84,6 +84,8 @@ public class BestieMatchHUD : MonoBehaviour
             DrawJoystick();
             DrawCombo(w, h, panel);
             DrawButtons(st);
+            DrawCastWorld();
+            DrawCastMessage(w, h);
             DrawPauseButton(panel);
             DrawHint(w, panel, st);
         }
@@ -157,7 +159,10 @@ public class BestieMatchHUD : MonoBehaviour
             bool ready = remain <= 0.001f;
             bool cooling = !ready && i != BestieV29Input.ButtonAttack;
 
-            Fill(new Rect(r.x - 3f, r.y - 3f, r.width + 6f, r.height + 6f), cooling ? new Color(0.3f, 0.3f, 0.34f, 0.9f) : Gold);
+            bool casting = i >= BestieV29Input.ButtonAbility1 && player.CastIndex == i - BestieV29Input.ButtonAbility1;
+            float b = casting ? 6f : 3f;
+            Color border = casting ? BestieAbilityIndicator.ColorFor(player.CastReady, player.CastValid) : (cooling ? new Color(0.3f, 0.3f, 0.34f, 0.9f) : Gold);
+            Fill(new Rect(r.x - b, r.y - b, r.width + b * 2f, r.height + b * 2f), border);
             Fill(r, controls.Held[i] ? ButtonHeld : ButtonBase);
 
             if (i == BestieV29Input.ButtonAttack) GUI.Label(r, BestieLoc.T("btn_attack"), buttonLabel);
@@ -165,10 +170,11 @@ public class BestieMatchHUD : MonoBehaviour
             else
             {
                 int ai = i - BestieV29Input.ButtonAbility1;
-                GUI.Label(r, BestieLoc.T(player.Def.Abilities[ai].NameKey), abilityLabel);
+                GUI.Label(r, BestieLoc.T(player.Abilities[ai].NameKey), abilityLabel);
                 GUI.Label(new Rect(r.x + 5f, r.y + 2f, 24f, 20f), Digits[ai], tiny);
             }
 
+            if (casting) DrawCastOnButton(r);
             if (cooling)
             {
                 if (showCd)
@@ -180,6 +186,41 @@ public class BestieMatchHUD : MonoBehaviour
                 else Fill(r, new Color(0f, 0f, 0f, 0.45f));
             }
         }
+    }
+
+    // Cast in corso: il pulsante si riempie dal basso; ROSSO finche' prepara, VERDE quando si puo' rilasciare.
+    private void DrawCastOnButton(Rect r)
+    {
+        Color c = BestieAbilityIndicator.ColorFor(player.CastReady, player.CastValid);
+        float p = player.CastProgress01;
+        Fill(new Rect(r.x, r.yMax - r.height * p, r.width, r.height * p), new Color(c.r, c.g, c.b, 0.5f));
+        if (player.CastReady) GUI.Label(r, BestieLoc.T("cast_release"), buttonLabel);
+        else GUI.Label(r, Tenths(player.CastRemaining), bigNumber);
+    }
+
+    // Conto alla rovescia sul terreno, accanto al punto di mira (rosso -> verde).
+    private void DrawCastWorld()
+    {
+        if (player.CastIndex < 0) return;
+        Camera cam = Camera.main;
+        if (cam == null) return;
+        Vector3 sp = cam.WorldToScreenPoint(player.Aim.Point + Vector3.up * 0.3f);
+        if (sp.z < 0f) return;
+        float s = controls.GuiScale;
+        Color c = BestieAbilityIndicator.ColorFor(player.CastReady, player.CastValid);
+        Rect r = new Rect(sp.x / s - 80f, (Screen.height - sp.y) / s - 56f, 160f, 40f);
+        Fill(new Rect(r.x + 14f, r.y + 6f, 132f, 28f), new Color(0f, 0f, 0f, 0.55f));
+        Color keep = bigNumber.normal.textColor;
+        bigNumber.normal.textColor = c;
+        GUI.Label(r, player.CastReady ? BestieLoc.T("cast_release") : Tenths(player.CastRemaining), bigNumber);
+        bigNumber.normal.textColor = keep;
+    }
+
+    private void DrawCastMessage(float w, float h)
+    {
+        string key = player.CastMessageKey;
+        if (key.Length == 0) return;
+        GUI.Label(new Rect(w * 0.5f - 260f, h * 0.42f, 520f, 44f), BestieLoc.T(key), resultLabel);
     }
 
     private void DrawPauseButton(Color panel)
