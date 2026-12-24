@@ -1,17 +1,31 @@
 using UnityEngine;
 
-public enum BestieAbilityKind { Dash, Area, Line, Zone, Buff }
+public enum BestieAbilityKind { Dash, Area, Line, Zone, Buff, Cone }
+public enum BestieTargeting { Self, Direction, Ground, Cone }
+public enum BestieIndicatorType { SelfRing, Circle, Line, Cone }
+public enum BestieReleaseMode { OnRelease, OnReady }
 public enum BestieAttackShape { Arc, Line }
 public enum BestieModeId { ThreeVsThree = 0, DefendKing = 1, FreeArena = 2, Training = 3 }
 
-// Abilita': un solo schema dati copre tutti i personaggi (scatto, area, linea, zona a terra, potenziamento).
+// Abilita': un solo schema dati per tutte le armi. Tutti i parametri sono configurabili qui (nessun valore nei pulsanti):
+// Range = MaxRange, Radius = AreaRadius, Duration = ChannelDuration (durata della canalizzazione o del potenziamento).
 public class BestieAbility
 {
-    public string NameKey, InfoKey;
+    public string Id, NameKey;
     public BestieAbilityKind Kind;
-    public float Damage, Cooldown, Duration, Range, Radius, Heal, Invulnerable, Knockback;
+    public BestieTargeting Targeting;
+    public BestieIndicatorType IndicatorType;
+    public BestieReleaseMode ReleaseMode;
+    public float Damage, Cooldown, Duration, Range, MinRange, Radius, ConeAngle, CastTime;
+    public float Heal, Invulnerable, Knockback;
     public float SpeedMult = 1f;
+    public float MovementSpeedMultiplier = 0.5f;      // velocita' di movimento durante la preparazione
     public int Ticks = 1;
+    public bool MovementWhileCasting = true, CanRotateWhileCasting = true, CanCancel = true, Interruptible = true;
+
+    public float MaxRange { get { return Range; } }
+    public float AreaRadius { get { return Radius; } }
+    public float ChannelDuration { get { return Duration; } }
 }
 
 public class BestieCharacter
@@ -77,16 +91,6 @@ public static class BestieDatabase
         return new[] { new Color(r1, g1, b1), new Color(r2, g2, b2), new Color(r3, g3, b3) };
     }
 
-    private static BestieAbility Ab(string key, BestieAbilityKind kind, float dmg, float cd, float dur, float range,
-        float radius, float heal, float inv, float knock, float spd, int ticks)
-    {
-        return new BestieAbility
-        {
-            NameKey = key + "_n", InfoKey = key + "_i", Kind = kind, Damage = dmg, Cooldown = cd, Duration = dur,
-            Range = range, Radius = radius, Heal = heal, Invulnerable = inv, Knockback = knock, SpeedMult = spd, Ticks = ticks
-        };
-    }
-
     private static BestieCharacter[] BuildCharacters()
     {
         return new[]
@@ -97,12 +101,7 @@ public static class BestieDatabase
                 MaxHealth = 130f, Speed = 3.9f, BaseDamage = 20f, Shape = BestieAttackShape.Arc,
                 Range = new[] { 2.6f, 2.6f, 3.6f }, Lockout = new[] { 0.38f, 0.42f, 0.70f }, MinDot = new[] { 0.35f, 0.35f, -0.25f },
                 SkinColors = Skins(0.55f, 0.29f, 0.16f, 0.22f, 0.24f, 0.34f, 0.76f, 0.60f, 0.20f), ModelResource = "Characters/orso",
-                Abilities = new[]
-                {
-                    Ab("ab_orso1", BestieAbilityKind.Dash, 32f, 5f, 0f, 3.2f, 2.3f, 0f, 0f, 5f, 1f, 1),
-                    Ab("ab_orso2", BestieAbilityKind.Area, 38f, 8f, 0f, 0f, 3.5f, 0f, 0f, 6f, 1f, 1),
-                    Ab("ab_orso3", BestieAbilityKind.Buff, 0f, 12f, 0.55f, 0f, 0f, 35f, 0.55f, 0f, 1f, 1)
-                }
+                Abilities = BestieWeaponDatabase.DefaultAbilities("orso")
             },
             new BestieCharacter
             {
@@ -110,12 +109,7 @@ public static class BestieDatabase
                 MaxHealth = 80f, Speed = 4.6f, BaseDamage = 14f, Shape = BestieAttackShape.Line, AttackWidth = 0.9f,
                 Range = new[] { 7f, 7f, 8f }, Lockout = new[] { 0.34f, 0.36f, 0.60f }, MinDot = new[] { 0f, 0f, 0f },
                 SkinColors = Skins(0.50f, 0.52f, 0.56f, 0.18f, 0.20f, 0.26f, 0.85f, 0.88f, 0.92f), ModelResource = "Characters/lupo",
-                Abilities = new[]
-                {
-                    Ab("ab_lupo1", BestieAbilityKind.Zone, 9f, 9f, 1.6f, 6f, 2.8f, 0f, 0f, 0f, 1f, 4),
-                    Ab("ab_lupo2", BestieAbilityKind.Line, 40f, 6f, 0f, 10f, 1.1f, 0f, 0f, 2f, 1f, 1),
-                    Ab("ab_lupo3", BestieAbilityKind.Buff, 0f, 10f, 3f, 0f, 0f, 0f, 0.25f, 0f, 1.6f, 1)
-                }
+                Abilities = BestieWeaponDatabase.DefaultAbilities("lupo")
             },
             new BestieCharacter
             {
@@ -123,12 +117,7 @@ public static class BestieDatabase
                 MaxHealth = 110f, Speed = 4.1f, BaseDamage = 18f, Shape = BestieAttackShape.Arc,
                 Range = new[] { 2.9f, 2.9f, 3.8f }, Lockout = new[] { 0.40f, 0.44f, 0.72f }, MinDot = new[] { 0.40f, 0.40f, -0.10f },
                 SkinColors = Skins(0.70f, 0.52f, 0.30f, 0.90f, 0.88f, 0.82f, 0.25f, 0.45f, 0.28f), ModelResource = "Characters/cervo",
-                Abilities = new[]
-                {
-                    Ab("ab_cervo1", BestieAbilityKind.Line, 34f, 5f, 0f, 5f, 1.2f, 0f, 0f, 3f, 1f, 1),
-                    Ab("ab_cervo2", BestieAbilityKind.Buff, 0f, 11f, 1.5f, 0f, 0f, 10f, 1.5f, 0f, 1f, 1),
-                    Ab("ab_cervo3", BestieAbilityKind.Dash, 30f, 9f, 0f, 4.5f, 2f, 0f, 0f, 6f, 1f, 1)
-                }
+                Abilities = BestieWeaponDatabase.DefaultAbilities("cervo")
             },
             new BestieCharacter
             {
@@ -136,12 +125,7 @@ public static class BestieDatabase
                 MaxHealth = 75f, Speed = 5.2f, BaseDamage = 16f, Shape = BestieAttackShape.Arc,
                 Range = new[] { 2.4f, 2.4f, 3.2f }, Lockout = new[] { 0.30f, 0.32f, 0.55f }, MinDot = new[] { 0.30f, 0.30f, -0.30f },
                 SkinColors = Skins(0.90f, 0.45f, 0.15f, 0.60f, 0.60f, 0.62f, 0.70f, 0.12f, 0.15f), ModelResource = "Characters/volpe",
-                Abilities = new[]
-                {
-                    Ab("ab_volpe1", BestieAbilityKind.Area, 15f, 4.5f, 0.4f, 0f, 2.8f, 0f, 0f, 2f, 1f, 2),
-                    Ab("ab_volpe2", BestieAbilityKind.Dash, 18f, 7f, 0f, 4.5f, 1.8f, 0f, 0.6f, 2f, 1f, 1),
-                    Ab("ab_volpe3", BestieAbilityKind.Area, 10f, 12f, 1.8f, 0f, 3f, 0f, 0f, 1f, 1f, 6)
-                }
+                Abilities = BestieWeaponDatabase.DefaultAbilities("volpe")
             },
             new BestieCharacter
             {
@@ -149,12 +133,7 @@ public static class BestieDatabase
                 MaxHealth = 70f, Speed = 4.3f, BaseDamage = 13f, Shape = BestieAttackShape.Line, AttackWidth = 1f,
                 Range = new[] { 6f, 6f, 7f }, Lockout = new[] { 0.40f, 0.42f, 0.70f }, MinDot = new[] { 0f, 0f, 0f },
                 SkinColors = Skins(0.50f, 0.42f, 0.33f, 0.40f, 0.25f, 0.60f, 0.90f, 0.90f, 0.95f), ModelResource = "Characters/gufo",
-                Abilities = new[]
-                {
-                    Ab("ab_gufo1", BestieAbilityKind.Line, 36f, 4f, 0f, 9f, 0.9f, 0f, 0f, 1f, 1f, 1),
-                    Ab("ab_gufo2", BestieAbilityKind.Dash, 0f, 8f, 0f, 5f, 0f, 0f, 0.8f, 0f, 1f, 1),
-                    Ab("ab_gufo3", BestieAbilityKind.Zone, 55f, 14f, 0f, 5f, 3.6f, 0f, 0f, 6f, 1f, 1)
-                }
+                Abilities = BestieWeaponDatabase.DefaultAbilities("gufo")
             }
         };
     }
