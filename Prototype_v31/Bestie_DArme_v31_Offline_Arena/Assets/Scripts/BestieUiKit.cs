@@ -9,7 +9,7 @@ public static class BestieUiKit
     public static readonly Color Bordeaux = new Color(0.45f, 0.08f, 0.12f);
     public static readonly Color Parchment = new Color(0.93f, 0.88f, 0.76f);
 
-    public static GUIStyle Title, H1, H1Wrap, H2, Label, Small, Center, Btn, BtnGold, BtnSel, BtnOff, PanelBox, Field;
+    public static GUIStyle Title, H1, H1Wrap, H2, Label, Small, SmallBold, Tiny, Center, Btn, BtnGold, BtnSel, BtnOff, PanelBox, Field;
     public static float W = 960f, H = 540f, Scale = 1f;
 
     private static int builtVersion = -1;
@@ -90,6 +90,8 @@ public static class BestieUiKit
         H2 = MakeLabel(Mathf.RoundToInt(19 * ts), FontStyle.Bold, TextAnchor.MiddleLeft, hc ? Color.white : Parchment, false);
         Label = MakeLabel(Mathf.RoundToInt(16 * ts), FontStyle.Normal, TextAnchor.UpperLeft, txt, true);
         Small = MakeLabel(Mathf.RoundToInt(13 * ts), FontStyle.Normal, TextAnchor.UpperLeft, txt, true);
+        SmallBold = MakeLabel(Mathf.RoundToInt(14 * ts), FontStyle.Bold, TextAnchor.UpperLeft, hc ? Color.white : Parchment, false);
+        Tiny = MakeLabel(Mathf.RoundToInt(12 * ts), FontStyle.Normal, TextAnchor.UpperLeft, txt, false);
         Center = MakeLabel(Mathf.RoundToInt(16 * ts), FontStyle.Normal, TextAnchor.MiddleCenter, txt, true);
 
         Field = new GUIStyle(GUI.skin.textField);

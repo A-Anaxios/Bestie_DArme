@@ -1,0 +1,144 @@
+name: Android APK v31
+
+on:
+  push:
+    branches: [feature/v31-weapon-selection-ability-targeting]
+    paths:
+      - 'Prototype_v31/**'
+      - '.github/workflows/android-apk-v31.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: android-apk-v31-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write   # serve per pubblicare l'APK come Release
+
+env:
+  PROJECT_PATH: Prototype_v31/Bestie_DArme_v31_Offline_Arena
+  APK_NAME: Bestie_DArme_v31
+  GAMECI_CLI_TAG: v0.1.83
+  # Segreti richiesti: UNITY_EMAIL (o UNITY_MAIL) e UNITY_PASSWORD. GitHub li maschera come ***.
+  UNITY_EMAIL: ${{ secrets.UNITY_EMAIL || secrets.UNITY_MAIL }}
+  UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+
+jobs:
+  build:
+    name: Build APK Android v31
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verifica segreti Unity (senza stamparli)
+        run: |
+          if [ -z "$UNITY_EMAIL" ] || [ -z "$UNITY_PASSWORD" ]; then
+            echo "::error::Segreti mancanti: servono UNITY_EMAIL (o UNITY_MAIL) e UNITY_PASSWORD."
+            exit 1
+          fi
+          echo "Segreti Unity presenti."
+
+      - name: Libera spazio sul runner
+        uses: jlumbroso/free-disk-space@v1.3.1
+        with:
+          tool-cache: false
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: false
+          docker-images: false
+          swap-storage: true
+
+      - name: Cache Library
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.PROJECT_PATH }}/Library
+          key: Library-Android-v31-${{ hashFiles(format('{0}/Packages/manifest.json', env.PROJECT_PATH), format('{0}/ProjectSettings/ProjectVersion.txt', env.PROJECT_PATH)) }}
+          restore-keys: |
+            Library-Android-v31-
+
+      - name: Info runner
+        run: |
+          df -h / | tail -1
+          echo "CPU: $(nproc)"
+          free -m | sed -n 2p
+          date -u
+
+      - name: Attiva licenza e compila APK (game-ci CLI)
+        shell: bash
+        timeout-minutes: 100
+        run: |
+          START=$(date +%s)
+          mkdir -p "$RUNNER_TEMP/gameci"
+          curl -fsSL "https://github.com/game-ci/cli/releases/download/${GAMECI_CLI_TAG}/game-ci-linux-x64.tar.gz" | tar xz -C "$RUNNER_TEMP/gameci"
+          cd "$GITHUB_WORKSPACE"
+          "$RUNNER_TEMP/gameci/game-ci" build "$PROJECT_PATH" \
+            --targetPlatform Android \
+            --androidExportType androidPackage \
+            --buildMethod BestieBuild.BuildAndroid \
+            --buildName "$APK_NAME" \
+            --versioningStrategy None 2>&1 | tee build.log
+          echo "Durata build: $(( $(date +%s) - START )) s" | tee -a build.log
+
+      - name: Verifica esistenza e integrita' dell'APK
+        run: |
+          ls -la build/Android || true
+          APK="build/Android/${APK_NAME}.apk"
+          if [ ! -s "$APK" ]; then
+            echo "::error::APK non trovato o vuoto: $APK"
+            exit 1
+          fi
+          SIZE=$(stat -c%s "$APK")
+          echo "Dimensione: $SIZE byte"
+          if [ "$SIZE" -lt 5000000 ]; then
+            echo "::error::APK troppo piccolo ($SIZE byte)"
+            exit 1
+          fi
+          unzip -tq "$APK" || { echo "::error::Archivio APK corrotto"; exit 1; }
+          unzip -l "$APK" | grep -E "AndroidManifest.xml|lib/arm64-v8a/libil2cpp.so|lib/arm64-v8a/libunity.so" || { echo "::error::APK incompleto (mancano manifest o librerie ARM64)"; exit 1; }
+          sha256sum "$APK"
+
+      - name: Riepilogo diagnostico
+        if: always()
+        run: |
+          {
+            echo "### Diagnostica build Android v31"
+            echo '```'
+            grep -E "\[BestieBuild\]|error CS|warning CS|Exception|Durata build" build.log 2>/dev/null | tail -40 || true
+            grep "variants ready" build.log 2>/dev/null | tail -1 || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Carica APK come Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bestie-DArme-v31-Android-APK
+          path: build/Android/*.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Pubblica APK come Release (download diretto)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="build-v31-${{ github.run_number }}"
+          gh release create "$TAG" build/Android/*.apk \
+            --target "$GITHUB_SHA" \
+            --prerelease \
+            --title "Bestie D'Arme v31 - build ${{ github.run_number }}" \
+            --notes "APK Android v31 generato da GitHub Actions (commit ${GITHUB_SHA::7}). Se e' gia' installata un'altra versione, disinstallarla prima: ogni build ha una firma di debug diversa."
+          {
+            echo "### APK scaricabile"
+            echo "https://github.com/${{ github.repository }}/releases/tag/$TAG"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Carica log di build (se fallisce)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log-v31
+          path: build.log
+          if-no-files-found: ignore
+          retention-days: 7

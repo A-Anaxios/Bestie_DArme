@@ -25,6 +25,9 @@ public static class BestieSelfTest
         Run("traduzioni", TestLocalization);
         Run("salvataggi", TestPersistence);
         Run("logica", TestLogic);
+        Run("armi e abilita'", TestWeapons);
+        Run("cast", TestCast);
+        Run("puntamento", TestTargeting);
         Debug.Log("[BestieSelfTest] RISULTATO: " + passed + " superati, " + failed + " falliti");
         return failed == 0;
     }
@@ -102,7 +105,7 @@ public static class BestieSelfTest
     private static readonly string[] KeyPrefixes =
     {
         "menu", "tab", "set", "key", "ts", "cb", "q", "sub", "ab", "ch", "map", "mode", "skin", "hud", "pause", "res", "tip", "tut",
-        "stat", "mis", "lead", "lbl", "status", "btn", "obs", "train", "coll", "prof", "cred", "main", "hint", "profile"
+        "stat", "mis", "lead", "lbl", "status", "btn", "obs", "train", "coll", "prof", "cred", "main", "hint", "profile", "wp", "wa", "desc", "cast", "type"
     };
 
     // Esclude falsi positivi: "btn_scale" (chiave PlayerPrefs), "tip_" (chiave costruita a runtime) e le basi dei nomi
@@ -122,7 +125,12 @@ public static class BestieSelfTest
         foreach (BestieCharacter c in BestieDatabase.Characters)
         {
             keys.Add(c.NameKey); keys.Add(c.DescKey); keys.Add(c.RoleKey); keys.Add(c.StrengthKey); keys.Add(c.WeaknessKey);
-            foreach (BestieAbility a in c.Abilities) { keys.Add(a.NameKey); keys.Add(a.InfoKey); }
+            foreach (BestieAbility a in c.Abilities) keys.Add(a.NameKey);
+        }
+        foreach (BestieWeapon w in BestieWeaponDatabase.All)
+        {
+            keys.Add(w.NameKey); keys.Add(w.DescKey);
+            foreach (BestieAbility a in w.Abilities) keys.Add(a.NameKey);
         }
         foreach (BestieMap m in BestieDatabase.Maps) { keys.Add(m.NameKey); keys.Add(m.DescKey); keys.Add(m.HazardKey); }
         foreach (BestieMode m in BestieDatabase.Modes) { keys.Add(m.NameKey); keys.Add(m.DescKey); keys.Add(m.MissingKey); }
@@ -191,6 +199,12 @@ public static class BestieSelfTest
             Check("lingua salvata", BestieLoc.Current == BestieLang.De);
             BestieLoc.Current = BestieLang.It;
 
+            BestieWeaponSelection.Set("gufo", "gufo_tome");
+            Check("arma selezionata salvata", BestieWeaponSelection.Get("gufo") == "gufo_tome" && BestieSave.GetString("weapon_gufo", "") == "gufo_tome");
+            BestieWeaponSelection.Set("orso", "gufo_tome");
+            Check("arma di un altro personaggio rifiutata", BestieWeaponSelection.Get("orso") == "orso_hammer");
+            Check("arma predefinita senza scelta salvata", BestieWeaponSelection.Get("cervo") == "cervo_sword");
+
             BestieGameManager gm = go.AddComponent<BestieGameManager>();
             go.SendMessage("Awake");
             Check("GameManager inizializzato", BestieGameManager.Instance == gm && gm.Profile != null);
@@ -214,6 +228,120 @@ public static class BestieSelfTest
             PlayerPrefs.DeleteAll();
             BestieLoc.Current = BestieLang.It;
         }
+    }
+
+
+    // ------------------------------------------------------------------ armi e abilita'
+    private static void TestWeapons()
+    {
+        Check("15 armi", BestieWeaponDatabase.All.Length == 15);
+        HashSet<string> wids = new HashSet<string>(), aids = new HashSet<string>();
+        bool per = true, okParams = true;
+        foreach (BestieCharacter c in BestieDatabase.Characters)
+        {
+            BestieWeapon[] ws = BestieWeaponDatabase.ForCharacter(c.Id);
+            per &= ws.Length == 3;
+            foreach (BestieWeapon w in ws)
+            {
+                wids.Add(w.Id);
+                per &= w.Abilities.Length == 3 && w.DamageMult > 0f && w.LockoutMult > 0f;
+                foreach (BestieAbility a in w.Abilities)
+                {
+                    aids.Add(a.Id);
+                    okParams &= a.Cooldown > 0f && a.CastTime >= 0f && a.Ticks >= 1;
+                    okParams &= a.Targeting == BestieTargeting.Self || a.Range > 0f;
+                    okParams &= a.Targeting != BestieTargeting.Cone || a.ConeAngle > 0f;
+                    okParams &= a.Targeting != BestieTargeting.Ground || (a.Radius > 0f && a.MinRange < a.Range);
+                    okParams &= a.Kind != BestieAbilityKind.Line || a.Radius > 0f;
+                    okParams &= a.Kind != BestieAbilityKind.Cone || a.ConeAngle > 0f;
+                    okParams &= a.Ticks == 1 || a.Duration > 0f;
+                }
+            }
+        }
+        Check("3 armi per personaggio, 3 abilita' per arma", per);
+        Check("id stabili e unici (15 armi, 45 abilita')", wids.Count == 15 && aids.Count == 45);
+        Check("parametri delle abilita' coerenti (portata, area, cono, canale)", okParams);
+        BestieAbility[] h = BestieLoadout.For("orso", "orso_hammer"), ax = BestieLoadout.For("orso", "orso_axe"), mu = BestieLoadout.For("orso", "orso_maul");
+        Check("cambio arma aggiorna tutte e 3 le abilita'", h[0].Id != ax[0].Id && h[1].Id != ax[1].Id && h[2].Id != ax[2].Id && ax[0].Id != mu[0].Id);
+        Check("abilita' di base del personaggio = prima arma", BestieDatabase.GetCharacter("orso").Abilities[0].Id == "orso_hammer_1");
+        Check("testi di anteprima abilita' non vuoti", BestieAbilityPreview.Description(ax[1]).Length > 10 && BestieAbilityPreview.StatsLine(ax[1]).Length > 10 && BestieAbilityPreview.WeaponStats(BestieWeaponDatabase.Get("orso_maul")).Length > 5);
+    }
+
+    // ------------------------------------------------------------------ cast: rosso fino al completamento, poi verde
+    private static BestieAbility TestAb(float cast, bool cancel, bool interrupt, BestieReleaseMode rel)
+    {
+        return new BestieAbility { Id = "t", CastTime = cast, CanCancel = cancel, Interruptible = interrupt, ReleaseMode = rel, Targeting = BestieTargeting.Ground, Range = 6f, MinRange = 1f, Radius = 2f, Cooldown = 1f };
+    }
+
+    private static void TestCast()
+    {
+        Color red = BestieAbilityIndicator.ColorFor(false, true), green = BestieAbilityIndicator.ColorFor(true, true), bad = BestieAbilityIndicator.ColorFor(true, false);
+        Check("colori: rosso se non pronta, verde se pronta, rosso se bersaglio non valido", red.r > 0.9f && red.g < 0.3f && green.g > 0.9f && green.r < 0.3f && bad.r > 0.9f && bad.g < 0.3f);
+
+        BestieCastState s = new BestieCastState();
+        s.Begin(TestAb(1.5f, true, true, BestieReleaseMode.OnRelease));
+        Check("cast 1,5 s: a 0,0 s rosso, avanzamento 0", !s.Ready && s.Progress01 == 0f && Mathf.Approximately(s.Remaining, 1.5f));
+        s.Tick(0.5f);
+        Check("cast: a 0,5 s ancora rosso (33%)", !s.Ready && Mathf.Abs(s.Progress01 - 0.3333f) < 0.01f);
+        s.Tick(0.5f);
+        Check("cast: a 1,0 s quasi completato, ancora rosso", !s.Ready && s.Remaining > 0.4f);
+        Check("rilascio a 1,0 s annulla senza eseguire", s.Release(false) == BestieCastResult.Cancel);
+        s.Begin(TestAb(1.5f, true, true, BestieReleaseMode.OnRelease));
+        s.Tick(0.5f); s.Tick(0.5f); s.Tick(0.5f);
+        Check("cast: a 1,5 s verde, pronta", s.Ready && Mathf.Approximately(s.Progress01, 1f));
+        Check("rilascio da verde esegue", s.Release(false) == BestieCastResult.Execute);
+        s.Begin(TestAb(1.5f, true, true, BestieReleaseMode.OnRelease));
+        s.Tick(1.5f);
+        Check("annullamento (dito riportato sul pulsante) anche da verde", s.Release(true) == BestieCastResult.Cancel);
+
+        s.Begin(TestAb(0f, true, true, BestieReleaseMode.OnRelease));
+        Check("abilita' senza cast time: subito pronta, rilascio esegue", s.Ready && s.Release(false) == BestieCastResult.Execute);
+
+        s.Begin(TestAb(1f, false, true, BestieReleaseMode.OnRelease));
+        Check("non annullabile: rilascio anticipato continua il cast", s.Release(false) == BestieCastResult.ContinueCasting && s.ReleasedEarly);
+        Check("... ed esegue da sola al completamento", !s.Tick(0.5f) && s.Tick(0.6f));
+
+        s.Begin(TestAb(1f, true, true, BestieReleaseMode.OnReady));
+        Check("modalita' OnReady: esegue da sola al completamento", !s.Tick(0.5f) && s.Tick(0.6f));
+        s.Begin(TestAb(0f, true, true, BestieReleaseMode.OnReady));
+        Check("OnReady senza cast time: esegue al primo aggiornamento", s.Tick(0.01f));
+
+        s.Begin(TestAb(1.5f, true, true, BestieReleaseMode.OnRelease));
+        s.Tick(0.4f);
+        Check("interruzione di un'abilita' interrompibile in preparazione", s.Interrupt() && !s.Active);
+        s.Begin(TestAb(1.5f, true, false, BestieReleaseMode.OnRelease));
+        s.Tick(0.4f);
+        Check("abilita' non interrompibile: l'interruzione non ha effetto", !s.Interrupt() && s.Active);
+        s.Begin(TestAb(1.5f, true, true, BestieReleaseMode.OnRelease));
+        s.Tick(1.6f);
+        Check("da verde il cast non si interrompe piu'", !s.Interrupt() && s.Ready);
+    }
+
+    // ------------------------------------------------------------------ puntamento: portata, aree, coni
+    private static void TestTargeting()
+    {
+        Vector3 o = Vector3.zero, fwd = Vector3.forward;
+        BestieAbility g = TestAb(1f, true, true, BestieReleaseMode.OnRelease);
+        BestieAim a = BestieAbilityTargeting.FromDrag(g, o, fwd, new Vector2(0f, 3f), true, false, Vector3.zero, true);
+        Check("area: trascinamento oltre il raggio limitato alla portata massima", Mathf.Approximately(a.Distance, 6f) && a.InRange && Mathf.Abs(a.Point.z - 6f) < 0.01f);
+        a = BestieAbilityTargeting.FromDrag(g, o, fwd, new Vector2(0.01f, 0.01f), true, false, Vector3.zero, true);
+        Check("area: mira minima rispetta la distanza minima", a.Distance >= 1f && a.Distance < 1.3f);
+        a = BestieAbilityTargeting.FromPoint(g, o, fwd, new Vector3(0f, 0f, 20f));
+        Check("mouse: punto oltre la portata -> fuori portata (non eseguibile), mira ferma al limite", !a.InRange && Mathf.Approximately(a.Distance, 6f));
+        a = BestieAbilityTargeting.FromPoint(g, o, fwd, new Vector3(0f, 0f, 4f));
+        Check("mouse: punto entro la portata valido", a.InRange && Mathf.Approximately(a.Distance, 4f));
+        a = BestieAbilityTargeting.FromDrag(g, o, fwd, Vector2.zero, false, true, new Vector3(3f, 0f, 0f), true);
+        Check("mira assistita: senza trascinamento punta al nemico vicino", a.Direction.x > 0.99f && Mathf.Approximately(a.Distance, 3f));
+
+        BestieAbility d = new BestieAbility { Id = "d", Targeting = BestieTargeting.Direction, Range = 9f, Radius = 1f };
+        a = BestieAbilityTargeting.FromDrag(d, o, fwd, new Vector2(1f, 0f), true, false, Vector3.zero, true);
+        Check("direzionale: direzione dal trascinamento, lunghezza = portata massima", a.Direction.x > 0.99f && Mathf.Approximately(a.Distance, 9f) && a.HasDirection);
+        BestieAbility sf = new BestieAbility { Id = "s", Targeting = BestieTargeting.Self, Radius = 3f };
+        a = BestieAbilityTargeting.FromDrag(sf, o, fwd, new Vector2(1f, 1f), true, false, Vector3.zero, true);
+        Check("senza puntamento: nessuna direzione richiesta, centro sul personaggio", !a.HasDirection && a.Point == o);
+        Check("cono: dentro l'angolo e la portata", BestieAbilityTargeting.InCone(o, fwd, 4f, 90f, new Vector3(0f, 0f, 3f)));
+        Check("cono: fuori dall'angolo", !BestieAbilityTargeting.InCone(o, fwd, 4f, 90f, new Vector3(3f, 0f, 0.5f)));
+        Check("cono: oltre la portata", !BestieAbilityTargeting.InCone(o, fwd, 4f, 90f, new Vector3(0f, 0f, 5f)));
     }
 
     // ------------------------------------------------------------------ logica

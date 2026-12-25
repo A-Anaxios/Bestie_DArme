@@ -11,6 +11,7 @@ public class BestieMenuBackdrop : MonoBehaviour
     private Transform previewRoot, hero;
     private BestieCharacter shownDef;
     private int shownSkin = -1;
+    private string shownWeapon;
     private float yaw = 160f, dragIdle, currentX, targetAnchor = 0.27f;
     private const float CamDistance = 9f;
 
@@ -96,13 +97,14 @@ public class BestieMenuBackdrop : MonoBehaviour
         warm.range = 9f;
     }
 
-    public void SetPreview(BestieCharacter def, int skin)
+    public void SetPreview(BestieCharacter def, int skin, string weaponId = null)
     {
-        if (def == shownDef && skin == shownSkin && hero != null) return;
+        if (def == shownDef && skin == shownSkin && weaponId == shownWeapon && hero != null) return;
         shownDef = def;
         shownSkin = skin;
+        shownWeapon = weaponId;
         if (hero != null) Destroy(hero.gameObject);
-        GameObject m = BestieCharacterFactory.CreateModel(def, "Preview Hero", skin, Vector3.zero);
+        GameObject m = BestieCharacterFactory.CreateModel(def, "Preview Hero", skin, Vector3.zero, weaponId);
         hero = m.transform;
         hero.SetParent(previewRoot, false);
         hero.localPosition = new Vector3(0f, 0.8f, 0f);

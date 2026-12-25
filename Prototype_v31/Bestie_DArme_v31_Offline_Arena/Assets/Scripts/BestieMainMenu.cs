@@ -79,7 +79,7 @@ public class BestieMainMenu : MonoBehaviour
     {
         BestieGameManager gm = Game;
         int idx = Characters.ViewIndex;
-        Backdrop.SetPreview(Characters.View, gm != null ? gm.SelectedSkin(idx) : 0);
+        Backdrop.SetPreview(Characters.View, gm != null ? gm.SelectedSkin(idx) : 0, BestieWeaponSelection.Get(Characters.View.Id));
     }
 
     private void Update()

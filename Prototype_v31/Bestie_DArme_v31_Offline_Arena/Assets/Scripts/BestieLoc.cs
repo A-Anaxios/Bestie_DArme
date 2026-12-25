@@ -307,6 +307,110 @@ cb_prot|PROTANOPIA|PROTANOPIA|PROTANOPIE|PROTANOPIA
 cb_deut|DEUTERANOPIA|DEUTERANOPIA|DEUTERANOPIE|DEUTERANOPIA
 cb_trit|TRITANOPIA|TRITANOPIA|TRITANOPIE|TRITANOPIA
 cb_sample|Squadra alleata / nemica|Ally / enemy team|Verbündete / Feinde|Equipo aliado / enemigo
+wp_orso_hammer_n|Martello del Guardiano|Guardian's Hammer|Hammer des Wächters|Martillo del Guardián
+wp_orso_hammer_d|Il martello della Guardia del Re: equilibrato, con colpi ad area e cura.|The King's Guard hammer: balanced, with area hits and healing.|Der Hammer der Königswache: ausgewogen, mit Flächentreffern und Heilung.|El martillo de la Guardia del Rey: equilibrado, con golpes de área y curación.
+wp_orso_axe_n|Ascia da Guerra|War Axe|Kriegsaxt|Hacha de guerra
+wp_orso_axe_d|Più veloce e ampia: fendenti ad arco e turbini.|Faster and wider: arc cleaves and whirlwinds.|Schneller und breiter: Bogenhiebe und Wirbel.|Más rápida y amplia: tajos en arco y torbellinos.
+wp_orso_maul_n|Maglio Corazzato|Armored Maul|Gepanzerter Schlägel|Mazo acorazado
+wp_orso_maul_d|Lento ma devastante: terremoti e difese di pietra.|Slow but devastating: earthquakes and stone defenses.|Langsam, aber verheerend: Erdbeben und Steinverteidigung.|Lento pero devastador: terremotos y defensas de piedra.
+wp_lupo_longbow_n|Arco Lungo|Longbow|Langbogen|Arco largo
+wp_lupo_longbow_d|Massima portata: frecce perforanti e piogge di frecce.|Maximum range: piercing arrows and arrow rain.|Maximale Reichweite: durchschlagende Pfeile und Pfeilregen.|Máximo alcance: flechas perforantes y lluvias de flechas.
+wp_lupo_recurve_n|Arco Ricurvo|Recurve Bow|Reflexbogen|Arco recurvo
+wp_lupo_recurve_d|Veloce e mobile: raffiche e schivate.|Fast and mobile: volleys and tumbles.|Schnell und beweglich: Salven und Rollen.|Rápido y móvil: ráfagas y volteretas.
+wp_lupo_crossbow_n|Balestra|Crossbow|Armbrust|Ballesta
+wp_lupo_crossbow_d|Colpi lenti ma potentissimi, con trappole.|Slow but very powerful shots, with traps.|Langsame, aber sehr starke Schüsse, mit Fallen.|Disparos lentos pero potentísimos, con trampas.
+wp_cervo_sword_n|Spada e Scudo|Sword and Shield|Schwert und Schild|Espada y escudo
+wp_cervo_sword_d|Equilibrio fra attacco e difesa.|Balance between attack and defense.|Gleichgewicht zwischen Angriff und Verteidigung.|Equilibrio entre ataque y defensa.
+wp_cervo_greatsword_n|Spadone|Greatsword|Zweihänder|Mandoble
+wp_cervo_greatsword_d|Colpi pesanti ad ampio raggio.|Heavy blows with a wide reach.|Schwere Schläge mit großer Reichweite.|Golpes pesados de gran alcance.
+wp_cervo_spear_n|Lancia|Spear|Speer|Lanza
+wp_cervo_spear_d|Grande portata e scatti precisi.|Long reach and precise dashes.|Große Reichweite und präzise Sprünge.|Gran alcance y arremetidas precisas.
+wp_volpe_daggers_n|Doppio Pugnale|Twin Daggers|Doppeldolche|Dagas gemelas
+wp_volpe_daggers_d|Rapidità e colpi multipli.|Speed and multiple hits.|Tempo und Mehrfachtreffer.|Rapidez y golpes múltiples.
+wp_volpe_claws_n|Artigli|Claws|Klauen|Garras
+wp_volpe_claws_d|Attacchi velocissimi a breve distanza.|Very fast attacks at close range.|Blitzschnelle Angriffe aus nächster Nähe.|Ataques velocísimos a corta distancia.
+wp_volpe_scimitar_n|Lama Ricurva|Curved Blade|Krummklinge|Hoja curva
+wp_volpe_scimitar_d|Tagli ampi e un'esecuzione devastante.|Wide cuts and a devastating execution.|Weite Hiebe und eine verheerende Hinrichtung.|Cortes amplios y una ejecución devastadora.
+wp_gufo_staff_n|Bastone Arcano|Arcane Staff|Arkaner Stab|Bastón arcano
+wp_gufo_staff_d|Raggi ed esplosioni arcane.|Arcane beams and explosions.|Arkane Strahlen und Explosionen.|Rayos y explosiones arcanas.
+wp_gufo_scepter_n|Scettro|Scepter|Zepter|Cetro
+wp_gufo_scepter_d|Fulmini rapidi e barriere.|Quick lightning and barriers.|Schnelle Blitze und Barrieren.|Rayos rápidos y barreras.
+wp_gufo_tome_n|Grimorio|Grimoire|Grimoire|Grimorio
+wp_gufo_tome_d|Magie lente ma potenti, con cura.|Slow but powerful spells, with healing.|Langsame, aber starke Zauber, mit Heilung.|Hechizos lentos pero poderosos, con curación.
+wa_orso_hammer_1_n|Carica devastante|Crushing Charge|Verheerender Ansturm|Carga devastadora
+wa_orso_hammer_2_n|Martellata ad area|Area Slam|Flächenschlag|Martillazo de área
+wa_orso_hammer_3_n|Fortezza del Re|King's Fortress|Festung des Königs|Fortaleza del Rey
+wa_orso_axe_1_n|Fendente ad arco|Arc Cleave|Bogenhieb|Tajo en arco
+wa_orso_axe_2_n|Turbine d'acciaio|Steel Whirlwind|Stahlwirbel|Torbellino de acero
+wa_orso_axe_3_n|Grido di battaglia|Battle Cry|Schlachtruf|Grito de batalla
+wa_orso_maul_1_n|Terremoto|Earthquake|Erdbeben|Terremoto
+wa_orso_maul_2_n|Frantumascudi|Shieldbreaker|Schildbrecher|Rompescudos
+wa_orso_maul_3_n|Armatura di pietra|Stone Armor|Steinrüstung|Armadura de piedra
+wa_lupo_longbow_1_n|Pioggia di frecce|Arrow Rain|Pfeilregen|Lluvia de flechas
+wa_lupo_longbow_2_n|Freccia perforante|Piercing Arrow|Durchschlagender Pfeil|Flecha perforante
+wa_lupo_longbow_3_n|Passo del predatore|Predator Stride|Raubtierschritt|Paso del depredador
+wa_lupo_recurve_1_n|Raffica|Volley|Salve|Ráfaga
+wa_lupo_recurve_2_n|Capriola|Tumble|Rolle|Voltereta
+wa_lupo_recurve_3_n|Freccia incendiaria|Fire Arrow|Brandpfeil|Flecha incendiaria
+wa_lupo_crossbow_1_n|Dardo pesante|Heavy Bolt|Schwerer Bolzen|Virote pesado
+wa_lupo_crossbow_2_n|Trappola esplosiva|Explosive Trap|Sprengfalle|Trampa explosiva
+wa_lupo_crossbow_3_n|Concentrazione|Focus|Konzentration|Concentración
+wa_cervo_sword_1_n|Affondo di spada|Sword Thrust|Schwertstoß|Estocada de espada
+wa_cervo_sword_2_n|Scudo protettivo|Protective Shield|Schutzschild|Escudo protector
+wa_cervo_sword_3_n|Carica del paladino|Paladin Charge|Ansturm des Paladins|Carga del paladín
+wa_cervo_greatsword_1_n|Fendente pesante|Heavy Slash|Schwerer Hieb|Tajo pesado
+wa_cervo_greatsword_2_n|Giro mortale|Deadly Spin|Tödliche Drehung|Giro mortal
+wa_cervo_greatsword_3_n|Postura difensiva|Defensive Stance|Verteidigungshaltung|Postura defensiva
+wa_cervo_spear_1_n|Affondo lungo|Long Thrust|Langer Stoß|Estocada larga
+wa_cervo_spear_2_n|Salto del cervo|Stag Leap|Hirschsprung|Salto del ciervo
+wa_cervo_spear_3_n|Ventaglio di lancia|Spear Fan|Speerfächer|Abanico de lanza
+wa_volpe_daggers_1_n|Doppio fendente|Double Slash|Doppelhieb|Doble tajo
+wa_volpe_daggers_2_n|Scatto invisibile|Vanishing Dash|Unsichtbarer Sprung|Ráfaga invisible
+wa_volpe_daggers_3_n|Danza delle lame|Blade Dance|Klingentanz|Danza de espadas
+wa_volpe_claws_1_n|Graffio rapido|Quick Scratch|Schneller Kratzer|Arañazo rápido
+wa_volpe_claws_2_n|Balzo predatore|Predator Pounce|Raubtiersprung|Salto depredador
+wa_volpe_claws_3_n|Frenesia|Frenzy|Raserei|Frenesí
+wa_volpe_scimitar_1_n|Taglio a mezzaluna|Crescent Cut|Halbmondschnitt|Corte de media luna
+wa_volpe_scimitar_2_n|Passo d'ombra|Shadow Step|Schattenschritt|Paso de sombra
+wa_volpe_scimitar_3_n|Esecuzione|Execution|Hinrichtung|Ejecución
+wa_gufo_staff_1_n|Dardo arcano|Arcane Bolt|Arkaner Pfeil|Dardo arcano
+wa_gufo_staff_2_n|Volo mistico|Mystic Flight|Mystischer Flug|Vuelo místico
+wa_gufo_staff_3_n|Esplosione arcana|Arcane Explosion|Arkane Explosion|Explosión arcana
+wa_gufo_scepter_1_n|Catena di fulmini|Chain Lightning|Kettenblitz|Cadena de rayos
+wa_gufo_scepter_2_n|Barriera lunare|Moon Barrier|Mondbarriere|Barrera lunar
+wa_gufo_scepter_3_n|Tempesta arcana|Arcane Storm|Arkaner Sturm|Tormenta arcana
+wa_gufo_tome_1_n|Sfera oscura|Dark Orb|Dunkle Kugel|Esfera oscura
+wa_gufo_tome_2_n|Pagina di cura|Healing Page|Heilseite|Página de curación
+wa_gufo_tome_3_n|Onda del sapere|Wave of Knowledge|Welle des Wissens|Ola del saber
+lbl_weapons|ARMI|WEAPONS|WAFFEN|ARMAS
+lbl_range|Dist.|Range|Dist.|Dist.
+lbl_area|Area|Area|Fläche|Área
+lbl_angle|Ampiezza|Angle|Winkel|Ángulo
+lbl_cast|Prep.|Cast|Vorb.|Prep.
+lbl_channel|Canale|Channel|Kanal|Canal
+lbl_instant|subito|instant|sofort|ya
+type_dash|Scatto|Dash|Sprint|Carrera
+type_area|Area|Area|Fläche|Área
+type_line|Raggio|Beam|Strahl|Rayo
+type_zone|Zona|Zone|Zone|Zona
+type_cone|Cono|Cone|Kegel|Cono
+type_buff|Potenziamento|Buff|Verstärkung|Mejora
+desc_dash|Scatto in avanti: colpisce chi incontra.|Dash forward: hits whoever is in the way.|Sprint nach vorn: trifft alles im Weg.|Carrera adelante: golpea a quien encuentra.
+desc_area|Colpo circolare attorno a te.|A circular blow around you.|Ein Rundumschlag um Dich herum.|Golpe circular a tu alrededor.
+desc_line|Colpisce tutti i nemici in linea.|Hits every enemy in a line.|Trifft jeden Gegner in einer Linie.|Golpea a todos los enemigos en línea.
+desc_zone|Colpisce l'area scelta sul terreno.|Hits the chosen area on the ground.|Trifft den gewählten Bereich am Boden.|Golpea la zona elegida del suelo.
+desc_cone|Colpisce davanti a te in un cono.|Hits in a cone in front of you.|Trifft in einem Kegel vor Dir.|Golpea en un cono frente a ti.
+desc_buff|Potenzia te stesso.|Empowers yourself.|Verstärkt Dich selbst.|Te potencia a ti mismo.
+desc_hits|{0} colpi in {1} s.|{0} hits in {1} s.|{0} Treffer in {1} s.|{0} golpes en {1} s.
+desc_heal|Cura {0}.|Heals {0}.|Heilt {0}.|Cura {0}.
+desc_inv|Invulnerabile {0} s.|Invulnerable {0} s.|{0} s unverwundbar.|Invulnerable {0} s.
+desc_speed|Velocità x{0}.|Speed x{0}.|Tempo x{0}.|Velocidad x{0}.
+wp_stats|Danno x{0}  Velocità x{1}  Portata {2}|Damage x{0}  Speed x{1}  Range {2}|Schaden x{0}  Tempo x{1}  Reichweite {2}|Daño x{0}  Velocidad x{1}  Alcance {2}
+cast_release|RILASCIA|RELEASE|LOSLASSEN|SUELTA
+cast_out_of_range|FUORI PORTATA|OUT OF RANGE|AUSSER REICHWEITE|FUERA DE ALCANCE
+cast_cancelled|ANNULLATA|CANCELLED|ABGEBROCHEN|CANCELADA
+cast_interrupted|INTERROTTA|INTERRUPTED|UNTERBROCHEN|INTERRUMPIDA
+cast_cooldown|IN RICARICA|ON COOLDOWN|ABKLINGZEIT|EN ENFRIAMIENTO
 set_language|Lingua dell'interfaccia|Interface language|Sprache der Oberfläche|Idioma de la interfaz
 ";
 }

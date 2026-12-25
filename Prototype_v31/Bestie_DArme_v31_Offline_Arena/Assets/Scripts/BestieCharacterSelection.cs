@@ -26,70 +26,89 @@ public class BestieCharacterSelection
 
 public class BestieCharacterScreen : BestieMenuScreen
 {
-    public BestieCharacterScreen() { TitleKey = "menu_chars"; ShowsPreview = true; PreviewAnchor = 0.40f; }
+    public BestieCharacterScreen() { TitleKey = "menu_chars"; ShowsPreview = true; PreviewAnchor = 0.17f; }
 
     public override void OnEnter(BestieMainMenu m) { m.RefreshPreview(); }
 
-    private static void StatBar(float x, float y, float w, string label, float v01, string text)
+    private static void MiniBar(float x, float y, float w, string label, float v01, string text)
     {
-        GUI.Label(new Rect(x, y, 100f, 20f), label, BestieUiKit.Small);
-        Rect bar = new Rect(x + 104f, y + 3f, w - 104f - 74f, 14f);
-        BestieUiKit.Fill(bar, new Color(0.14f, 0.1f, 0.1f));
-        BestieUiKit.Fill(new Rect(bar.x + 1f, bar.y + 1f, (bar.width - 2f) * Mathf.Clamp01(v01), bar.height - 2f), BestieUiKit.Gold);
-        GUI.Label(new Rect(bar.xMax + 6f, y, 70f, 20f), text, BestieUiKit.Small);
+        GUI.Label(new Rect(x, y, w, 18f), label + " " + text, BestieUiKit.Small);
+        BestieUiKit.Fill(new Rect(x, y + 19f, w, 7f), new Color(0.14f, 0.1f, 0.1f));
+        BestieUiKit.Fill(new Rect(x + 1f, y + 20f, (w - 2f) * Mathf.Clamp01(v01), 5f), BestieUiKit.Gold);
     }
 
-    public static string AbilityLine(BestieAbility ab)
+    // Scheda abilita': icona, nome, tipo, descrizione e dati (danno, distanza, area, preparazione, canale, ricarica).
+    private static void AbilityCard(Rect r, BestieAbility ab)
     {
-        string dmg = ab.Damage > 0f ? (ab.Ticks > 1 ? ab.Damage.ToString("0") + " x" + ab.Ticks : ab.Damage.ToString("0")) : "-";
-        string s = BestieLoc.T("lbl_damage") + ": " + dmg;
-        if (ab.Heal > 0f) s += "   " + BestieLoc.T("lbl_heal") + ": +" + ab.Heal.ToString("0");
-        float dur = ab.Duration > 0f ? ab.Duration : ab.Invulnerable;
-        if (dur > 0f) s += "   " + BestieLoc.T("lbl_duration") + ": " + dur.ToString("0.#") + BestieLoc.T("lbl_secs");
-        s += "   " + BestieLoc.T("lbl_cooldown") + ": " + ab.Cooldown.ToString("0.#") + BestieLoc.T("lbl_secs");
-        return s;
+        BestieUiKit.Fill(r, new Color(0.10f, 0.08f, 0.09f, 0.9f));
+        GUI.color = BestieUiKit.Gold;
+        GUI.DrawTexture(new Rect(r.x + 6f, r.y + 8f, 40f, 40f), BestieIcons.Get(ab));
+        GUI.color = Color.white;
+        float x = r.x + 54f, w = r.width - 60f;
+        GUI.Label(new Rect(x, r.y + 2f, w, 18f), BestieLoc.T(ab.NameKey) + "  [" + BestieAbilityPreview.TypeName(ab) + "]", BestieUiKit.SmallBold);
+        GUI.Label(new Rect(x, r.y + 19f, w, 18f), BestieAbilityPreview.Description(ab), BestieUiKit.Small);
+        GUI.Label(new Rect(x, r.y + 38f, w, 16f), BestieAbilityPreview.StatsLine(ab), BestieUiKit.Tiny);
     }
 
     public override void Draw(BestieMainMenu m, Rect a)
     {
         BestieGameManager gm = m.Game;
         BestieCharacterSelection cs = m.Characters;
-        float listW = 200f;
-        for (int i = 0; i < BestieDatabase.Characters.Length; i++)
+        float tw = (a.width - 24f) / 5f;
+        for (int i = 0; i < 5; i++)
         {
-            Rect r = new Rect(a.x, a.y + i * 84f, listW, 78f);
             string label = BestieLoc.T(BestieDatabase.Characters[i].NameKey) + (cs.IsSelected(gm, i) ? "  *" : "");
-            if (BestieUiKit.Button(r, label, cs.ViewIndex == i ? BestieUiKit.BtnSel : BestieUiKit.Btn)) { cs.ViewIndex = i; m.RefreshPreview(); }
+            if (BestieUiKit.Button(new Rect(a.x + i * (tw + 6f), a.y, tw, 46f), label, cs.ViewIndex == i ? BestieUiKit.BtnSel : BestieUiKit.Btn))
+            { cs.ViewIndex = i; m.RefreshPreview(); }
         }
 
-        Rect pv = new Rect(a.x + listW + 10f, a.y, Mathf.Max(10f, a.width - listW - 470f), a.height);
+        float top = a.y + 54f, hgt = a.height - 54f;
+        Rect pv = new Rect(a.x, top, 290f, hgt);
         Event e = Event.current;
         if (e.type == EventType.MouseDrag && pv.Contains(e.mousePosition)) m.Backdrop.AddYaw(e.delta.x * 0.8f);
-        GUI.Label(new Rect(pv.x, pv.yMax - 30f, pv.width, 26f), BestieLoc.T("hint_rotate"), BestieUiKit.Center);
+        GUI.Label(new Rect(pv.x, pv.yMax - 32f, pv.width, 30f), BestieLoc.T("hint_rotate"), BestieUiKit.Small);
 
         BestieCharacter ch = cs.View;
-        Rect p = new Rect(a.xMax - 440f, a.y, 440f, a.height);
+        BestieWeapon[] ws = BestieWeaponDatabase.ForCharacter(ch.Id);
+        BestieWeapon cur = BestieWeaponDatabase.Get(BestieWeaponSelection.Get(ch.Id));
+        Rect p = new Rect(a.x + 300f, top, a.width - 300f, hgt);
         BestieUiKit.Panel(p);
-        float x = p.x + 14f, w = p.width - 28f, y = p.y + 8f;
-        GUI.Label(new Rect(x, y, w, 34f), BestieLoc.T(ch.NameKey), BestieUiKit.H1); y += 34f;
-        GUI.Label(new Rect(x, y, w, 24f), BestieLoc.T("lbl_role") + ": " + BestieLoc.T(ch.RoleKey), BestieUiKit.H2); y += 26f;
-        GUI.Label(new Rect(x, y, w, 44f), BestieLoc.T(ch.DescKey), BestieUiKit.Small); y += 44f;
-        string combo = Mathf.Round(ch.ComboDamage(0)).ToString("0") + "/" + Mathf.Round(ch.ComboDamage(1)).ToString("0") + "/" + Mathf.Round(ch.ComboDamage(2)).ToString("0");
-        StatBar(x, y, w, BestieLoc.T("lbl_hp"), ch.MaxHealth / 140f, ch.MaxHealth.ToString("0")); y += 22f;
-        StatBar(x, y, w, BestieLoc.T("lbl_speed"), ch.Speed / 5.5f, ch.Speed.ToString("0.0")); y += 22f;
-        StatBar(x, y, w, BestieLoc.T("lbl_damage"), ch.BaseDamage / 22f, combo); y += 26f;
-        GUI.Label(new Rect(x, y, w, 22f), BestieLoc.T("lbl_abilities"), BestieUiKit.H2); y += 22f;
-        for (int i = 0; i < ch.Abilities.Length; i++)
-        {
-            BestieAbility ab = ch.Abilities[i];
-            GUI.Label(new Rect(x, y, w, 18f), (i + 1).ToString() + ". " + BestieLoc.T(ab.NameKey) + " - " + BestieLoc.T(ab.InfoKey), BestieUiKit.Small);
-            GUI.Label(new Rect(x + 12f, y + 17f, w - 12f, 18f), AbilityLine(ab), BestieUiKit.Small);
-            y += 36f;
-        }
-        GUI.Label(new Rect(x, y, w, 30f), BestieLoc.T("lbl_strengths") + ": " + BestieLoc.T(ch.StrengthKey), BestieUiKit.Small); y += 30f;
-        GUI.Label(new Rect(x, y, w, 30f), BestieLoc.T("lbl_weak") + ": " + BestieLoc.T(ch.WeaknessKey), BestieUiKit.Small);
+        float x = p.x + 12f, w = p.width - 24f, y = p.y + 6f;
 
-        Rect btn = new Rect(p.x + 14f, p.yMax - 58f, w, 48f);
+        GUI.Label(new Rect(x, y, w * 0.58f, 28f), BestieLoc.T(ch.NameKey), BestieUiKit.H2);
+        GUI.Label(new Rect(x + w * 0.58f, y + 4f, w * 0.42f, 24f), BestieLoc.T("lbl_role") + ": " + BestieLoc.T(ch.RoleKey), BestieUiKit.Small);
+        y += 28f;
+        GUI.Label(new Rect(x, y, w, 32f), BestieLoc.T(ch.DescKey), BestieUiKit.Small); y += 32f;
+
+        // Statistiche del personaggio con le modifiche dell'arma scelta.
+        float bw = (w - 16f) / 3f;
+        float d1 = ch.ComboDamage(0) * cur.DamageMult;
+        MiniBar(x, y, bw, BestieLoc.T("lbl_hp"), ch.MaxHealth / 140f, ch.MaxHealth.ToString("0"));
+        MiniBar(x + bw + 8f, y, bw, BestieLoc.T("lbl_speed"), ch.Speed / 5.5f, ch.Speed.ToString("0.0"));
+        MiniBar(x + (bw + 8f) * 2f, y, bw, BestieLoc.T("lbl_damage"), d1 / 26f, d1.ToString("0"));
+        y += 30f;
+
+        // Le tre armi: la scelta si salva subito e cambia modello, statistiche e abilita'.
+        GUI.Label(new Rect(x, y + 8f, 90f, 24f), BestieLoc.T("lbl_weapons"), BestieUiKit.SmallBold);
+        float ww = (w - 96f - 12f) / 3f;
+        for (int i = 0; i < ws.Length; i++)
+        {
+            bool sel = ws[i].Id == cur.Id;
+            if (BestieUiKit.Button(new Rect(x + 96f + i * (ww + 6f), y, ww, 38f), BestieLoc.T(ws[i].NameKey), sel ? BestieUiKit.BtnSel : BestieUiKit.Btn) && !sel)
+            {
+                BestieWeaponSelection.Set(ch.Id, ws[i].Id);
+                m.RefreshPreview();
+            }
+        }
+        y += 42f;
+        GUI.Label(new Rect(x, y, w, 16f), BestieLoc.T(cur.DescKey), BestieUiKit.Small);
+        GUI.Label(new Rect(x, y + 16f, w, 16f), BestieAbilityPreview.WeaponStats(cur), BestieUiKit.Tiny);
+        y += 36f;
+
+        for (int i = 0; i < cur.Abilities.Length; i++)
+            AbilityCard(new Rect(x, y + i * 58f, w, 56f), cur.Abilities[i]);
+
+        Rect btn = new Rect(x, p.yMax - 42f, w, 36f);
         if (cs.IsSelected(gm, cs.ViewIndex)) GUI.Label(btn, BestieLoc.T("selected"), BestieUiKit.Center);
         else if (BestieUiKit.Button(btn, BestieLoc.T("select"), BestieUiKit.BtnGold)) { cs.Confirm(gm); m.ShowToast(BestieLoc.T("selected") + ": " + BestieLoc.T(ch.NameKey)); }
     }
