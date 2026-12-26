@@ -103,6 +103,13 @@ public static class BestieBuild
             var assets = PlayerSettings.GetPreloadedAssets().Where(a => a != null).ToList();
             assets.Add(plain);
             assets.Add(glow);
+            // Gli indicatori delle abilita' usano "Sprites/Default" (trasparenza): lo si include esplicitamente nella build.
+            Shader sprite = Shader.Find("Sprites/Default");
+            if (sprite != null)
+            {
+                AssetDatabase.CreateAsset(new Material(sprite), GeneratedDir + "/BestieSprite.mat");
+                assets.Add(AssetDatabase.LoadAssetAtPath<Material>(GeneratedDir + "/BestieSprite.mat"));
+            }
             PlayerSettings.SetPreloadedAssets(assets.ToArray());
             AssetDatabase.SaveAssets();
             Log("Shader Standard incluso tramite materiali precaricati.");
