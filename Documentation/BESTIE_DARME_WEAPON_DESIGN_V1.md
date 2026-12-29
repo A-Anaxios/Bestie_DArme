@@ -915,3 +915,261 @@ Complessità indicata per arma: **Bassa** = riusa tipi esistenti; **Media** = ri
 - **Counterplay:** colpire alle spalle; abilità ad area.
 - **Complessità di implementazione Unity:** **Media**.
 
+### C.15 Serpente — Negromante
+- **Categoria:** Mage · **Ruolo:** Fighter (evocatore) · **Distanza:** media (4–9 U).
+- **Identità tattica:** **attrito e servitori** — consuma l'avversario con evocazioni, veleni e maledizioni.
+- **Punti di forza:** pressione indiretta, doppia minaccia (lei e i servitori).
+- **Debolezze:** servitori fragili, lei è bersaglio facile se isolata.
+- **Schivata 🆕 — *Strisciata Silenziosa*:** scivola di 3,5 U con 0,2 s di invulnerabilità e per 1 s **ignora le zone di Rallentamento**. Ricarica 7 s.
+
+#### C.15.1 Falce d'Ossa 🆕
+- **Aspetto e descrizione:** falce con lama d'osso e catena di vertebre.
+- **Identità tattica:** **scheletri da guerra** — evoca, comanda, sacrifica.
+- **Attacco base modificato:** onda d'osso 7 PV, gittata 6 U, cadenza 0,7 s.
+- **Abilità 1 — Scheletro Ammutinato (CD 10 s):** evoca uno scheletro (30 PV, 8 s, 5 PV ogni 0,8 s in mischia) entro 5 U; **massimo 2**.
+- **Abilità 2 — Ordine Funebre (CD 9 s):** marca un nemico: per 4 s gli scheletri lo **attaccano in priorità** con +25% velocità.
+- **Abilità 3 — Esplosione Macabra (CD 10 s):** **sacrifica** uno scheletro: esplosione r 2,5 U da 18 PV.
+- **Punti di forza:** forza numerica, danno a distanza.
+- **Debolezze:** gli scheletri muoiono facilmente; se non ne ha, ha poco da fare.
+- **Counterplay:** uccidere gli scheletri (30 PV), ignorarli e puntare la Serpente.
+- **Complessità di implementazione Unity:** **Alta** (evocazioni con IA).
+
+#### C.15.2 Bastone Ofidico 🆕
+- **Aspetto e descrizione:** bastone a forma di serpente attorcigliato.
+- **Identità tattica:** **veleno e vipere**.
+- **Attacco base modificato:** sputo velenoso 5 PV, gittata 7 U, cadenza 0,6 s; applica **Veleno** 3 s.
+- **Abilità 1 — Serpe Strisciante (CD 8 s):** evoca una serpe che **striscia verso il nemico più vicino** (5 s, 15 PV): morso 8 PV + Veleno.
+- **Abilità 2 — Nido di Vipere (CD 10 s):** zona r 2,5 U per 3,5 s (entro 7 U): 3 PV/s e Rallentamento 15%.
+- **Abilità 3 — Pelle di Serpente (CD 11 s):** scudo 25 PV per 4 s e immunità ai veleni.
+- **Punti di forza:** danno nel tempo, zone.
+- **Debolezze:** danni diretti bassi; la serpe è fragile.
+- **Counterplay:** pulizia dai veleni; uccidere la serpe; uscire dalle zone.
+- **Complessità di implementazione Unity:** **Media-Alta**.
+
+#### C.15.3 Teschio Rituale 🆕
+- **Aspetto e descrizione:** teschio inciso con rune, sospeso a un bastone.
+- **Identità tattica:** **maledizioni** — indebolisce invece di colpire.
+- **Attacco base modificato:** proiettile di teschio 7 PV, gittata 7 U, cadenza 0,7 s.
+- **Abilità 1 — Maledizione della Debolezza (CD 9 s):** bersaglio entro 7 U: **−25% danni inflitti** per 4 s (segno visibile).
+- **Abilità 2 — Legame di Sangue (CD 10 s):** per 3 s, **il 30% dei danni che subisce** (massimo 20) viene inflitto anche al bersaglio legato (entro 6 U).
+- **Abilità 3 — Sudario (CD 11 s):** scudo 30 PV per 3 s; se spezzato, Rallentamento 40% per 2 s ai nemici entro 3 U.
+- **Punti di forza:** riduce il danno di bersagli pericolosi.
+- **Debolezze:** nessun controllo duro.
+- **Counterplay:** pulizia dai debuff; non restare legati; spezzare il legame fuori portata.
+- **Complessità di implementazione Unity:** **Media**.
+
+### C.16 Orso Polare — Signore del Gelo
+- **Categoria:** Melee con elementi Mage · **Ruolo:** Fighter (controllo) · **Distanza:** corta-media (2–6 U).
+- **Identità tattica:** **gelo progressivo** — la **Brina** (Rallentamento 20% per 3 s) prepara il **Congelamento** (radice 0,8 s) se colpisce di nuovo con un'abilità di gelo mentre è presente.
+- **Punti di forza:** controllo di mischia, zone fredde.
+- **Debolezze:** richiede due colpi di abilità per il controllo; lento.
+- **Schivata 🆕 — *Scivolata sul Ghiaccio*:** scivola per 5 U senza sterzare; la scia rallenta del 20% per 1,5 s; nessuna invulnerabilità. Ricarica 7 s.
+
+#### C.16.1 Alabarda di Ghiaccio 🆕
+- **Aspetto e descrizione:** alabarda con lama di ghiaccio e asta di quercia nera.
+- **Identità tattica:** **portata e gelo**.
+- **Attacco base modificato:** affondo 9 PV, portata 3,5 U, cadenza 0,8 s, applica **Brina**.
+- **Abilità 1 — Lancia di Brina (CD 8 s):** getta una lancia di ghiaccio (7 U): 14 PV + Brina.
+- **Abilità 2 — Spaccata Gelida (CD 9 s):** cono 90° (4 U, preavviso 0,6 s): 14 PV; **se il bersaglio ha Brina, Congelamento 0,8 s**.
+- **Abilità 3 — Pelle di Ghiaccio (CD 12 s):** scudo 30 PV per 3 s; chi lo colpisce in mischia subisce Brina.
+- **Punti di forza:** doppio passaggio per controllare.
+- **Debolezze:** lenta; Congelamento condizionato.
+- **Counterplay:** evitare il secondo colpo; abilità che puliscono la Brina.
+- **Complessità di implementazione Unity:** **Media**.
+
+#### C.16.2 Artigli di Brina 🆕
+- **Aspetto e descrizione:** artigli bianchi coperti di brina.
+- **Identità tattica:** **aggressività fredda in mischia**.
+- **Attacco base modificato:** due graffi 6 PV, cadenza 0,4 s, portata 2 U; applicano **Brina**.
+- **Abilità 1 — Balzo Nevoso (CD 8 s):** balzo di 5 U: 8 PV in area r 2 U e **Brina**.
+- **Abilità 2 — Vento Gelido (CD 10 s):** aura r 3 U per 2,5 s: 4 PV/s e Brina continua; **Congelamento** se i nemici entrano in Brina e rimangono 1,5 s.
+- **Abilità 3 — Letargo (CD 12 s):** 2 s fermo: −50% danni subiti e cura 25 PV (l'effetto si interrompe con controllo duro).
+- **Punti di forza:** ingaggio e sostentamento.
+- **Debolezze:** immobile durante il Letargo; ravvicinato.
+- **Counterplay:** colpirlo da lontano durante il Letargo; evitare l'aura.
+- **Complessità di implementazione Unity:** **Media**.
+
+#### C.16.3 Totem Glaciale 🆕
+- **Aspetto e descrizione:** totem di ghiaccio con occhi azzurri.
+- **Identità tattica:** **zona fredda difendibile**.
+- **Attacco base modificato:** scheggia di ghiaccio 6 PV, gittata 6 U, cadenza 0,6 s.
+- **Abilità 1 — Totem di Ghiaccio (CD 11 s):** totem (40 PV, 5 s): Rallentamento 25% in r 4 U.
+- **Abilità 2 — Frattura (CD 9 s):** **frantuma il totem**: r 3 U, 20 PV e Congelamento 0,8 s se i nemici avevano Brina.
+- **Abilità 3 — Tempesta Bianca (CD 12 s):** zona r 3 U (entro 6 U) per 3 s: Brina e **vista ridotta a 4 U**.
+- **Punti di forza:** zona, trappola con esplosione.
+- **Debolezze:** totem distruggibile; richiede preparazione.
+- **Counterplay:** distruggere il totem; evitare la zona.
+- **Complessità di implementazione Unity:** **Media-Alta**.
+
+### C.17 Salamandra — Piromante
+- **Categoria:** Mage/Ranged · **Ruolo:** Fighter · **Distanza:** media (3–8 U).
+- **Identità tattica:** **fuoco ad area** — zone di fuoco e danno nel tempo. (Distinta da Corvo: **area e persistenza**, non precisione.)
+- **Punti di forza:** zone di fuoco, pressione sul gruppo.
+- **Debolezze:** danno singolo basso; il fuoco è visibile; si evita uscendo dalle zone.
+- **Schivata 🆕 — *Scivolata di Cenere*:** scatto di 3 U con 0,2 s di invulnerabilità; il punto di partenza resta in fiamme (r 1 U, 1,5 s, Bruciatura a chi vi entra). Ricarica 7 s.
+
+#### C.17.1 Bastone di Brace 🆕
+- **Aspetto e descrizione:** bastone di legno annerito con una brace perenne.
+- **Identità tattica:** **sfere e zone di fuoco**.
+- **Attacco base modificato:** pallina di fuoco 8 PV, cadenza 0,7 s, gittata 8 U; applica **Bruciatura** 2 s (3 PV).
+- **Abilità 1 — Palla di Fuoco (CD 8 s):** proiettile lento (8 U): esplosione r 2 U da 20 PV.
+- **Abilità 2 — Terra Ardente (CD 10 s):** zona r 2,5 U (entro 6 U, preavviso 0,6 s) per 4 s: 4 PV/s.
+- **Abilità 3 — Scudo di Fiamma (CD 11 s):** scudo 20 PV per 3 s; chi la tocca in mischia subisce Bruciatura.
+- **Punti di forza:** classico mago del fuoco, polivalente.
+- **Debolezze:** zone leggibili; proiettile lento.
+- **Counterplay:** muoversi fuori dalle zone; schivare il proiettile lento.
+- **Complessità di implementazione Unity:** **Bassa-Media**.
+
+#### C.17.2 Spada Incandescente 🆕
+- **Aspetto e descrizione:** spada con lama arroventata.
+- **Identità tattica:** **piromante di mischia** — scatti infuocati e getti di fiamma.
+- **Attacco base modificato:** fendente 9 PV, portata 2,5 U, cadenza 0,5 s; applica Bruciatura 2 s.
+- **Abilità 1 — Scatto Infuocato (CD 8 s):** scatto di 5 U che lascia una **scia di fuoco** (2 s, 4 PV/s).
+- **Abilità 2 — Fendente Rovente (CD 9 s):** cono 90° (4 U, preavviso 0,5 s): 16 PV.
+- **Abilità 3 — Respiro Ardente (CD 10 s):** getto di fiamme per 1,2 s: cono 60° (3,5 U), 4 PV ogni 0,3 s.
+- **Punti di forza:** pressione ravvicinata con fuoco.
+- **Debolezze:** nessuna distanza; esposta.
+- **Counterplay:** tenerla a distanza; evitare la scia.
+- **Complessità di implementazione Unity:** **Media**.
+
+#### C.17.3 Calderone Ardente 🆕
+- **Aspetto e descrizione:** piccolo calderone di ferro appeso a una catena.
+- **Identità tattica:** **zona di fuoco e vapore**.
+- **Attacco base modificato:** lancia braci ad arco (6 U) 7 PV, r 1 U, cadenza 0,8 s.
+- **Abilità 1 — Calderone (CD 11 s):** posa un calderone (40 PV, 5 s): **3 PV/s** a chi sta entro 2,5 U.
+- **Abilità 2 — Pioggia di Braci (CD 10 s):** area r 3 U (entro 7 U) per 2,5 s: 4 impulsi da 5 PV.
+- **Abilità 3 — Vapore (CD 11 s):** esplosione di vapore r 3 U (preavviso 0,6 s): 8 PV e **vista bloccata 2,5 s**.
+- **Punti di forza:** zona persistente, controllo della visuale.
+- **Debolezze:** struttura distruggibile.
+- **Counterplay:** distruggere il calderone; uscire dal vapore.
+- **Complessità di implementazione Unity:** **Media-Alta**.
+
+### C.18 Scarabeo Cervo — Druido
+- **Categoria:** Mage con elementi Melee (evocazione) · **Ruolo:** Support · **Distanza:** media (3–7 U).
+- **Identità tattica:** **natura organica** — piante, spore e sciami. Cura, trattiene, protegge. (Distinto da Riccio: **materia viva, non meccanica**.)
+- **Punti di forza:** rigenerazione di squadra, controllo naturale.
+- **Debolezze:** effetti lenti a partire; danno basso.
+- **Schivata 🆕 — *Corazza di Chitina*:** indurisce per 0,4 s e **annulla il primo colpo subìto entro 0,8 s**. Ricarica 8 s.
+
+#### C.18.1 Bastone di Radici 🆕
+- **Aspetto e descrizione:** bastone nodoso da cui spuntano foglie.
+- **Identità tattica:** **radici e germogli**.
+- **Attacco base modificato:** spina 6 PV, gittata 6 U, cadenza 0,6 s.
+- **Abilità 1 — Radici Avvolgenti (CD 10 s):** zona r 2 U (entro 6 U) con preavviso 0,7 s: **radice 1,0 s**.
+- **Abilità 2 — Germoglio Curativo (CD 9 s):** pianta un germoglio (20 PV, 6 s) che cura gli alleati r 2,5 U di 4 PV/s fino a 20 PV totali.
+- **Abilità 3 — Spinaio (CD 11 s):** parete di spine (4 U, 4 s): 4 PV al tocco e Rallentamento 20%.
+- **Punti di forza:** zona, supporto con cura.
+- **Debolezze:** strutture fragili.
+- **Counterplay:** distruggere il germoglio; evitare le radici.
+- **Complessità di implementazione Unity:** **Media-Alta**.
+
+#### C.18.2 Sacca di Spore 🆕
+- **Aspetto e descrizione:** sacca di tessuto con spore luminose.
+- **Identità tattica:** **nuvole di spore** (cura e sonno).
+- **Attacco base modificato:** sbuffo di spore (cono 3 U) 4 PV, cadenza 0,5 s.
+- **Abilità 1 — Spore Rigeneranti (CD 10 s):** nube r 3 U per 3 s: cura gli alleati di 4 PV/s (12 totali).
+- **Abilità 2 — Spore Soporifere (CD 10 s):** nube r 2,5 U per 3 s: Rallentamento 35%; **se si resta 1,5 s dentro: stordimento 0,7 s**.
+- **Abilità 3 — Fioritura (CD 12 s):** per 3 s gli alleati r 4 U rigenerano 3 PV/s.
+- **Punti di forza:** cura continua, pressione su chi si ferma.
+- **Debolezze:** nubi visibili.
+- **Counterplay:** uscire dalla nube prima di 1,5 s.
+- **Complessità di implementazione Unity:** **Media**.
+
+#### C.18.3 Corno da Evocazione 🆕
+- **Aspetto e descrizione:** corno ricurvo da scarabeo con intarsi di smeraldo.
+- **Identità tattica:** **insetti evocati** — sciami e guardiani.
+- **Attacco base modificato:** colpo di corno 7 PV, cadenza 0,6 s, portata 2,5 U.
+- **Abilità 1 — Sciame di Cetonie (CD 9 s):** sciame che **segue un bersaglio** per 4 s: 3 PV/s e Rallentamento 15%.
+- **Abilità 2 — Guardiano Coleottero (CD 11 s):** evoca un guardiano (45 PV, 8 s) che colpisce di 4 PV.
+- **Abilità 3 — Carapace Condiviso (CD 11 s):** **20 PV di scudo** a sé e a un alleato entro 5 U per 3 s.
+- **Punti di forza:** evocazioni leggere, scudo.
+- **Debolezze:** evocazioni fragili.
+- **Counterplay:** uccidere il guardiano; allontanare lo sciame.
+- **Complessità di implementazione Unity:** **Alta**.
+
+### C.19 Capra Nera — Mago delle Ombre
+- **Categoria:** Mage · **Ruolo:** Fighter · **Distanza:** media (4–9 U).
+- **Identità tattica:** **ombre e posizione** — teletrasporti, zone di buio, maledizioni di vista. (Distinta da Serpente: **spazio e visibilità** invece di servitori.)
+- **Punti di forza:** mobilità magica, controllo della visuale.
+- **Debolezze:** danno basso senza posizionamento; fragile.
+- **Schivata 🆕 — *Doppio Passo*:** teletrasporto di 4 U; **entro 1,5 s si può riattivare** per tornare al punto di partenza. Ricarica 8 s.
+
+#### C.19.1 Bastone Corneo 🆕
+- **Aspetto e descrizione:** bastone a due corna nere con gemma viola.
+- **Identità tattica:** **portali e raggi d'ombra**.
+- **Attacco base modificato:** dardo d'ombra 8 PV, gittata 8 U, cadenza 0,7 s.
+- **Abilità 1 — Portale d'Ombra (CD 10 s):** posa un portale (entro 6 U, 4 s); **riattivando** la Capra vi si teletrasporta.
+- **Abilità 2 — Lama d'Ombra (CD 8 s):** raggio di 8 U (preavviso 0,4 s): 20 PV.
+- **Abilità 3 — Zona d'Oscurità (CD 11 s):** area r 3 U attorno a lei per 3 s: i nemici dentro hanno la **vista ridotta a 3 U**.
+- **Punti di forza:** fuga e riposizionamento.
+- **Debolezze:** il portale è visibile; richiede preparazione.
+- **Counterplay:** distruggere/occupare il portale; evitare l'area.
+- **Complessità di implementazione Unity:** **Media**.
+
+#### C.19.2 Pugnale Rituale 🆕
+- **Aspetto e descrizione:** pugnale d'ossidiana con cerchio inciso.
+- **Identità tattica:** **teletrasporto d'assalto**.
+- **Attacco base modificato:** pugnalata 8 PV, portata 2 U, cadenza 0,45 s.
+- **Abilità 1 — Segno d'Ombra (CD 9 s):** marca un nemico entro 7 U; **riattivando entro 3 s si teletrasporta** a 1,5 U da lui infliggendo 14 PV.
+- **Abilità 2 — Cerchio di Sangue (CD 10 s):** cerchio r 2,2 U per 3 s: 6 PV/s a chi sta dentro.
+- **Abilità 3 — Dissolvenza d'Ombra (CD 10 s):** 1,5 s: **non bersagliabile da proiettili e mira assistita**, velocità 80%, non attacca.
+- **Punti di forza:** ingaggio e fuga.
+- **Debolezze:** deve riattivare per colpire; evitabile in area.
+- **Counterplay:** muoversi dopo il Segno; aree attorno al bersaglio.
+- **Complessità di implementazione Unity:** **Media**.
+
+#### C.19.3 Lanterna d'Ombra 🆕
+- **Aspetto e descrizione:** lanterna con luce nera.
+- **Identità tattica:** **controllo della visuale** — rende gli alleati difficili da vedere.
+- **Attacco base modificato:** luce nera 6 PV, gittata 7 U, cadenza 0,6 s.
+- **Abilità 1 — Lanterna Oscura (CD 10 s):** posa una lanterna (5 s): **entro r 3,5 U gli alleati sono in mimetismo** e i nemici sono rallentati del 15%.
+- **Abilità 2 — Fiamma Spettrale (CD 9 s):** proiettile **che curva verso un bersaglio** (7 U): 14 PV.
+- **Abilità 3 — Eclissi (CD 12 s):** **dissolve zone e totem nemici** entro 4 U.
+- **Punti di forza:** counter-zona, copertura squadra.
+- **Debolezze:** lanterna distruggibile; danno basso.
+- **Counterplay:** rivelazioni; distruggere la lanterna.
+- **Complessità di implementazione Unity:** **Media-Alta**.
+
+### C.20 Elefante — Sacerdote Celeste
+- **Categoria:** Mage ibrido (sacro) con mischia leggera · **Ruolo:** Support (difensivo) · **Distanza:** corta-media (2–6 U).
+- **Identità tattica:** **protezione e guarigione** — scudi, cure, purificazioni. (Distinto da Pipistrello: **difende e cura**, non disturba.)
+- **Punti di forza:** sostegno di squadra, resistenza.
+- **Debolezze:** danno basso, lento, dipende dal gruppo.
+- **Schivata 🆕 — *Barrito*:** 0,4 s: **rimuove rallentamenti e radici** a sé e agli alleati r 3 U; spinge di 1 U i nemici r 2 U; non si muove. Ricarica 9 s.
+
+#### C.20.1 Turibolo Celeste 🆕
+- **Aspetto e descrizione:** turibolo dorato su catena, fumo dorato.
+- **Identità tattica:** **cure ad area**.
+- **Attacco base modificato:** lancia un getto di fumo (6 U): **cura gli alleati di 5 PV** o infligge 6 PV ai nemici; cadenza 0,7 s.
+- **Abilità 1 — Incenso Curativo (CD 10 s):** nube r 3 U per 3,5 s: cura 4 PV/s (14 totali).
+- **Abilità 2 — Soffio Purificante (CD 9 s):** cono (4 U): **rimuove i debuff** degli alleati e spinge di 2 U i nemici.
+- **Abilità 3 — Benedizione (CD 12 s):** scudo 25 PV per 4 s a un alleato entro 7 U.
+- **Punti di forza:** doppia funzione, cura sostenuta.
+- **Debolezze:** nuvole leggibili; danno basso.
+- **Counterplay:** colpire l'Elefante; anti-cura (Artigli).
+- **Complessità di implementazione Unity:** **Media**.
+
+#### C.20.2 Scettro Solare 🆕
+- **Aspetto e descrizione:** scettro con disco solare dorato.
+- **Identità tattica:** **raggio e cupola**.
+- **Attacco base modificato:** raggio breve (5 U): 6 PV ai nemici, 4 PV di cura agli alleati; cadenza 0,6 s.
+- **Abilità 1 — Raggio Solare (CD 8 s):** linea di 8 U (preavviso 0,4 s): **16 PV ai nemici, 12 PV di cura agli alleati**.
+- **Abilità 2 — Cupola di Luce (CD 11 s):** cupola r 2,5 U per 2,5 s: **blocca i proiettili**; gli alleati dentro rigenerano 3 PV/s.
+- **Abilità 3 — Alba (CD 12 s):** rimuove i debuff degli alleati r 4 U e dà +15% velocità per 2 s.
+- **Punti di forza:** anti-ranged, purificazione.
+- **Debolezze:** la cupola non ferma la mischia.
+- **Counterplay:** usare mischia; aspettare la fine della cupola.
+- **Complessità di implementazione Unity:** **Media**.
+
+#### C.20.3 Stendardo Sacro 🆕
+- **Aspetto e descrizione:** alto stendardo bianco con sole ricamato.
+- **Identità tattica:** **aure e marcia** — la squadra si muove protetta.
+- **Attacco base modificato:** colpo di asta 8 PV, portata 3 U, cadenza 0,7 s.
+- **Abilità 1 — Piantare lo Stendardo (CD 11 s):** struttura (50 PV, 6 s): **alleati r 4 U subiscono −10% danni**.
+- **Abilità 2 — Carica Sacra (CD 10 s):** scatto di 4 U spingendo i nemici (14 PV); gli alleati nel percorso ricevono **scudo 12 PV**.
+- **Abilità 3 — Manto Celeste (CD 12 s):** scudo 15 PV per 3 s a tutti gli alleati r 3 U.
+- **Punti di forza:** supporto di gruppo e avanzata coordinata.
+- **Debolezze:** inutile in solitaria; stendardo distruggibile.
+- **Counterplay:** abbattere lo stendardo; isolarlo dagli alleati.
+- **Complessità di implementazione Unity:** **Media**.
+
