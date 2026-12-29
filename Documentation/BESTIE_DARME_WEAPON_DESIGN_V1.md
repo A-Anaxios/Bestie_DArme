@@ -1368,6 +1368,61 @@ Complessità indicata per arma: **Bassa** = riusa tipi esistenti; **Media** = ri
 
 ### E.3 Distribuzione
 
-- **Ruoli:** Fighter 7 · Tank 5 · Assassin 4 · Support 3 · Fighter (ibrido con Tank) 1 · Fighter (danno a distanza) 1 · Support (offensivo) 1 · Fighter (evocatore) 1 · Fighter (controllo) 1 · Support (difensivo) 1.
+- **Ruoli:** Tank 5 · Fighter 11 · Assassin 4 · Support 5 (totale 25).
 - **Categorie principali (prima parola):** Melee 12 · Mage 6 · Ranged 5 · Ranged/Melee 1 · Mage/Ranged 1 (alcune ibride).
 - **Complessità Unity delle 75 armi:** Media 54 · Media-Alta 8 · Bassa-Media 6 · Alta 4 · Bassa 3.
+
+---
+
+## Parte F — Controllo qualità
+
+> Verifiche eseguite **automaticamente sul testo di questo documento** (conteggi, campi obbligatori, valori numerici, termini vietati, duplicati) e verifiche di **lettura**. Il controllo automatico garantisce coerenza *formale*: **non sostituisce il playtest** e non prova che il gameplay sia bilanciato.
+
+| # | Controllo | Esito | Come verificato |
+|---|---|---|---|
+| 1 | Esattamente **25 personaggi** | ✅ 25 (5 originali + 20 nuovi) | automatico |
+| 2 | Esattamente **75 armi**, 3 per personaggio | ✅ 75 armi, 3 per ogni personaggio | automatico |
+| 3 | Ogni arma ha tutti i campi del modello (10 voci) | ✅ 75/75, 0 campi mancanti | automatico |
+| 4 | Ogni arma **modifica l'attacco base** | ✅ 75 attacchi base, tutti con testo diverso | automatico (campo presente e non duplicato) + lettura |
+| 5 | Ogni arma **modifica tutte e tre le abilità** | ✅ 225 abilità (75×3); nomi distinti: 225; duplicati: 0 | automatico |
+| 6 | Nessuna arma è una copia di un'altra | ✅ similarità lessicale massima fra due armi qualsiasi 0.30 (stesso personaggio: 0.24); nessuna coppia identica | automatico (indice di Jaccard sulle parole di attacco base e abilità) + lettura |
+| 7 | Nessuna **abilità suprema** | ✅ massimo 3 abilità per arma; nessun "Abilità 4"; ricariche tra 5 e 14 s (limite 16 s); nessun effetto globale; nessun termine "suprema/ultima" nelle armi | automatico + lettura |
+| 8 | **Schivate indipendenti dalle armi** | ✅ 26 schivate, una per personaggio, definite nel personaggio e non nelle armi; nessuna arma modifica la schivata | automatico (etichetta "Schivata" assente nelle schede arma) + lettura |
+| 9 | **Combo a danno crescente non reintrodotta** | ✅ nessun termine di progressione ("cresc", "accumul", "colpo speciale", "ogni colpo successivo") nelle armi; le combo sono solo animazione (A.4) | automatico + lettura |
+| 10 | Le **abilità originali** dei 5 originali sono presenti nell'arma originale | ✅ 15/15 nomi presenti nelle 5 armi originali | automatico |
+| 11 | Controlli duri entro i limiti (≤ 1,2 s) | ✅ massimo 1.2 s per un effetto di controllo. Le durate di 1,5 s riguardano il *sollevarsi volontariamente* del Gufo (Lettura in Volo), non un controllo subito | automatico + lettura |
+| 12 | Volpe: **Ombra Furtiva** distinta da **Scatto Invisibile** | ✅ difensiva con esca e 0,2 s di invulnerabilità, contro offensiva con mimetismo e nessuna invulnerabilità (A.5 e B.4) | lettura |
+| 13 | Sovrapposizioni segnalate dal brief (6 coppie) | ✅ analizzate in D.5 | lettura |
+| 14 | Nessun codice, v31, `main` o release toccati | ✅ solo un file in `Documentation/` su un branch separato | verifica repository |
+
+**Difetti trovati e corretti durante il controllo:** due nomi di abilità duplicati (*Tagliola* Lupo/Riccio → Riccio ora *Morsa a Scatto*; *Sbarramento* Cinghiale/Tartaruga → Cinghiale ora *Pioggia di Piombo*) e una quasi-copia di meccanica (*Spinaio* dello Scarabeo Cervo, quasi identico al *Filo Spinato* del Riccio → ora *Fioritura Esplosiva*, bocciolo con cura e danno).
+
+**Limiti del controllo (da non confondere con un collaudo):** la similarità lessicale non prova la diversità di gioco; il bilanciamento numerico non è stato simulato; i tempi di preavviso non sono stati provati su schermo; la fattibilità in Unity è una stima. Parti con meno certezza: strutture/evocazioni (Riccio, Serpente, Scarabeo, Tartaruga), illusioni (Camaleonte), incanto (Pipistrello), riflesso di proiettili (Mangusta).
+
+---
+
+## Appendice — Decisioni da approvare, lacune e stato
+
+### Già confermato dal brief ✅
+25 personaggi · 3 armi ciascuno (75) · 4 modifiche per arma (base + 3 abilità) · armi bloccate a inizio match · schivata personalizzata e indipendente · nessuna abilità suprema · combo solo animata (niente danno crescente) · nomi, identità e abilità originali dei cinque eroi · concept dei venti nuovi · distinzione Ombra Furtiva / Scatto Invisibile.
+
+### Decisioni che richiedono la tua approvazione 🆕
+1. **Armi originali di Cervo e Volpe.** Il brief parla di *lancia e scudo a goccia* (Cervo) e *katana e spada corta* (Volpe); il codice v31 ha *Spada e Scudo* e *Doppio Pugnale* come armi di partenza. Il documento usa le armi del brief come prima arma. Tengo *Spada e Scudo* e *Spadone* per il Cervo (scartata la *Lancia* isolata, ora fusa nell'originale) e *Doppio Pugnale* e *Artigli* per la Volpe (scartata la *Lama Ricurva*, troppo simile alla katana). Confermi?
+2. **Rinomine rispetto al codice:** *Arco Lungo* → *Arco di Legno*; *Bastone Arcano* → *Bastone di Cristallo*; *Martello del Guardiano* → *Martello Doppio da Guerra*; *Lupo* conserva *Arco Ricurvo* e *Balestra*.
+3. **Schivate:** le 25 proposte (Parte E). Cinque non spostano il personaggio (Tartaruga, Ghiottone, Riccio, Scarabeo Cervo, Elefante): accettabile per Tank e Support?
+4. **Armi da fuoco** (*Archibugio Nero* del Corvo, *Trombone* del Cinghiale): coerenti col tono dark medieval fantasy, o le sostituisco con balestre/armi alchemiche?
+5. **Classificazione dei ruoli:** Gufo, Serpente, Salamandra, Capra Nera e Orso Polare sono *Fighter* (danno o controllo); i *Support* sono solo Riccio, Pipistrello, Puzzola, Scarabeo Cervo, Elefante. Confermi?
+6. **Regole nuove** di D: Respiro (2,5 s di immunità a controlli duri), limite di entità (2 per giocatore, 6 per squadra), non cumulabilità di scudi e cure, tetti di danno.
+7. **Effetti di controllo "nuovi":** incanto (Pipistrello), provocazione leggera (Gorilla), Legame (Donnola), disarmo, accecamento: tutti accettabili?
+8. **Visibilità delle scelte prima del match:** gli avversari vedono quale arma hai scelto? Due giocatori possono avere la stessa arma? (Influenza i contro-pick.)
+9. **Volo Mistico (Gufo, 0,8 s di invulnerabilità)** resta com'è (✅ originale) o si riduce?
+10. **Combo nel codice:** il codice v31 ha ancora ComboMult 1/1,25/1,75 e colpo finale. Quando si implementerà, va **rimosso**: lo confermi come lavoro della prossima fase?
+
+### Lacune del repository ⚠️ (non inventate)
+- Nessun dato dei 20 nuovi personaggi (statistiche, velocità, vita, aspetto).
+- Dimensioni delle mappe, numero di giocatori per squadra e modalità di riferimento per il bilanciamento: non specificati (sono stati usati valori generici).
+- Nessuna indicazione sull'aspetto delle armi dei 20 nuovi.
+- Nessuna decisione già presa su respawn, vista della squadra o minimappa (influisce su rivelazione e mimetismo).
+
+### Prossimi passi (non eseguiti in questa fase)
+Approvazione delle decisioni sopra → taratura numerica → piano tecnico per i sistemi di A.9 → implementazione per gruppi di personaggi (a partire dai 5 originali).
