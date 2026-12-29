@@ -657,3 +657,261 @@ Complessità indicata per arma: **Bassa** = riusa tipi esistenti; **Media** = ri
 - **Counterplay:** muoversi fuori dalle linee; distruggere il muro; usare abilità senza trappole.
 - **Complessità di implementazione Unity:** **Media**.
 
+### C.9 Ghiottone — Berserker
+- **Categoria:** Melee · **Ruolo:** Fighter · **Distanza:** corta (1–3 U).
+- **Identità tattica:** **brawler implacabile** — vive del combattimento ravvicinato, recupera vita colpendo, non si lascia rallentare quando è in furia.
+- **Punti di forza:** autosostentamento, pressione, resistenza ai rallentamenti.
+- **Debolezze:** nessuna arma a distanza, movimento in linea retta prevedibile, nessuna fuga.
+- **Schivata 🆕 — *Ringhio*:** per 0,5 s resta fermo e si irrigidisce: **rimuove rallentamenti e radici** all'inizio e riduce i danni del 50%; non si sposta. Ricarica 8 s.
+
+#### C.9.1 Mannaia Spezzaossa 🆕
+- **Aspetto e descrizione:** mannaia larga da macellaio con lama dentellata e manico avvolto in pelle.
+- **Identità tattica:** **colpo singolo che fa sanguinare** e premia chi insegue il ferito.
+- **Attacco base modificato:** fendente pesante 11 PV, cadenza 0,8 s, portata 2,5 U; applica **Sanguinamento** 3 s (4 PV totali).
+- **Abilità 1 — Balzo Famelico (CD 9 s):** balzo di 5 U su un bersaglio (preavviso 0,4 s), 14 PV; **se il bersaglio sanguina recupera 8 PV** (valore fisso).
+- **Abilità 2 — Furia Cieca (CD 11 s):** 3 s di +25% velocità d'attacco e **immunità ai rallentamenti**, ma **+10% danni subiti**.
+- **Abilità 3 — Ruggito (CD 10 s):** impulso r 3 U (preavviso 0,5 s): 6 PV, spinta 1,5 U e Rallentamento 25% per 2 s.
+- **Punti di forza:** sostegno proprio, punisce i fuggitivi che sanguinano.
+- **Debolezze:** si espone molto nella Furia; il balzo è telegrafato.
+- **Counterplay:** evitare lo scontro prolungato; cure per annullare il sanguinamento; sfruttare il +10% danni in Furia.
+- **Complessità di implementazione Unity:** **Bassa-Media** (sanguinamento già come DoT, cura condizionata).
+
+#### C.9.2 Pugni di Ferro 🆕
+- **Aspetto e descrizione:** guanti di ferro pesanti con nocche chiodate.
+- **Identità tattica:** **boxe da risse** — colpi rapidi che tengono il nemico "alla giusta distanza".
+- **Attacco base modificato:** jab velocissimi (0,35 s), 5 PV, portata 2 U; **ogni colpo spinge di 0,3 U** il bersaglio (lo tiene alla distanza giusta).
+- **Abilità 1 — Raffica di Pugni (CD 8 s):** canalizzazione 1,2 s in linea (2,5 U): 4 colpi da 5 PV; velocità 50%.
+- **Abilità 2 — Gancio Montante (CD 10 s):** gancio ravvicinato (preavviso 0,4 s) che **solleva 0,6 s**: 14 PV.
+- **Abilità 3 — Guardia Pugilistica (CD 9 s):** 1,2 s di guardia: −60% danni frontali; il primo colpo di mischia subìto viene **restituito** con 8 PV.
+- **Punti di forza:** tempo di reazione corto, guardia che premia.
+- **Debolezze:** distanza corta, nessuna mobilità.
+- **Counterplay:** tenerlo a distanza; colpirlo alle spalle durante la guardia; aree.
+- **Complessità di implementazione Unity:** **Media**.
+
+#### C.9.3 Falce da Mietitura 🆕
+- **Aspetto e descrizione:** falce da campo lunga, lama curva e arrugginita.
+- **Identità tattica:** **spazzata e riscossione** — colpisce molti, recupera vita sui folti.
+- **Attacco base modificato:** spazzata 180° (3,5 U), 9 PV, cadenza 0,9 s.
+- **Abilità 1 — Mietitura (CD 9 s):** spazzata 270° (preavviso 0,6 s): 16 PV; **recupera 3 PV per nemico colpito** (massimo 3).
+- **Abilità 2 — Falce Lanciata (CD 8 s):** lancia la falce (7 U) che **ritorna**, colpendo due volte (10 PV ciascuna).
+- **Abilità 3 — Mantello Lacero (CD 11 s):** 3 s: ogni colpo di mischia subìto **rimanda 3 PV** all'aggressore; +15% velocità.
+- **Punti di forza:** forte contro gruppi, buona sostenibilità.
+- **Debolezze:** la falce lanciata lo lascia senza arma per 1 s (non può usare l'attacco base).
+- **Counterplay:** separarsi; evitare la spazzata a 270°; usare ranged.
+- **Complessità di implementazione Unity:** **Media**.
+
+### C.10 Donnola — Lama Silenziosa
+- **Categoria:** Melee · **Ruolo:** Assassin · **Distanza:** corta (1–4 U).
+- **Identità tattica:** **velocità e interruzione** — rapida, sfuggente, *senza mimetismo*. Ruba il momento in cui l'avversario prepara un'abilità. (Distinta da Camaleonte: nessuna invisibilità, solo mobilità e interruzioni.)
+- **Punti di forza:** mobilità, interruzioni, caccia ai lanciatori.
+- **Debolezze:** nessuna vita extra, nessuno stealth, danni bassi sui tank.
+- **Schivata 🆕 — *Guizzo*:** **due cariche** da 2,5 U ciascuna con 0,25 s di invulnerabilità; ogni carica si ricarica in 6 s.
+
+#### C.10.1 Stiletto Silenzioso 🆕
+- **Aspetto e descrizione:** stiletto sottile e nero, quasi senza riflessi.
+- **Identità tattica:** **interrompere i lanciatori**.
+- **Attacco base modificato:** stoccata 6 PV, cadenza 0,35 s, portata 2,5 U; **colpire chi sta canalizzando o preparando un'abilità la interrompe**.
+- **Abilità 1 — Fendente Zittente (CD 8 s):** scatto di 4 U che attraversa i nemici (preavviso 0,3 s): 12 PV e **Silenzio 1,0 s** al primo colpito.
+- **Abilità 2 — Gomitata (CD 7 s):** colpo corto (1,5 U): 6 PV, spinta di 2 U, **interrompe**.
+- **Abilità 3 — Passo Lesto (CD 10 s):** 2,5 s di +35% velocità e **rimozione dei rallentamenti**.
+- **Punti di forza:** punisce incantatori e canalizzatori.
+- **Debolezze:** inutile contro chi non prepara; vulnerabile se agganciata.
+- **Counterplay:** abilità istantanee; difendere i lanciatori; controlli.
+- **Complessità di implementazione Unity:** **Media** (interruzione e silenzio).
+
+#### C.10.2 Falcetto e Catena 🆕
+- **Aspetto e descrizione:** falcetto affilato con catena che si svolge.
+- **Identità tattica:** **legare i bersagli mobili** — nega scatti e salti.
+- **Attacco base modificato:** frustata in linea (4 U) 6 PV, cadenza 0,5 s.
+- **Abilità 1 — Catena Avvolgente (CD 9 s):** lancia la catena (5 U): il bersaglio subisce **Legame 1,5 s** (non può usare scatti, salti, teletrasporti) e Rallentamento 40%.
+- **Abilità 2 — Falcetto Vorticante (CD 8 s):** rotazione r 3 U (preavviso 0,3 s): 10 PV.
+- **Abilità 3 — Strattone (CD 10 s):** se un bersaglio è legato, **si trascina fino a lui** (5 U).
+- **Punti di forza:** anti-mobilità: contro Volpe, Mangusta, Camaleonte.
+- **Debolezze:** se non incatena, poco impatto.
+- **Counterplay:** schivare la catena; rimuovere con pulizia; restare in gruppo.
+- **Complessità di implementazione Unity:** **Media** (stato Legame, trascinamento).
+
+#### C.10.3 Lame da Tana 🆕
+- **Aspetto e descrizione:** due lame cortissime a punta di sega.
+- **Identità tattica:** **colpisci e torna a casa** — segna un punto e ci ritorna.
+- **Attacco base modificato:** doppio taglio 5 PV, cadenza 0,3 s, portata 2 U.
+- **Abilità 1 — Salto di Tana (CD 7 s):** salto di 4 U sopra ostacoli; atterra con un taglio r 1,8 U da 8 PV.
+- **Abilità 2 — Ritorno alla Tana (CD 10 s):** segna la posizione; dopo 2,5 s (o riattivando) **torna lì** istantaneamente e recupera 8 PV.
+- **Abilità 3 — Sciame di Lame (CD 9 s):** tre lame a ventaglio (5 U), 6 PV ciascuna.
+- **Punti di forza:** ingaggio e ritiro sicuri.
+- **Debolezze:** il ritorno è prevedibile (il segno è visibile a terra).
+- **Counterplay:** inseguirla verso il segno prima del ritorno; colpire il segno (non fa nulla, ma si vede).
+- **Complessità di implementazione Unity:** **Media**.
+
+### C.11 Gorilla — Colosso
+- **Categoria:** Melee · **Ruolo:** Tank · **Distanza:** corta (1–3 U).
+- **Identità tattica:** **forza bruta** — afferra, scaglia, sposta. Mette gli avversari dove vuole. (Distinto da Orso: nessuna postura difensiva "di muro", ma **prese, lanci e provocazioni**.)
+- **Punti di forza:** vita enorme, controllo con prese e spinte.
+- **Debolezze:** lento, nessuna distanza.
+- **Schivata 🆕 — *Salto Pesante*:** salto di 3 U con 0,25 s di invulnerabilità in volo; all'atterraggio un'onda r 1,5 U spinge di 1 U. Ricarica 8 s.
+
+#### C.11.1 Guanti Colossali 🆕
+- **Aspetto e descrizione:** guantoni di ferro enormi con nocche d'acciaio.
+- **Identità tattica:** **prese e lanci**.
+- **Attacco base modificato:** pugno lento 12 PV, cadenza 0,9 s, portata 2,5 U, spinta 1,2 U.
+- **Abilità 1 — Afferra e Scaglia (CD 10 s):** presa entro 2,5 U (preavviso 0,5 s), lancia il bersaglio a 5 U: 14 PV; il bersaglio non agisce per 0,5 s.
+- **Abilità 2 — Pestone (CD 9 s):** onda r 2,8 U (preavviso 0,8 s): 18 PV e Rallentamento 30% per 2 s.
+- **Abilità 3 — Battito sul Petto (CD 12 s):** rimuove un controllo duro in corso e per 2,5 s riduce i danni subiti del 30%.
+- **Punti di forza:** toglie bersagli dal combattimento, resistente.
+- **Debolezze:** prese telegrafate; nessuna distanza.
+- **Counterplay:** evitare la presa durante il preavviso; restare lontani; usare scudi di squadra.
+- **Complessità di implementazione Unity:** **Media-Alta** (presa con spostamento controllato).
+
+#### C.11.2 Tronco da Guerra 🆕
+- **Aspetto e descrizione:** tronco d'albero scheggiato brandito a due mani.
+- **Identità tattica:** **bulldozer** — spazza e spinge.
+- **Attacco base modificato:** spazzata larga 160° (3,5 U), 12 PV, cadenza 1,0 s, spinta 1,5 U.
+- **Abilità 1 — Spazzata (CD 9 s):** spazzata 220° (preavviso 0,8 s): 16 PV e spinta 2,5 U.
+- **Abilità 2 — Tronco Rotolante (CD 9 s):** lancia un tronco che rotola 8 U spostando i nemici di lato: 12 PV; **resta come ostacolo per 3 s**.
+- **Abilità 3 — Spinta del Colosso (CD 10 s):** per 3 s avanza al 60% **spingendo** chi gli sta davanti (5 PV al contatto); chi viene spinto contro un muro è stordito 0,4 s.
+- **Punti di forza:** pulisce corridoi, protegge allineamenti.
+- **Debolezze:** lento; aggirabile.
+- **Counterplay:** evitare il corridoio; aggirarlo; superare il tronco.
+- **Complessità di implementazione Unity:** **Media**.
+
+#### C.11.3 Macigno e Catena 🆕
+- **Aspetto e descrizione:** macigno legato a una grossa catena, che il Gorilla ruota come una fionda.
+- **Identità tattica:** **pressione da media distanza** e provocazione.
+- **Attacco base modificato:** lancia un sasso (6 U), 8 PV, cadenza 1,0 s.
+- **Abilità 1 — Macigno (CD 9 s):** solleva e lancia un macigno (cast 0,6 s) su un'area r 1,8 U entro 7 U (preavviso 0,8 s): 20 PV.
+- **Abilità 2 — Fionda di Catena (CD 10 s):** ruota il macigno r 3 U per 1,4 s: 3 colpi da 7 PV; movimento 40%.
+- **Abilità 3 — Sfida del Colosso (CD 12 s):** 2,5 s: **la mira assistita e i proiettili guidati nemici lo preferiscono**; riduce i suoi danni inflitti del 25%.
+- **Punti di forza:** protegge gli alleati dalle abilità guidate.
+- **Debolezze:** inutile contro tiri non guidati; la Sfida non obbliga.
+- **Counterplay:** mirare a mano; ignorare la provocazione; evitare il macigno.
+- **Complessità di implementazione Unity:** **Media** (preferenza di bersaglio).
+
+### C.12 Mangusta — Duellante
+- **Categoria:** Melee · **Ruolo:** Fighter · **Distanza:** corta (1–3 U).
+- **Identità tattica:** **duello uno contro uno** — tempo, posizione e risposte precise. Nessuna struttura (a differenza di Tasso), nessuna forza bruta: **lettura e riflessi**.
+- **Punti di forza:** forte contro un bersaglio solo, ottima mobilità laterale.
+- **Debolezze:** debole contro più nemici e aree; poca vita.
+- **Schivata 🆕 — *Controguizzo*:** scatto di 3 U **attraverso** il nemico più vicino scambiando posizione (finisce alle sue spalle), 0,25 s di invulnerabilità; senza nemici scatta in avanti. Ricarica 6 s.
+
+#### C.12.1 Sciabola da Duello 🆕
+- **Aspetto e descrizione:** sciabola sottile con guardia a coppa.
+- **Identità tattica:** **parata e risposta** su un bersaglio solo.
+- **Attacco base modificato:** fendente rapido 8 PV, cadenza 0,45 s, arco 100°.
+- **Abilità 1 — Parata e Risposta (CD 8 s):** finestra 0,5 s: se subisce un colpo di mischia **annulla il colpo e scatta alle spalle dell'attaccante** infliggendo 14 PV.
+- **Abilità 2 — Affondo Rapido (CD 6 s):** affondo di 4 U (preavviso 0,3 s): 14 PV.
+- **Abilità 3 — Passo Danzante (CD 9 s):** 2,5 s: +30% velocità e **−25% danni dal nemico più vicino**.
+- **Punti di forza:** duello, gestione dell'avversario unico.
+- **Debolezze:** contro gruppi e ranged la parata non funziona.
+- **Counterplay:** attacchi a distanza e aree; finte nei tempi di recupero (1,0 s a vuoto).
+- **Complessità di implementazione Unity:** **Media**.
+
+#### C.12.2 Fioretto Lungo 🆕
+- **Aspetto e descrizione:** fioretto lunghissimo con elsa ornata.
+- **Identità tattica:** **distanza e colpo e fuga**.
+- **Attacco base modificato:** stoccata in linea (3,5 U) 8 PV, cadenza 0,5 s.
+- **Abilità 1 — Stoccata e Ritirata (CD 7 s):** affondo di 4 U poi balzo indietro di 3 U: 12 PV.
+- **Abilità 2 — Scatto Frontale (CD 8 s):** affondo di 5 U (preavviso 0,3 s): 16 PV; 0,5 s di recupero scoperto.
+- **Abilità 3 — Contratempo (CD 10 s):** finestra 0,4 s: se un nemico le scatta addosso, lo **interrompe** e si sposta di lato di 2 U.
+- **Punti di forza:** anti-scatto, controllo della distanza.
+- **Debolezze:** recupero scoperto dopo lo scatto.
+- **Counterplay:** abilità senza scatto; punire il recupero.
+- **Complessità di implementazione Unity:** **Media**.
+
+#### C.12.3 Mantello e Daga 🆕
+- **Aspetto e descrizione:** mantello pesante nella sinistra, daga lunga nella destra.
+- **Identità tattica:** **inganno e deviazione**.
+- **Attacco base modificato:** colpo di daga 7 PV, cadenza 0,4 s, portata 2 U.
+- **Abilità 1 — Mantello Deflettore (CD 9 s):** finestra 1,2 s: **riflette il primo proiettile** subito verso il mittente.
+- **Abilità 2 — Finta e Colpo (CD 8 s):** mostra per 0,4 s un'indicatore falso verso una direzione, poi attacca in cono 90° (3 U) in un'altra: 14 PV.
+- **Abilità 3 — Daga Lanciata (CD 7 s):** lancia la daga (6 U): 12 PV.
+- **Punti di forza:** contro ranged singoli e abilità guidate.
+- **Debolezze:** il riflesso copre un solo proiettile.
+- **Counterplay:** aree, proiettili multipli, aspettare la fine della finestra.
+- **Complessità di implementazione Unity:** **Media** (riflesso di proiettili).
+
+### C.13 Puzzola — Dispensatore
+- **Categoria:** Ranged ibrido (Mage/alchimia) · **Ruolo:** Support · **Distanza:** media (3–7 U).
+- **Identità tattica:** **alchimista** — dispensa pozioni agli amici e gas ai nemici. Controlla gli spazi con nuvole.
+- **Punti di forza:** zone di aiuto e disturbo, versatile.
+- **Debolezze:** fragile; le nuvole sono leggibili.
+- **Schivata 🆕 — *Nube di Fuga*:** saltello di 2,5 U che lascia una **nube puzzolente** (r 1,5 U, 2 s) con Rallentamento 20%. Ricarica 7 s.
+
+#### C.13.1 Fiale Maleodoranti 🆕
+- **Aspetto e descrizione:** cintura piena di fiale colorate.
+- **Identità tattica:** **zone chimiche** (danno nel tempo, malus, cura).
+- **Attacco base modificato:** lancio di fiala ad arco (6 U) 6 PV, r 1,2 U, cadenza 0,8 s.
+- **Abilità 1 — Fiala Nauseabonda (CD 9 s):** zona r 2,5 U per 3 s: i nemici dentro infliggono **−20% danni**.
+- **Abilità 2 — Fiala Corrosiva (CD 9 s):** zona r 2 U per 3 s: 4 PV/s (12 totali).
+- **Abilità 3 — Fiala Curativa (CD 10 s):** zona r 2,5 U per 3 s: **cura gli alleati 5 PV/s** (15 totali).
+- **Punti di forza:** versatilità tripla, zona controllabile.
+- **Debolezze:** le zone sono visibili e statiche.
+- **Counterplay:** uscire dalla zona; aggredire.
+- **Complessità di implementazione Unity:** **Media**.
+
+#### C.13.2 Alambicco Portatile 🆕
+- **Aspetto e descrizione:** alambicco di rame con tubicini e rubinetti.
+- **Identità tattica:** **pozioni mirate** agli alleati.
+- **Attacco base modificato:** spruzzo acido (6 U), 5 PV, cadenza 0,6 s.
+- **Abilità 1 — Pozione di Velocità (CD 10 s):** lancia a un alleato (7 U): **+25% velocità per 3 s**.
+- **Abilità 2 — Pozione Scudo (CD 10 s):** scudo da 25 PV per 3 s a un alleato.
+- **Abilità 3 — Pozione Esplosiva (CD 9 s):** a un'area r 2 U (fino a 6 U, preavviso 0,6 s): 16 PV.
+- **Punti di forza:** supporto diretto agli alleati; danno ad area.
+- **Debolezze:** richiede alleati in vista.
+- **Counterplay:** isolare la Puzzola dai compagni; colpire le pozioni in volo.
+- **Complessità di implementazione Unity:** **Media** (proiettili con bersaglio alleato).
+
+#### C.13.3 Soffietto Velenoso 🆕
+- **Aspetto e descrizione:** grande soffietto portatile con serbatoio di gas verde.
+- **Identità tattica:** **nuvole di gas e pulizia** del campo.
+- **Attacco base modificato:** cono continuo (tenendo premuto, 3,5 U, 50°): 3 PV ogni 0,4 s; movimento al 60%.
+- **Abilità 1 — Nuvola Tossica (CD 10 s):** nube r 3 U (entro 6 U) per 4 s: Veleno e **blocca la vista**.
+- **Abilità 2 — Raffica di Vento (CD 9 s):** cono (4 U): spinta 3 U, **disperde nuvole** nemiche.
+- **Abilità 3 — Maschera Antigas (CD 11 s):** 3 s **immunità a veleni e zone di gas**; rimuove i veleni.
+- **Punti di forza:** controllo della visuale, counter ai gas.
+- **Debolezze:** danno basso; cono corto.
+- **Counterplay:** uscire dalla nuvola; distanziarsi.
+- **Complessità di implementazione Unity:** **Media**.
+
+### C.14 Ariete — Sfondatore
+- **Categoria:** Melee · **Ruolo:** Tank · **Distanza:** corta con cariche (2–7 U).
+- **Identità tattica:** **sfondare** — apre varchi, rompe barriere, spinge contro i muri. (Distinto da Tartaruga e Gorilla: prende iniziativa, non difende.)
+- **Punti di forza:** iniziativa, anti-struttura, stordimento contro i muri.
+- **Debolezze:** cariche prevedibili (linea retta), recupero scoperto.
+- **Schivata 🆕 — *Slancio Frenato*:** se usata durante una carica la **ferma all'istante** con 0,25 s di invulnerabilità; altrimenti saltello di 2,5 U. Ricarica 7 s.
+
+#### C.14.1 Corna Ferrate 🆕
+- **Aspetto e descrizione:** corna ritorte rivestite di ferro.
+- **Identità tattica:** **testate e cariche**.
+- **Attacco base modificato:** testata 10 PV, cadenza 0,7 s, portata 2 U, spinta 1 U.
+- **Abilità 1 — Carica d'Ariete (CD 9 s):** carica di 7 U (preavviso 0,5 s): 18 PV; **inchioda contro un muro/ostacolo e stordisce 0,6 s**.
+- **Abilità 2 — Testata Fendente (CD 8 s):** onda r 2 U: 12 PV, spinta 2,5 U.
+- **Abilità 3 — Pelle di Montone (CD 11 s):** 3 s: +30% velocità e immunità ai rallentamenti.
+- **Punti di forza:** forte vicino ai muri, apre il combattimento.
+- **Debolezze:** linea retta; recupero 0,5 s dopo la carica.
+- **Counterplay:** schivare lateralmente; non farsi inchiodare; ostacoli.
+- **Complessità di implementazione Unity:** **Bassa-Media**.
+
+#### C.14.2 Ariete d'Assedio Portatile 🆕
+- **Aspetto e descrizione:** tronco con testa d'ariete in metallo portato a spalla.
+- **Identità tattica:** **demolizione** — rompe strutture e barriere.
+- **Attacco base modificato:** affondo in linea (3 U) 11 PV, cadenza 1,0 s, **×3 danni alle strutture**.
+- **Abilità 1 — Sfondamento (CD 9 s):** scatto di 5 U che **distrugge** strutture e barriere (preavviso 0,4 s): 16 PV.
+- **Abilità 2 — Colpo d'Assedio (CD 9 s):** affondo stretto (4 U, preavviso 0,7 s): 24 PV, **stordisce le strutture** (le disattiva 2 s).
+- **Abilità 3 — Ritirata Disciplinata (CD 11 s):** arretra di 4 U con l'ariete avanti: −50% danni frontali per 1,5 s.
+- **Punti di forza:** contro Tartaruga, Tasso, Riccio, Cinghiale.
+- **Debolezze:** pochi strumenti contro i mobili.
+- **Counterplay:** mobilità; non fermarsi dietro una sola struttura.
+- **Complessità di implementazione Unity:** **Media**.
+
+#### C.14.3 Scudo da Sfondamento 🆕
+- **Aspetto e descrizione:** grande scudo con punte e telaio d'acciaio.
+- **Identità tattica:** **cariche protette** e sostegno agli alleati dietro.
+- **Attacco base modificato:** colpo di scudo 8 PV, cadenza 0,6 s, spinta 1,5 U.
+- **Abilità 1 — Carica di Scudo (CD 8 s):** carica di 5 U con scudo avanti (**blocca proiettili frontali durante la carica**); termina con spinta 2 U.
+- **Abilità 2 — Spallata Doppia (CD 8 s):** due colpi consecutivi (cono 100°, 3 U) da 10 PV con spinta.
+- **Abilità 3 — Tenuta (CD 12 s):** 2 s: immune alle spinte, −40% frontali; **gli alleati r 3 U ottengono lo stesso**.
+- **Punti di forza:** apre varchi in sicurezza, protegge la squadra.
+- **Debolezze:** nessuna distanza; poco danno.
+- **Counterplay:** colpire alle spalle; abilità ad area.
+- **Complessità di implementazione Unity:** **Media**.
+
