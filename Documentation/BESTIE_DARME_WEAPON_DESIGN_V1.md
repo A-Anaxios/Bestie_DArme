@@ -424,7 +424,7 @@ Complessità indicata per arma: **Bassa** = riusa tipi esistenti; **Media** = ri
 - **Attacco base modificato:** scarica a cono 60° (4 U), 12 PV, cadenza 1,0 s; **il rinculo lo spinge indietro di 0,8 U**.
 - **Abilità 1 — Scarica Doppia (CD 8 s):** due scariche in 0,3 s, 9 PV ciascuna.
 - **Abilità 2 — Colpo di Rinculo (CD 9 s):** scarica a cono e **si lancia indietro di 4 U** (spostamento), 14 PV.
-- **Abilità 3 — Sbarramento (CD 11 s):** lancia in alto una raffica: dopo 1,0 s cade su un'area r 2 U (fino a 7 U), 16 PV.
+- **Abilità 3 — Pioggia di Piombo (CD 11 s):** lancia in alto una raffica: dopo 1,0 s cade su un'area r 2 U (fino a 7 U), 16 PV.
 - **Punti di forza:** ottimo da vicino, mobilità imprevedibile.
 - **Debolezze:** inefficace oltre 4 U (tranne Sbarramento); preavvisi chiari.
 - **Counterplay:** tenerlo a distanza; schivare la scarica; uscire dall'area dello Sbarramento.
@@ -465,7 +465,7 @@ Complessità indicata per arma: **Bassa** = riusa tipi esistenti; **Media** = ri
 - **Aspetto e descrizione:** cintura con molle, tagliole e filo spinato.
 - **Identità tattica:** **trappole a innesco** — prepara, aspetta, punisce.
 - **Attacco base modificato:** lancia chiodi (gittata 6 U, 5 PV, cadenza 0,5 s).
-- **Abilità 1 — Tagliola (CD 9 s):** si arma in 1,2 s, visibile entro 2 U; **radice 1,0 s**.
+- **Abilità 1 — Morsa a Scatto (CD 9 s):** si arma in 1,2 s, visibile entro 2 U; **radice 1,0 s**.
 - **Abilità 2 — Trappola a Molla (CD 9 s):** quando calpestata **lancia il bersaglio di 3 U** nella direzione di posa.
 - **Abilità 3 — Filo Spinato (CD 11 s):** linea di 5 U per 6 s: Rallentamento 30% e 3 PV/s a chi la tocca. Massimo 1 attiva.
 - **Punti di forza:** zone di rifiuto, preparazione.
@@ -1057,10 +1057,10 @@ Complessità indicata per arma: **Bassa** = riusa tipi esistenti; **Media** = ri
 - **Attacco base modificato:** spina 6 PV, gittata 6 U, cadenza 0,6 s.
 - **Abilità 1 — Radici Avvolgenti (CD 10 s):** zona r 2 U (entro 6 U) con preavviso 0,7 s: **radice 1,0 s**.
 - **Abilità 2 — Germoglio Curativo (CD 9 s):** pianta un germoglio (20 PV, 6 s) che cura gli alleati r 2,5 U di 4 PV/s fino a 20 PV totali.
-- **Abilità 3 — Spinaio (CD 11 s):** parete di spine (4 U, 4 s): 4 PV al tocco e Rallentamento 20%.
+- **Abilità 3 — Fioritura Esplosiva (CD 11 s):** pianta un **bocciolo** (20 PV, entro 5 U) che **sboccia dopo 3 s o se viene distrutto**: area r 2,5 U che **cura 12 PV gli alleati e infligge 12 PV ai nemici** (preavviso visibile: il bocciolo si apre).
 - **Punti di forza:** zona, supporto con cura.
 - **Debolezze:** strutture fragili.
-- **Counterplay:** distruggere il germoglio; evitare le radici.
+- **Counterplay:** distruggere il germoglio o il bocciolo (anche per annullarne la cura); evitare le radici.
 - **Complessità di implementazione Unity:** **Media-Alta**.
 
 #### C.18.2 Sacca di Spore 🆕
@@ -1173,3 +1173,201 @@ Complessità indicata per arma: **Bassa** = riusa tipi esistenti; **Media** = ri
 - **Counterplay:** abbattere lo stendardo; isolarlo dagli alleati.
 - **Complessità di implementazione Unity:** **Media**.
 
+---
+
+## Parte D — Bilanciamento
+
+> Tutti i numeri sono **valori guida 🆕** da tarare in playtest. Il documento fissa le *regole*; la taratura fine è lavoro successivo.
+
+### D.1 Danni
+- **Punti vita di riferimento (PV):** Tank 140 · Fighter 100 · Support 90 · Assassin 80.
+- **Attacco base:** 5–12 PV per colpo. DPS di riferimento col solo attacco base (bersaglio fermo): Tank 11–14, Support 9–13, Fighter 15–19, Assassin 17–21.
+- **Abilità a bersaglio singolo o in linea:** ≤ 30 PV. **Aree pesanti con preavviso ≥ 1,2 s:** ≤ 32 PV. **Aree con preavviso < 0,8 s:** ≤ 20 PV per colpo.
+- **Danno nel tempo:** totale ≤ 30 PV sull'intera durata. **Canalizzazioni:** totale ≤ 40 PV, durata ≤ 2 s, movimento ≤ 60%.
+- **Nessun danno cresce con i colpi consecutivi.** Un moltiplicatore è ammesso solo come *regola di bersaglio* (es. ×2 contro scudi, ×3 contro strutture), mai come progressione di combo.
+- **Tempo minimo per sconfiggere un Fighter a piena vita:** ≥ 3,5 s usando base e tre abilità (obiettivo di bilanciamento, non vincolo tecnico).
+
+### D.2 Ricariche
+- **Fasce:** rapida 5–7 s · standard 8–10 s · pesante 11–14 s. **Massimo assoluto 16 s** (il design ne usa al massimo 14).
+- Fascia più alta = effetto più locale, più leggibile o più rischioso, **non più forte in assoluto**.
+- La schivata ha ricarica 6–10 s ed è indipendente dalle abilità.
+
+### D.3 Portata e durata
+- **Portata:** mischia 1–4 U · media 4–9 U · lunga 8–14 U. Gli scatti non superano 7 U; i teletrasporti 6 U.
+- **Durata massima:** potenziamenti 4 s · zone e nubi 4,5 s · evocazioni e strutture 8 s · canalizzazioni 2 s.
+- **Preavviso:** ≥ 0,4 s per ogni effetto con danno ≥ 14 PV; ≥ 0,7 s per aree grandi e per qualunque controllo.
+
+### D.4 Controllo
+- **Controlli duri** (stordimento, radice, incanto, sollevamento, abbattimento, congelamento): **massimo 1,0 s** per stordimento/incanto/congelamento/sollevamento/abbattimento e **1,2 s** per la radice. Nessuna abilità li somma.
+- **Respiro 🆕:** dopo la fine di un controllo duro il bersaglio è **immune a nuovi controlli duri per 2,5 s**. Evita le catene di controlli fra Lince, Riccio, Orso Polare ecc.
+- **Controlli leggeri:** Rallentamento ≤ 40% (zone ≤ 35%), Silenzio ≤ 1,2 s, Disarmo ≤ 1,2 s, Accecamento ≤ 1,5 s. Non attivano il Respiro.
+- **Bersagli di aree** non vengono mai controllati più di una volta per la stessa abilità.
+
+### D.5 Differenziazione fra personaggi (coppie richieste)
+| Coppia | Cosa li distingue | Rischio residuo | Mitigazione |
+|---|---|---|---|
+| **Tasso / Mangusta** | Tasso è un Tank che **costruisce e lega** (incudini, catene, scavi); Mangusta è un Fighter che **duella** su un bersaglio (parata, finta, scambio di posizione). Vita 140 vs 100, strutture vs nessuna struttura. | Entrambi mischia e con una presa/trascinamento. | La presa è solo di Tasso; Mangusta non ha trascinamenti né strutture. |
+| **Camaleonte / Donnola** | Camaleonte ha **mimetismo e illusioni** (informazione); Donnola è **veloce e interrompe** senza mimetismo (movimento). | Entrambe cercano il bersaglio isolato. | Il "Legame" di Donnola nega gli scatti ma non trascina; la Lingua Rapace del Camaleonte trascina e basta. |
+| **Pipistrello / Elefante** | Pipistrello è Support **offensivo** (silenzio, rivelazione, drenaggio); Elefante è Support **difensivo** (cure, scudi, purificazioni). | Entrambi ruolo Support, entrambi curano in parte. | Le cure del Pipistrello nascono dal danno inflitto (condizionate); quelle dell'Elefante sono dirette. Il Trillo Acuto dissolve gli scudi dell'Elefante. |
+| **Riccio / Scarabeo Cervo** | Riccio usa **meccanica** (torrette, trappole, molle); Scarabeo usa **materia viva** (piante, spore, sciami). | Entrambi posano oggetti a terra e zone con cura/scudo. | Gli oggetti del Riccio hanno innesco e vita; quelli dello Scarabeo sono nubi, germogli e sciami che non bloccano il passaggio. |
+| **Cinghiale / Tartaruga** | Cinghiale è **offensivo ad area** (esplosivi, rinculo); Tartaruga è **difensiva e territoriale** (muri, guscio, campana). | Mine/barili contro muri producono scontri a oggetti. | Le esplosioni danneggiano le strutture con danno normale; gli esplosivi sono distruggibili. |
+| **Corvo / Salamandra** | Corvo è **precisione su un bersaglio**, lunga distanza, informazione; Salamandra è **area e persistenza**, media distanza, fuoco. | Entrambi a distanza; fumo (Corvo) e vapore (Salamandra) bloccano la vista. | Il fumo del Corvo protegge dalla mira assistita; il vapore della Salamandra infligge danno: scopi diversi. |
+
+### D.6 Mobilità
+- Scatti ≤ 7 U, teletrasporti ≤ 6 U (con preavviso ≥ 0,3 s tranne la schivata). Nessuna abilità dà più di una "fuga" contemporanea.
+- Il personaggio con più teletrasporti è la **Capra Nera** (schivata + tre armi): compensato da portata bassa del danno e da anelli visibili ("segni") a terra.
+
+### D.7 Difesa, scudi e cure
+- **Riduzione danni massima 70%**, solo per finestre ≤ 1,5 s. **Invulnerabilità** solo nelle schivate (0,2–0,5 s) e in due abilità: Volo Mistico del Gufo (0,8 s, ✅ originale) e Tana/Ritrazione della Tartaruga (che però la immobilizza).
+- **Scudi:** massimo 45 PV, non si sommano (vale il più alto). **Cure:** massimo 20 PV per abilità; le cure da fonti diverse **non si cumulano oltre il 150%** della più alta 🆕.
+- Le cure sulle zone (Incenso, Fiala Curativa, Spore, Fioritura) contano come una sola fonte per bersaglio.
+
+### D.8 Strutture, trappole ed evocazioni 🆕
+- **Massimo 2 per giocatore, 6 per squadra** (torrette, mine, totem, muri, evocazioni). Eccedenza = la più vecchia scompare.
+- Tutte hanno **vita ≤ 60 PV**, sono visibili (colore squadra), si possono distruggere e non bloccano interamente un corridoio (larghezza massima 3 U).
+
+### D.9 Counterplay standard
+| Meccanica | Risposte previste |
+|---|---|
+| Aree con preavviso | Leggere l'indicatore, uscire, interrompere il lanciatore. |
+| Trappole e mine | Visibili a 2 U, distruggibili, Piccone/Ariete le rompono. |
+| Evocazioni | Poca vita, durata ≤ 8 s, si ignorano per colpire l'evocatore. |
+| Zone persistenti | Si lasciano; ≤ 4,5 s; Eclissi della Capra e Vento della Puzzola le dissolvono. |
+| Teletrasporti | Preavviso 0,3 s o segno visibile; punizione nel recupero. |
+| Immobilizzazioni | Respiro 2,5 s; pulizia (Elefante, Alba, Battito sul Petto). |
+| Mimetismo | Rivelazioni di Corvo, Lince, Pipistrello; si rivela attaccando. |
+| Parate e riflessi | Finestre brevi con recupero a vuoto (0,6–1,0 s); si battono con aree e finte. |
+| Scudi e cure | Non si cumulano; Artigli (Lacerazione), Trillo Acuto, Ascia li neutralizzano. |
+
+### D.10 Problemi e rischi di bilanciamento individuati ⚠️
+1. **Sovrabbondanza di trascinamenti:** Ascia (Orso), Lingua Rapace (Camaleonte), Bolas (Lince), Catene (Tasso), Strattone (Donnola). Il Respiro li limita, ma la sensazione di "essere tirati" può stancare: valutare di rimuoverne uno o due.
+2. **Strutture e muri in eccesso** (Tartaruga ×3, Tasso, Riccio, Cervo/Gorilla in parte): rischio di arene ingombre; regole D.8 mitigano, da verificare con le dimensioni delle mappe.
+3. **Cure e scudi accumulabili in squadra** (Elefante, Scarabeo, Puzzola, Grimorio, Campana, Pipistrello): senza la regola D.7 la squadra diventerebbe immortale. Regola 🆕 da approvare.
+4. **Mimetismo diffuso** (Volpe, Camaleonte, Capra Nera, Dissolvenza): i contro-pick (Lince, Corvo, Pipistrello) esistono solo se scelti; dipende da cosa si vede prima del match (vedi Appendice).
+5. **Armi che contrastano direttamente altre armi** (Piccone/Ariete d'Assedio contro strutture, Ascia contro scudi, Trillo contro scudi, Artigli contro cure): voluto, ma crea contro-scelte se gli avversari sono visibili prima della scelta.
+6. **Archibugio Nero e Trombone** introducono armi da fuoco: potrebbero non essere coerenti con il tono "dark medieval fantasy": decisione di tono.
+7. **Corvo ·** Tiro Mirato (28 PV) più Segno e Rivelazione è molto forte contro Support (90 PV): limitato da carica 1,2 s, laser visibile e immobilità.
+8. **Capra Nera:** quattro fonti di teletrasporto/riposizionamento: rischio "non si prende mai".
+9. **Schivate senza movimento** (Tartaruga, Ghiottone, Elefante, Riccio, Scarabeo): rischio di sensazione "bloccata" per personaggi che non possono fuggire; accettato perché sono Tank/Support, da verificare.
+10. **Distribuzione dei ruoli sbilanciata:** 11 Fighter su 25 (vedi Parte E): troppi ruoli "centrali", pochi Assassin (4).
+11. **Le cinque armi originali (le abilità originali)** restano base, ma Volo Mistico (0,8 s di invulnerabilità) è la singola abilità più "difensiva" del gioco: va confermata o ridotta.
+
+---
+
+## Parte E — Matrice riepilogativa
+
+### E.1 I 25 personaggi
+
+| # | Personaggio | Categoria | Ruolo | Distanza | Schivata (indipendente dall'arma) | Arma 1 | Arma 2 | Arma 3 | Identità tattica |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Orso** — Guardia del Re | Melee | Tank | corta (1–4 U) | Spallata Corazzata | Martello Doppio da Guerra | Ascia da Guerra | Maglio Corazzato | la linea del Re — regge lo spazio, respinge, resiste. |
+| 2 | **Lupo** — Arciere | Ranged | Fighter | media-lunga (5–11 U) | Balzo Indietro | Arco di Legno | Arco Ricurvo | Balestra | cacciatore di campo aperto — occupa lo spazio con frecce, sceglie quando ingaggiare. |
+| 3 | **Cervo** — Paladino | Melee | Fighter (ibrido con Tank) | corta-media (2–5 U) | Passo del Cavaliere | Lancia e Scudo a Goccia | Spada e Scudo | Spadone | cavaliere nobile: reach, guardia e cariche precise. |
+| 4 | **Volpe** — Ladra | Melee | Assassin | corta (1–4 U), con scatti | Ombra Furtiva | Katana e Spada Corta | Doppio Pugnale | Artigli | colpire dove l'avversario non guarda; entrare, colpire, uscire. |
+| 5 | **Gufo** — Mago | Mage | Fighter (danno a distanza) | media-lunga (5–10 U) | Planata | Bastone di Cristallo | Scettro | Grimorio | padrone del campo con magie arcane; si muove con il volo. |
+| 6 | **Corvo** — Cecchino Nero | Ranged | Assassin | lunga (8–14 U) | Dissolvenza di Piume | Arco da Cecchino "Becco Nero" | Archibugio Nero | Cerbottana Avvelenata | sceglie un bersaglio e lo elimina da lontano; vive di precisione, informazione (Segno) e… |
+| 7 | **Camaleonte** — Predatore Invisibile | Melee con elementi Mage (illusioni) | Assassin | corta (1–5 U) | Cambio di Tinta | Pugnale Mimetico | Frusta di Lingua | Bastone Prismatico | mimetismo e agguato — fermo diventa quasi invisibile (distorsione nell'aria entro 4 U),… |
+| 8 | **Cinghiale** — Bombardiere | Ranged/Melee ibrido | Fighter | media (3–8 U, tiri ad… | Rotolo a Palla | Barili Esplosivi | Trombone | Mazza Chiodata e Mine | esplosivi — fa saltare tutto, si propelle con le proprie esplosioni, vive di aree. |
+| 9 | **Riccio** — Ingegnere | Ranged ibrido (strumenti) | Support | media (3–7 U) | Palla di Aculei | Chiave Inglese e Torretta | Kit Trappole | Molle e Ingranaggi | ingegneria meccanica — torrette, trappole, molle e funi. |
+| 10 | **Lince** — Cacciatore | Ranged | Fighter | media (4–9 U) | Balzo Felino | Giavellotti | Reti e Bolas | Archetto da Tracciatore | inseguitore — traccia, intrappola, smaschera. |
+| 11 | **Tartaruga** — Bastione | Melee | Tank | corta (1–3 U) | Ritrazione | Scudo-Guscio | Lancia-Torre | Campana da Guerra | fortezza che cammina — decide dove passa e dove no. |
+| 12 | **Pipistrello** — Cantore Oscuro | Mage | Support (offensivo) | media (4–9 U) | Volo Radente | Liuto Funebre | Flauto Ipnotico | Violino Spettrale | disturbo, informazione e rubare vita — rende la vita impossibile ai nemici invece di… |
+| 13 | **Tasso** — Martello di Ferro | Melee | Tank | corta (1–4 U) | Scavata | Martello da Forgia e Incudine | Tenaglie e Catene | Piccone Minatore | fabbro da guerra — erige strutture di ferro e lega i nemici. |
+| 14 | **Ghiottone** — Berserker | Melee | Fighter | corta (1–3 U) | Ringhio | Mannaia Spezzaossa | Pugni di Ferro | Falce da Mietitura | brawler implacabile — vive del combattimento ravvicinato, recupera vita colpendo, non si… |
+| 15 | **Donnola** — Lama Silenziosa | Melee | Assassin | corta (1–4 U) | Guizzo | Stiletto Silenzioso | Falcetto e Catena | Lame da Tana | velocità e interruzione — rapida, sfuggente, senza mimetismo. |
+| 16 | **Gorilla** — Colosso | Melee | Tank | corta (1–3 U) | Salto Pesante | Guanti Colossali | Tronco da Guerra | Macigno e Catena | forza bruta — afferra, scaglia, sposta. |
+| 17 | **Mangusta** — Duellante | Melee | Fighter | corta (1–3 U) | Controguizzo | Sciabola da Duello | Fioretto Lungo | Mantello e Daga | duello uno contro uno — tempo, posizione e risposte precise. |
+| 18 | **Puzzola** — Dispensatore | Ranged ibrido (Mage/alchimia) | Support | media (3–7 U) | Nube di Fuga | Fiale Maleodoranti | Alambicco Portatile | Soffietto Velenoso | alchimista — dispensa pozioni agli amici e gas ai nemici. |
+| 19 | **Ariete** — Sfondatore | Melee | Tank | corta con cariche (2–7 U) | Slancio Frenato | Corna Ferrate | Ariete d'Assedio Portatile | Scudo da Sfondamento | sfondare — apre varchi, rompe barriere, spinge contro i muri. |
+| 20 | **Serpente** — Negromante | Mage | Fighter (evocatore) | media (4–9 U) | Strisciata Silenziosa | Falce d'Ossa | Bastone Ofidico | Teschio Rituale | attrito e servitori — consuma l'avversario con evocazioni, veleni e maledizioni. |
+| 21 | **Orso Polare** — Signore del Gelo | Melee con elementi Mage | Fighter (controllo) | corta-media (2–6 U) | Scivolata sul Ghiaccio | Alabarda di Ghiaccio | Artigli di Brina | Totem Glaciale | gelo progressivo — la Brina (Rallentamento 20% per 3 s) prepara il Congelamento (radice… |
+| 22 | **Salamandra** — Piromante | Mage/Ranged | Fighter | media (3–8 U) | Scivolata di Cenere | Bastone di Brace | Spada Incandescente | Calderone Ardente | fuoco ad area — zone di fuoco e danno nel tempo. |
+| 23 | **Scarabeo Cervo** — Druido | Mage con elementi Melee (evocazione) | Support | media (3–7 U) | Corazza di Chitina | Bastone di Radici | Sacca di Spore | Corno da Evocazione | natura organica — piante, spore e sciami. |
+| 24 | **Capra Nera** — Mago delle Ombre | Mage | Fighter | media (4–9 U) | Doppio Passo | Bastone Corneo | Pugnale Rituale | Lanterna d'Ombra | ombre e posizione — teletrasporti, zone di buio, maledizioni di vista. |
+| 25 | **Elefante** — Sacerdote Celeste | Mage ibrido (sacro) con mischia leggera | Support (difensivo) | corta-media (2–6 U) | Barrito | Turibolo Celeste | Scettro Solare | Stendardo Sacro | protezione e guarigione — scudi, cure, purificazioni. |
+
+### E.2 Le 75 armi
+
+| # | Arma | Personaggio | Stato | Cosa cambia (identità tattica) | Unity |
+|---|---|---|---|---|---|
+| 1 | Martello Doppio da Guerra | Orso | ✅ originale | schiacciare e respingere. Chi lo affronta deve valutare il tempo dei suoi colpi lenti. | Bassa |
+| 2 | Ascia da Guerra | Orso | 🆕 | spezzare le difese e trascinare i nemici dentro la mischia. | Media |
+| 3 | Maglio Corazzato | Orso | 🆕 | controllo del terreno — l'Orso non insegue, decide dove si combatte. | Media |
+| 4 | Arco di Legno | Lupo | ✅ originale | tiratore versatile: zona, perforazione e velocità. | Bassa |
+| 5 | Arco Ricurvo | Lupo | 🆕 | schermagliatore mobile — spara muovendosi, non sta mai ferma. | Media |
+| 6 | Balestra | Lupo | 🆕 | cecchino di posizione — pochi colpi forti, trappole, piazzamento. | Media |
+| 7 | Lancia e Scudo a Goccia | Cervo | ✅ originale | controllo della distanza e guardia. | Media |
+| 8 | Spada e Scudo | Cervo | 🆕 | parata e contrattacco — vince chi legge l'avversario. | Media |
+| 9 | Spadone | Cervo | 🆕 | commitment e copertura per gli alleati — colpi grandi e un'aura di protezione. | Bassa-Media |
+| 10 | Katana e Spada Corta | Volpe | ✅ originale | duellante agile con due lunghezze di lama. | Media |
+| 11 | Doppio Pugnale | Volpe | 🆕 | colpire alle spalle — gioco di posizione e sanguinamento. | Media |
+| 12 | Artigli | Volpe | 🆕 | inseguimento e frenesia — pressione costante e anti-cura. | Media |
+| 13 | Bastone di Cristallo | Gufo | ✅ originale | raggi precisi, volo e grandi esplosioni ad area. | Bassa |
+| 14 | Scettro | Gufo | 🆕 | catene e barriere — danno che salta tra i bersagli e protezione a tempo. | Media |
+| 15 | Grimorio | Gufo | 🆕 | magia lenta e cura di squadra — ibrido mago/supporto. | Media |
+| 16 | Arco da Cecchino "Becco Nero" | Corvo | 🆕 | cecchino classico: segna, carica, colpisce. | Media |
+| 17 | Archibugio Nero | Corvo | 🆕 | colpo unico, rumoroso e di rottura — potente ma rivela la posizione. | Media |
+| 18 | Cerbottana Avvelenata | Corvo | 🆕 | cecchino mobile con veleno e ritardo — pressione continua, danno nel tempo. | Media |
+| 19 | Pugnale Mimetico | Camaleonte | 🆕 | assassino da imboscata — colpisce una volta e sparisce. | Media |
+| 20 | Frusta di Lingua | Camaleonte | 🆕 | controllo a media distanza — prende, trascina, disarma. | Media |
+| 21 | Bastone Prismatico | Camaleonte | 🆕 | inganno e illusioni — il nemico non sa quale sia la vera Camaleonte. | Alta |
+| 22 | Barili Esplosivi | Cinghiale | 🆕 | bombe a tempo e trappole esplosive. | Media |
+| 23 | Trombone | Cinghiale | 🆕 | spazzata corta e violenta con rinculo che muove il Cinghiale. | Bassa-Media |
+| 24 | Mazza Chiodata e Mine | Cinghiale | 🆕 | trappole e mischia — controlla il terreno con le mine, carica e detona. | Media |
+| 25 | Chiave Inglese e Torretta | Riccio | 🆕 | torretta e riparazioni — presidia un punto. | Alta |
+| 26 | Kit Trappole | Riccio | 🆕 | trappole a innesco — prepara, aspetta, punisce. | Media |
+| 27 | Molle e Ingranaggi | Riccio | 🆕 | mobilità di squadra e controllo dello spazio — porta gli alleati dove servono. | Media-Alta |
+| 28 | Giavellotti | Lince | 🆕 | lanci richiamabili — gioca con i giavellotti conficcati a terra. | Media |
+| 29 | Reti e Bolas | Lince | 🆕 | cattura e controllo a media distanza. | Media |
+| 30 | Archetto da Tracciatore | Lince | 🆕 | tracciamento — la squadra vede dove vanno i nemici. | Bassa-Media |
+| 31 | Scudo-Guscio | Tartaruga | 🆕 | muro personale — blocca e protegge. | Media |
+| 32 | Lancia-Torre | Tartaruga | 🆕 | negazione dello spazio con portata enorme. | Media |
+| 33 | Campana da Guerra | Tartaruga | 🆕 | tank di supporto — interrompe, rinfranca, protegge. | Media |
+| 34 | Liuto Funebre | Pipistrello | 🆕 | zone sonore — silenzia, rivela, rallenta. | Media |
+| 35 | Flauto Ipnotico | Pipistrello | 🆕 | controllo di singolo bersaglio — incanta, dissolve, fugge. | Media-Alta |
+| 36 | Violino Spettrale | Pipistrello | 🆕 | drenaggio e sostegno — ruba vita e la passa. | Media |
+| 37 | Martello da Forgia e Incudine | Tasso | 🆕 | strutture utili — copertura, danno nel tempo, protezione. | Media |
+| 38 | Tenaglie e Catene | Tasso | 🆕 | cattura e controllo del posizionamento. | Media |
+| 39 | Piccone Minatore | Tasso | 🆕 | scavo e terreno — anti-trappole e creazione di crateri. | Media |
+| 40 | Mannaia Spezzaossa | Ghiottone | 🆕 | colpo singolo che fa sanguinare e premia chi insegue il ferito. | Bassa-Media |
+| 41 | Pugni di Ferro | Ghiottone | 🆕 | boxe da risse — colpi rapidi che tengono il nemico "alla giusta distanza". | Media |
+| 42 | Falce da Mietitura | Ghiottone | 🆕 | spazzata e riscossione — colpisce molti, recupera vita sui folti. | Media |
+| 43 | Stiletto Silenzioso | Donnola | 🆕 | interrompere i lanciatori. | Media |
+| 44 | Falcetto e Catena | Donnola | 🆕 | legare i bersagli mobili — nega scatti e salti. | Media |
+| 45 | Lame da Tana | Donnola | 🆕 | colpisci e torna a casa — segna un punto e ci ritorna. | Media |
+| 46 | Guanti Colossali | Gorilla | 🆕 | prese e lanci. | Media-Alta |
+| 47 | Tronco da Guerra | Gorilla | 🆕 | bulldozer — spazza e spinge. | Media |
+| 48 | Macigno e Catena | Gorilla | 🆕 | pressione da media distanza e provocazione. | Media |
+| 49 | Sciabola da Duello | Mangusta | 🆕 | parata e risposta su un bersaglio solo. | Media |
+| 50 | Fioretto Lungo | Mangusta | 🆕 | distanza e colpo e fuga. | Media |
+| 51 | Mantello e Daga | Mangusta | 🆕 | inganno e deviazione. | Media |
+| 52 | Fiale Maleodoranti | Puzzola | 🆕 | zone chimiche (danno nel tempo, malus, cura). | Media |
+| 53 | Alambicco Portatile | Puzzola | 🆕 | pozioni mirate agli alleati. | Media |
+| 54 | Soffietto Velenoso | Puzzola | 🆕 | nuvole di gas e pulizia del campo. | Media |
+| 55 | Corna Ferrate | Ariete | 🆕 | testate e cariche. | Bassa-Media |
+| 56 | Ariete d'Assedio Portatile | Ariete | 🆕 | demolizione — rompe strutture e barriere. | Media |
+| 57 | Scudo da Sfondamento | Ariete | 🆕 | cariche protette e sostegno agli alleati dietro. | Media |
+| 58 | Falce d'Ossa | Serpente | 🆕 | scheletri da guerra — evoca, comanda, sacrifica. | Alta |
+| 59 | Bastone Ofidico | Serpente | 🆕 | veleno e vipere. | Media-Alta |
+| 60 | Teschio Rituale | Serpente | 🆕 | maledizioni — indebolisce invece di colpire. | Media |
+| 61 | Alabarda di Ghiaccio | Orso Polare | 🆕 | portata e gelo. | Media |
+| 62 | Artigli di Brina | Orso Polare | 🆕 | aggressività fredda in mischia. | Media |
+| 63 | Totem Glaciale | Orso Polare | 🆕 | zona fredda difendibile. | Media-Alta |
+| 64 | Bastone di Brace | Salamandra | 🆕 | sfere e zone di fuoco. | Bassa-Media |
+| 65 | Spada Incandescente | Salamandra | 🆕 | piromante di mischia — scatti infuocati e getti di fiamma. | Media |
+| 66 | Calderone Ardente | Salamandra | 🆕 | zona di fuoco e vapore. | Media-Alta |
+| 67 | Bastone di Radici | Scarabeo Cervo | 🆕 | radici e germogli. | Media-Alta |
+| 68 | Sacca di Spore | Scarabeo Cervo | 🆕 | nuvole di spore (cura e sonno). | Media |
+| 69 | Corno da Evocazione | Scarabeo Cervo | 🆕 | insetti evocati — sciami e guardiani. | Alta |
+| 70 | Bastone Corneo | Capra Nera | 🆕 | portali e raggi d'ombra. | Media |
+| 71 | Pugnale Rituale | Capra Nera | 🆕 | teletrasporto d'assalto. | Media |
+| 72 | Lanterna d'Ombra | Capra Nera | 🆕 | controllo della visuale — rende gli alleati difficili da vedere. | Media-Alta |
+| 73 | Turibolo Celeste | Elefante | 🆕 | cure ad area. | Media |
+| 74 | Scettro Solare | Elefante | 🆕 | raggio e cupola. | Media |
+| 75 | Stendardo Sacro | Elefante | 🆕 | aure e marcia — la squadra si muove protetta. | Media |
+
+### E.3 Distribuzione
+
+- **Ruoli:** Fighter 7 · Tank 5 · Assassin 4 · Support 3 · Fighter (ibrido con Tank) 1 · Fighter (danno a distanza) 1 · Support (offensivo) 1 · Fighter (evocatore) 1 · Fighter (controllo) 1 · Support (difensivo) 1.
+- **Categorie principali (prima parola):** Melee 12 · Mage 6 · Ranged 5 · Ranged/Melee 1 · Mage/Ranged 1 (alcune ibride).
+- **Complessità Unity delle 75 armi:** Media 54 · Media-Alta 8 · Bassa-Media 6 · Alta 4 · Bassa 3.
