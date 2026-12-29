@@ -1251,6 +1251,7 @@ Complessità indicata per arma: **Bassa** = riusa tipi esistenti; **Media** = ri
 9. **Schivate senza movimento** (Tartaruga, Ghiottone, Elefante, Riccio, Scarabeo): rischio di sensazione "bloccata" per personaggi che non possono fuggire; accettato perché sono Tank/Support, da verificare.
 10. **Distribuzione dei ruoli sbilanciata:** 11 Fighter su 25 (vedi Parte E): troppi ruoli "centrali", pochi Assassin (4).
 11. **Le cinque armi originali (le abilità originali)** restano base, ma Volo Mistico (0,8 s di invulnerabilità) è la singola abilità più "difensiva" del gioco: va confermata o ridotta.
+12. **Due parate simili:** *Parata Perfetta* (Cervo, Spada e Scudo) e *Parata e Risposta* (Mangusta, Sciabola) condividono la fantasia della parata. Le distingue il risultato (il Cervo **stordisce l'attaccante** restando fermo; la Mangusta **si riposiziona alle sue spalle** infliggendo danno) e lo strumento (scudo frontale contro schivata e scatto), ma restano le due armi più vicine del documento (somiglianza lessicale 0,30, la massima): da rivalutare in playtest o da differenziare di più.
 
 ---
 
@@ -1387,7 +1388,7 @@ Complessità indicata per arma: **Bassa** = riusa tipi esistenti; **Media** = ri
 | 5 | Ogni arma **modifica tutte e tre le abilità** | ✅ 225 abilità (75×3); nomi distinti: 225; duplicati: 0 | automatico |
 | 6 | Nessuna arma è una copia di un'altra | ✅ similarità lessicale massima fra due armi qualsiasi 0.30 (stesso personaggio: 0.24); nessuna coppia identica | automatico (indice di Jaccard sulle parole di attacco base e abilità) + lettura |
 | 7 | Nessuna **abilità suprema** | ✅ massimo 3 abilità per arma; nessun "Abilità 4"; ricariche tra 5 e 14 s (limite 16 s); nessun effetto globale; nessun termine "suprema/ultima" nelle armi | automatico + lettura |
-| 8 | **Schivate indipendenti dalle armi** | ✅ 26 schivate, una per personaggio, definite nel personaggio e non nelle armi; nessuna arma modifica la schivata | automatico (etichetta "Schivata" assente nelle schede arma) + lettura |
+| 8 | **Schivate indipendenti dalle armi** | ✅ 25 schivate, una per personaggio, definite nel personaggio e non nelle armi; nessuna arma modifica la schivata | automatico (etichetta "Schivata" assente nelle schede arma) + lettura |
 | 9 | **Combo a danno crescente non reintrodotta** | ✅ nessun termine di progressione ("cresc", "accumul", "colpo speciale", "ogni colpo successivo") nelle armi; le combo sono solo animazione (A.4) | automatico + lettura |
 | 10 | Le **abilità originali** dei 5 originali sono presenti nell'arma originale | ✅ 15/15 nomi presenti nelle 5 armi originali | automatico |
 | 11 | Controlli duri entro i limiti (≤ 1,2 s) | ✅ massimo 1.2 s per un effetto di controllo. Le durate di 1,5 s riguardano il *sollevarsi volontariamente* del Gufo (Lettura in Volo), non un controllo subito | automatico + lettura |
