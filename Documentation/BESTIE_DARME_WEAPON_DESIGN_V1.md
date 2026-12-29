@@ -307,3 +307,353 @@ Complessità indicata per arma: **Bassa** = riusa tipi esistenti; **Media** = ri
 - **Counterplay:** interrompere/aggredire durante la lettura; la sfera si evita lateralmente.
 - **Complessità di implementazione Unity:** **Media** (proiettile esplosivo lento, cura ad area, stato "sollevato").
 
+---
+
+## Parte C — I venti nuovi personaggi
+
+> Per i 20 nuovi personaggi esiste solo il **concept del brief ✅** (nome e titolo). Categoria, ruolo, schivata e tutte le armi sono 🆕 **proposte** da approvare. Nessuna informazione precedente nel repository (⚠️ vedi A.0).
+
+### C.1 Corvo — Cecchino Nero
+- **Categoria:** Ranged · **Ruolo:** Assassin · **Distanza:** lunga (8–14 U).
+- **Identità tattica:** sceglie un bersaglio e lo elimina da lontano; vive di **precisione, informazione (Segno) e posizione**.
+- **Punti di forza:** portata massima, danno concentrato su un solo bersaglio, vede ciò che gli altri non vedono.
+- **Debolezze:** fragilissimo da vicino; mentre mira è immobile e leggibile.
+- **Schivata 🆕 — *Dissolvenza di Piume*:** scatto di 3 U in qualsiasi direzione che lascia una **nuvola di piume** (r 1,2 U, 1 s) che oscura la vista del bersaglio; nessuna invulnerabilità. Ricarica 7 s.
+
+#### C.1.1 Arco da Cecchino "Becco Nero" 🆕
+- **Aspetto e descrizione:** arco lungo nero con impugnatura a becco, corda di tendine, mirino di osso.
+- **Identità tattica:** cecchino classico: segna, carica, colpisce.
+- **Attacco base modificato:** tiro mirato — tenendo premuto fino a 0,6 s la freccia diventa più veloce; gittata 13 U, 10 PV, cadenza 0,9 s. Un colpo applica **Segno** per 3 s (non si somma).
+- **Abilità 1 — Occhio del Corvo (CD 9 s):** area r 1,5 U a distanza massima 12 U (preavviso 0,5 s): chi è dentro viene **Rivelato per 4 s** (anche dietro coperture e in mimetismo).
+- **Abilità 2 — Tiro Mirato (CD 8 s):** carica 1,2 s con **linea laser visibile** verso la direzione di tiro (non può muoversi); 28 PV. Contro un bersaglio Segnato la freccia **ignora scudi frontali e coperture leggere**.
+- **Abilità 3 — Piume Taglienti (CD 8 s):** difesa ravvicinata: cono 60° (3 U), 3 piume da 6 PV, spinta 1,5 U.
+- **Punti di forza:** punisce chi si ferma; informazione per la squadra.
+- **Debolezze:** inerme se raggiunto; il Tiro Mirato è molto leggibile.
+- **Counterplay:** spezzare la linea di vista, muoversi durante la carica, assalirlo; ostacoli che bloccano la freccia.
+- **Complessità di implementazione Unity:** **Media** (Segno/Rivelazione, laser di mira, proiettile che ignora scudi).
+
+#### C.1.2 Archibugio Nero 🆕
+- **Aspetto e descrizione:** archibugio da caccia con canna lunga annerita e calcio intagliato.
+- **Identità tattica:** **colpo unico, rumoroso e di rottura** — potente ma rivela la posizione.
+- **Attacco base modificato:** un solo colpo da 15 PV, cadenza 1,3 s, gittata 10 U, spinta 1 U; **ricarica 0,8 s dopo ogni colpo**. Ogni sparo causa **Boato**: Corvo è visibile con contorno ai nemici entro 10 U per 1,5 s.
+- **Abilità 1 — Doppietta (CD 8 s):** due colpi in 0,3 s su cono stretto (15°), gittata 7 U, 12 PV ciascuno.
+- **Abilità 2 — Cartuccia Fumogena (CD 11 s):** lancia una fumogena (r 3 U, 2,5 s) fino a 7 U: **dentro il fumo non si può essere bersagliati dalla mira assistita dall'esterno**; i proiettili passano.
+- **Abilità 3 — Calcio d'Archibugio (CD 7 s):** colpo in mischia (cono 2 U): 10 PV, spinta di 3 U e stordimento 0,4 s.
+- **Punti di forza:** burst, ottima difesa ravvicinata, controllo della vista.
+- **Debolezze:** il Boato lo espone; ricarica dopo ogni colpo; poco sostenuto.
+- **Counterplay:** avvicinarsi subito dopo il Boato; evitare il cono stretto della Doppietta; sfruttare la ricarica.
+- **Complessità di implementazione Unity:** **Media** (ricarica, rivelazione temporanea, zona fumo con regola sulla mira assistita).
+
+#### C.1.3 Cerbottana Avvelenata 🆕
+- **Aspetto e descrizione:** lunga canna di bambù con piume nere e dardi intinti in veleno viola.
+- **Identità tattica:** **cecchino mobile con veleno e ritardo** — pressione continua, danno nel tempo.
+- **Attacco base modificato:** dardo 4 PV, cadenza 0,5 s, gittata 9 U; applica **Veleno** 3 s (4 PV totali, non si somma).
+- **Abilità 1 — Dardo Narcotico (CD 9 s):** dardo (preavviso 0,3 s); dopo **1,8 s** il bersaglio è stordito 0,8 s. L'effetto ritardato ha icona sopra la testa; **la pulizia da effetti o una cura lo annulla**.
+- **Abilità 2 — Dardo Rivelatore (CD 8 s):** colpisce un bersaglio fino a 11 U: **Rivelazione 5 s** (vede anche attraverso i muri) senza danno.
+- **Abilità 3 — Antidoto del Corvo (CD 9 s):** rimuove veleni e danni nel tempo da sé e cura 12 PV in 2 s.
+- **Punti di forza:** pressione a distanza, informazione, resistenza ai veleni.
+- **Debolezze:** danno diretto basso; Narcotico visibile e rimovibile.
+- **Counterplay:** cure o purificazioni; muoversi in copertura; ostruire la linea di vista.
+- **Complessità di implementazione Unity:** **Media** (effetti ritardati, stati e pulizie).
+
+### C.2 Camaleonte — Predatore Invisibile
+- **Categoria:** Melee con elementi Mage (illusioni) · **Ruolo:** Assassin · **Distanza:** corta (1–5 U).
+- **Identità tattica:** **mimetismo e agguato** — fermo diventa quasi invisibile (distorsione nell'aria entro 4 U), sceglie quando apparire. Colpisce con inganni e controllo di posizione.
+- **Punti di forza:** agguati, controllo di singolo bersaglio, anti-informazione.
+- **Debolezze:** nulla se scoperto; poca vita; danno basso se non da mimetismo.
+- **Schivata 🆕 — *Cambio di Tinta*:** diventa invisibile (**Mimetismo**) per 0,8 s e +25% velocità; **nessuna invulnerabilità**. Ricarica 8 s.
+
+#### C.2.1 Pugnale Mimetico 🆕
+- **Aspetto e descrizione:** pugnale corto dalla lama scagliata che cambia colore con lo sfondo.
+- **Identità tattica:** **assassino da imboscata** — colpisce una volta e sparisce.
+- **Attacco base modificato:** pugnalata 7 PV, cadenza 0,4 s, portata 2 U. **Il primo colpo che parte dal Mimetismo applica Silenzio 0,8 s** (invece di danno extra).
+- **Abilità 1 — Colpo dall'Ombra (CD 8 s):** balzo silenzioso di 3 U (visibile solo entro 2 U) con 16 PV.
+- **Abilità 2 — Sparizione (CD 10 s):** Mimetismo immediato per 2,5 s a velocità ridotta (60%); si rivela attaccando o subendo danno.
+- **Abilità 3 — Sangue Freddo (CD 9 s):** **rimuove Marchio e Rivelazione** e rende immuni a nuove Rivelazioni per 1,5 s; +10% velocità.
+- **Punti di forza:** apre il combattimento a scelta propria, sfugge alle informazioni.
+- **Debolezze:** nessun controllo; punizione immediata se rivelato.
+- **Counterplay:** aree di Rivelazione (Lince, Pipistrello, Corvo), restare in gruppo, osservare la distorsione.
+- **Complessità di implementazione Unity:** **Media** (mimetismo con visibilità per distanza, silenzio).
+
+#### C.2.2 Frusta di Lingua 🆕
+- **Aspetto e descrizione:** lunga frusta muscolare che parte dalla bocca del Camaleonte, con punta adesiva.
+- **Identità tattica:** **controllo a media distanza** — prende, trascina, disarma.
+- **Attacco base modificato:** scudisciata in linea di 5 U, 6 PV, cadenza 0,6 s, **attira il bersaglio di 0,5 U**.
+- **Abilità 1 — Lingua Rapace (CD 9 s):** proiettile in linea fino a 6 U (preavviso 0,5 s): se colpisce, **trascina il bersaglio a 1,5 U da sé**, 10 PV. Si evita o si blocca (bloccato da muri/strutture).
+- **Abilità 2 — Schiocco Disarmante (CD 8 s):** cono 120° (3,5 U, preavviso 0,4 s): 8 PV e **Disarmo 1,2 s**.
+- **Abilità 3 — Aggancio (CD 10 s):** si aggancia al terreno/ostacolo più vicino entro 7 U e **si trascina fin lì** (scatto 7 U).
+- **Punti di forza:** impone la distanza, nega l'attacco base.
+- **Debolezze:** abilità bloccabili da strutture; poco burst.
+- **Counterplay:** schivare la linea; usare ostacoli; abilità senza attacco base.
+- **Complessità di implementazione Unity:** **Media** (proiettile con trascinamento, disarmo, grapple).
+
+#### C.2.3 Bastone Prismatico 🆕
+- **Aspetto e descrizione:** bastone con prisma di cristallo cangiante.
+- **Identità tattica:** **inganno e illusioni** — il nemico non sa quale sia la vera Camaleonte.
+- **Attacco base modificato:** raggio breve (6 U) da 7 PV, cadenza 0,6 s; **ogni illusione attiva spara lo stesso raggio, senza danno**, mimando l'attacco.
+- **Abilità 1 — Immagine Speculare (CD 10 s):** crea 2 illusioni per 3 s (1 PV, 0 danno) che si muovono attorno a lei e imitano i suoi movimenti.
+- **Abilità 2 — Lampo Cromatico (CD 9 s):** cono 90° (4 U, preavviso 0,5 s): **Accecamento 1,5 s** (visione ridotta a 3 U, mira assistita disattivata), nessun danno.
+- **Abilità 3 — Scambio di Colori (CD 10 s):** **scambia posizione** con una delle sue illusioni (fino a 6 U); senza illusioni ne crea una e arretra di 3 U.
+- **Punti di forza:** confusione, difesa tramite inganno.
+- **Debolezze:** danno basso, vulnerabile ad aree (distruggono tutte le illusioni).
+- **Counterplay:** aree, bersagliare chi si muove in modo "reale", rivelazioni.
+- **Complessità di implementazione Unity:** **Alta** (illusioni con IA minima, visione ridotta, scambio).
+
+### C.3 Cinghiale — Bombardiere
+- **Categoria:** Ranged/Melee ibrido · **Ruolo:** Fighter · **Distanza:** media (3–8 U, tiri ad arco) con cariche brevi.
+- **Identità tattica:** **esplosivi** — fa saltare tutto, si propelle con le proprie esplosioni, vive di aree.
+- **Punti di forza:** danno ad area, controllo di zona, spostamenti brevi violenti.
+- **Debolezze:** tiri prevedibili (archi), lenta ricarica delle abilità, vulnerabile da vicino.
+- **Schivata 🆕 — *Rotolo a Palla*:** rotola 4 U; 0,25 s di invulnerabilità; chi viene toccato subisce 5 PV. Ricarica 7 s.
+
+#### C.3.1 Barili Esplosivi 🆕
+- **Aspetto e descrizione:** barili di polvere con miccia, legati in cintura e carretto.
+- **Identità tattica:** **bombe a tempo** e trappole esplosive.
+- **Attacco base modificato:** lancia un barile piccolo ad arco (gittata 6 U, miccia 0,8 s, r 1,5 U), 8 PV, cadenza 0,9 s.
+- **Abilità 1 — Barile a Miccia (CD 8 s):** posa un barile a terra; **esplode dopo 2,5 s o se colpito** (da chiunque) r 2,2 U, 18 PV, spinta 2 U. **Ha 15 PV**: si distrugge, scoppia lo stesso.
+- **Abilità 2 — Barile Rotolante (CD 9 s):** barile che rotola per 7 U (preavviso 0,4 s) ed esplode al contatto r 2 U, 16 PV.
+- **Abilità 3 — Barile di Pece (CD 10 s):** chiazza r 2,5 U per 4 s: **Rallentamento 35%**.
+- **Punti di forza:** zona, interruzione dei movimenti, danni ad area.
+- **Debolezze:** esplosioni leggibili e distruttibili.
+- **Counterplay:** colpire i barili da lontano, uscire dalla zona, evitare le miccie.
+- **Complessità di implementazione Unity:** **Media** (oggetti esplosivi con vita e miccia).
+
+#### C.3.2 Trombone 🆕
+- **Aspetto e descrizione:** trombone di ottone dalla bocca larga.
+- **Identità tattica:** **spazzata corta e violenta** con rinculo che muove il Cinghiale.
+- **Attacco base modificato:** scarica a cono 60° (4 U), 12 PV, cadenza 1,0 s; **il rinculo lo spinge indietro di 0,8 U**.
+- **Abilità 1 — Scarica Doppia (CD 8 s):** due scariche in 0,3 s, 9 PV ciascuna.
+- **Abilità 2 — Colpo di Rinculo (CD 9 s):** scarica a cono e **si lancia indietro di 4 U** (spostamento), 14 PV.
+- **Abilità 3 — Sbarramento (CD 11 s):** lancia in alto una raffica: dopo 1,0 s cade su un'area r 2 U (fino a 7 U), 16 PV.
+- **Punti di forza:** ottimo da vicino, mobilità imprevedibile.
+- **Debolezze:** inefficace oltre 4 U (tranne Sbarramento); preavvisi chiari.
+- **Counterplay:** tenerlo a distanza; schivare la scarica; uscire dall'area dello Sbarramento.
+- **Complessità di implementazione Unity:** **Bassa-Media** (coni, auto-spinta).
+
+#### C.3.3 Mazza Chiodata e Mine 🆕
+- **Aspetto e descrizione:** mazza di ferro chiodata e borsa piena di mine a molla.
+- **Identità tattica:** **trappole e mischia** — controlla il terreno con le mine, carica e detona.
+- **Attacco base modificato:** colpo ad arco corto 9 PV, cadenza 0,6 s.
+- **Abilità 1 — Mina Chiodata (CD 7 s):** posa una mina (arma in 1 s; massimo 2; visibile entro 2 U); a contatto 20 PV, r 1,5 U.
+- **Abilità 2 — Carica a Testa Bassa (CD 10 s):** carica di 6 U (preavviso 0,5 s) che termina con colpo di mazza: 16 PV.
+- **Abilità 3 — Detonatore (CD 12 s):** **fa esplodere tutte le sue mine e barili** (spingendolo).
+- **Punti di forza:** zone minate, combo di carica e mine.
+- **Debolezze:** mine distruttibili; carica con lunga lettura.
+- **Counterplay:** cercare le mine (visibili da vicino), spezzare la carica con controllo, distruggere le mine da lontano.
+- **Complessità di implementazione Unity:** **Media** (mine persistenti, detonazione remota).
+
+### C.4 Riccio — Ingegnere
+- **Categoria:** Ranged ibrido (strumenti) · **Ruolo:** Support · **Distanza:** media (3–7 U).
+- **Identità tattica:** **ingegneria meccanica** — torrette, trappole, molle e funi. Controlla il campo e aiuta gli alleati.
+- **Punti di forza:** controllo persistente, utilità di squadra.
+- **Debolezze:** tempo di preparazione, poca vita, strutture distruggibili.
+- **Schivata 🆕 — *Palla di Aculei*:** si chiude a palla per 0,6 s: −70% danni subiti, **riflette 4 PV** agli attaccanti in mischia, si muove al 30%. Ricarica 8 s.
+
+#### C.4.1 Chiave Inglese e Torretta 🆕
+- **Aspetto e descrizione:** grossa chiave inglese e zaino con bulloni e ingranaggi.
+- **Identità tattica:** **torretta e riparazioni** — presidia un punto.
+- **Attacco base modificato:** colpo di chiave 7 PV, portata 2,5 U, cadenza 0,5 s; **riparare una struttura alleata con la chiave** le restituisce 5 PV al colpo.
+- **Abilità 1 — Torretta a Balestra (CD 11 s):** schiera una torretta (40 PV, 8 s, massimo 1) che spara 4 PV ogni 0,6 s entro 7 U.
+- **Abilità 2 — Saldatura (CD 9 s):** dà agli alleati r 3 U uno **scudo da 20 PV per 3 s** e ripara 30 PV alla torretta.
+- **Abilità 3 — Rilocazione (CD 10 s):** **sposta istantaneamente** la torretta in un punto entro 6 U (rimontaggio 0,6 s).
+- **Punti di forza:** zona fissa difendibile, supporto in mischia.
+- **Debolezze:** torretta fragile, poca vita propria.
+- **Counterplay:** distruggere la torretta (40 PV), colpirlo da fuori portata, ignorare e puntare l'ingegnere.
+- **Complessità di implementazione Unity:** **Alta** (struttura con IA di tiro, scudi, rilocazione).
+
+#### C.4.2 Kit Trappole 🆕
+- **Aspetto e descrizione:** cintura con molle, tagliole e filo spinato.
+- **Identità tattica:** **trappole a innesco** — prepara, aspetta, punisce.
+- **Attacco base modificato:** lancia chiodi (gittata 6 U, 5 PV, cadenza 0,5 s).
+- **Abilità 1 — Tagliola (CD 9 s):** si arma in 1,2 s, visibile entro 2 U; **radice 1,0 s**.
+- **Abilità 2 — Trappola a Molla (CD 9 s):** quando calpestata **lancia il bersaglio di 3 U** nella direzione di posa.
+- **Abilità 3 — Filo Spinato (CD 11 s):** linea di 5 U per 6 s: Rallentamento 30% e 3 PV/s a chi la tocca. Massimo 1 attiva.
+- **Punti di forza:** zone di rifiuto, preparazione.
+- **Debolezze:** nessuna mobilità; trappole visibili da vicino.
+- **Counterplay:** esplorare, distruggere trappole con danni/ad area, aggirare.
+- **Complessità di implementazione Unity:** **Media** (entità trigger, spinta).
+
+#### C.4.3 Molle e Ingranaggi 🆕
+- **Aspetto e descrizione:** guanto a molla e una ruota dentata che ronza.
+- **Identità tattica:** **mobilità di squadra e controllo dello spazio** — porta gli alleati dove servono.
+- **Attacco base modificato:** pugno a molla 6 PV, portata 2,5 U, cadenza 0,5 s, spinta 1 U.
+- **Abilità 1 — Trampolino (CD 10 s):** piattaforma (r 1 U, 5 s): chi la calpesta è **lanciato di 5 U** in direzione di posa (alleati e nemici).
+- **Abilità 2 — Cavo d'Acciaio (CD 10 s):** collega un alleato entro 7 U per 3 s: entrambi +15% velocità; può **attirare l'alleato** a sé.
+- **Abilità 3 — Scudo a Molla (CD 11 s):** barriera di 2 U larga per 3 s che **spinge indietro di 2 U** chi la tocca (nessun danno).
+- **Punti di forza:** riposizionamento della squadra, anti-aggressione.
+- **Debolezze:** nessun danno diretto significativo.
+- **Counterplay:** non entrare nei trampolini; distruggere le strutture; ignorare il supporto e puntarlo.
+- **Complessità di implementazione Unity:** **Media-Alta** (lanci e collegamenti con alleati).
+
+### C.5 Lince — Cacciatore
+- **Categoria:** Ranged · **Ruolo:** Fighter · **Distanza:** media (4–9 U).
+- **Identità tattica:** **inseguitore** — traccia, intrappola, smaschera. È il contromisura dei personaggi furtivi.
+- **Punti di forza:** informazione, controllo mobile, vince contro mimetismo.
+- **Debolezze:** danno concentrato basso; richiede lettura del bersaglio.
+- **Schivata 🆕 — *Balzo Felino*:** balzo di 4,5 U che **supera ostacoli bassi**; atterraggio silenzioso (non rivela); nessuna invulnerabilità. Ricarica 6 s.
+
+#### C.5.1 Giavellotti 🆕
+- **Aspetto e descrizione:** fascio di giavellotti con punta d'osso e cinghia a tracolla.
+- **Identità tattica:** **lanci richiamabili** — gioca con i giavellotti conficcati a terra.
+- **Attacco base modificato:** lancio 10 PV, gittata 8 U, cadenza 0,7 s; il giavellotto **resta conficcato 4 s** (visibile).
+- **Abilità 1 — Lancio Doppio (CD 7 s):** due giavellotti paralleli (8 U): 10 PV ciascuno.
+- **Abilità 2 — Giavellotto Inchiodante (CD 9 s):** carica 0,5 s: 18 PV e **radice 0,8 s** se colpisce.
+- **Abilità 3 — Richiamo (CD 8 s):** tutti i giavellotti conficcati **tornano al Lince in linea retta**, 8 PV ciascuno ai bersagli lungo il percorso.
+- **Punti di forza:** zone create dai giavellotti, doppio colpo di andata e ritorno.
+- **Debolezze:** richiede piazzamento; pochi giavellotti disponibili.
+- **Counterplay:** muoversi fuori dalle linee; interrompere la fase di richiamo spezzando la posizione del Lince.
+- **Complessità di implementazione Unity:** **Media** (proiettili persistenti e richiamabili).
+
+#### C.5.2 Reti e Bolas 🆕
+- **Aspetto e descrizione:** reti di corda e bolas con sfere di piombo.
+- **Identità tattica:** **cattura e controllo** a media distanza.
+- **Attacco base modificato:** lancia bolas (7 U): 5 PV e **Rallentamento 20% per 1 s**.
+- **Abilità 1 — Rete Pesante (CD 10 s):** rete ad arco, atterra dopo 0,6 s in r 1,8 U: **radice 1,0 s**.
+- **Abilità 2 — Bolas Rotanti (CD 8 s):** linea di 6 U: **trascina il primo bersaglio di 2,5 U verso il Lince**, 8 PV.
+- **Abilità 3 — Occhio Felino (CD 11 s):** per 3 s **rivela tutti i nemici entro 8 U** (mimetismo incluso) e dà +20% velocità.
+- **Punti di forza:** contro assassini furtivi, controllo.
+- **Debolezze:** danno basso; abilità evitabili.
+- **Counterplay:** schivare la rete durante la caduta (0,6 s); non restare vicino alle linee.
+- **Complessità di implementazione Unity:** **Media**.
+
+#### C.5.3 Archetto da Tracciatore 🆕
+- **Aspetto e descrizione:** arco corto da caccia con frecce a punta luminosa.
+- **Identità tattica:** **tracciamento** — la squadra vede dove vanno i nemici.
+- **Attacco base modificato:** freccia 6 PV, gittata 9 U, cadenza 0,5 s, lascia **Traccia**: il bersaglio è visibile per 3 s e lascia impronte luminose.
+- **Abilità 1 — Freccia Tracciante (CD 8 s):** **Marchio 5 s**: bersaglio visibile attraverso muri e percorso evidenziato.
+- **Abilità 2 — Salva a Ventaglio (CD 8 s):** cono 60° (5 U), 4 frecce da 6 PV.
+- **Abilità 3 — Appostamento (CD 11 s):** 2 s fermo: +30% gittata, immune alle spinte.
+- **Punti di forza:** informazione di squadra, caccia agli evasivi.
+- **Debolezze:** fermo durante l'Appostamento.
+- **Counterplay:** rompere la linea di vista, sfruttare gli attimi fra le raffiche.
+- **Complessità di implementazione Unity:** **Bassa-Media**.
+
+### C.6 Tartaruga — Bastione
+- **Categoria:** Melee · **Ruolo:** Tank · **Distanza:** corta (1–3 U).
+- **Identità tattica:** **fortezza che cammina** — decide dove passa e dove no.
+- **Punti di forza:** difesa elevatissima, controllo di spazio, protezione degli alleati.
+- **Debolezze:** è la più lenta; poco danno; subisce molto da stati che la rallentano ancora.
+- **Schivata 🆕 — *Ritrazione*:** per 0,5 s si ritira nel guscio: **invulnerabile ma immobile e senza azioni**. Ricarica 10 s.
+
+#### C.6.1 Scudo-Guscio 🆕
+- **Aspetto e descrizione:** metà guscio fissata al braccio con bordo di ferro.
+- **Identità tattica:** **muro personale** — blocca e protegge.
+- **Attacco base modificato:** colpo di scudo 7 PV, portata 2 U, cadenza 0,7 s, spinta 0,6 U; durante l'attacco il guscio resta davanti (−30% danni frontali).
+- **Abilità 1 — Muro di Guscio (CD 11 s):** pianta una parete (3 U larga, 60 PV, 3 s) che blocca proiettili e movimento; lei si muove al 40%.
+- **Abilità 2 — Tana (CD 12 s):** 1,5 s di rifugio: −70% danni, immobile, **riflette 3 PV** agli attaccanti.
+- **Abilità 3 — Rotolamento (CD 10 s):** 1,2 s di corsa a guscio al 70% velocità: **spinge di lato** i nemici piccoli, immune alle spinte.
+- **Punti di forza:** protezione, avanzata sicura, copertura.
+- **Debolezze:** lenta; i muri si distruggono.
+- **Counterplay:** distruggere il muro; evitarla con mobilità; non attaccare durante la Tana (è inutile).
+- **Complessità di implementazione Unity:** **Media** (strutture con vita, riflesso).
+
+#### C.6.2 Lancia-Torre 🆕
+- **Aspetto e descrizione:** picca lunghissima con base pesante e stendardo.
+- **Identità tattica:** **negazione dello spazio** con portata enorme.
+- **Attacco base modificato:** affondo lungo (4 U), 9 PV, cadenza 0,9 s.
+- **Abilità 1 — Palizzata (CD 11 s):** tre picche emergono in linea (3 U) dopo 0,6 s; bloccano il movimento 4 s; chi tocca subisce 6 PV una volta.
+- **Abilità 2 — Parapetto (CD 10 s):** per 3 s assorbe i **proiettili frontali** (arco 4 U) a protezione degli alleati dietro; si muove al 30%.
+- **Abilità 3 — Sbarramento (CD 12 s):** zona r 4 U per 3 s attorno a lei: **Rallentamento 25%**.
+- **Punti di forza:** blocca accessi, protegge i ranged alleati.
+- **Debolezze:** danno basso; strutture distruggibili; molto lenta.
+- **Counterplay:** aggirare, colpire dall'alto/lato, abilità ad area.
+- **Complessità di implementazione Unity:** **Media**.
+
+#### C.6.3 Campana da Guerra 🆕
+- **Aspetto e descrizione:** grande campana di bronzo portata con catena e batacchio.
+- **Identità tattica:** **tank di supporto** — interrompe, rinfranca, protegge.
+- **Attacco base modificato:** colpo di campana 8 PV, portata 2 U, cadenza 0,8 s; **interrompe i lanci in corso** del bersaglio.
+- **Abilità 1 — Rintocco (CD 9 s):** onda r 3 U (preavviso 0,4 s): 5 PV e **interruzione** di canalizzazioni e preparazioni.
+- **Abilità 2 — Richiamo alle Armi (CD 11 s):** alleati r 5 U: +20% velocità per 2 s e **rimozione dei rallentamenti**.
+- **Abilità 3 — Campana di Guardia (CD 12 s):** installa una campana per 5 s: ogni 2 s dà agli alleati r 3 U uno **scudo da 12 PV** (3 impulsi).
+- **Punti di forza:** supporto in prima linea, antilanci.
+- **Debolezze:** nessun controllo duro; la campana è distruggibile.
+- **Counterplay:** distruggere la campana; evitare le abilità di canalizzazione quando è vicina.
+- **Complessità di implementazione Unity:** **Media**.
+
+### C.7 Pipistrello — Cantore Oscuro
+- **Categoria:** Mage · **Ruolo:** Support (offensivo) · **Distanza:** media (4–9 U).
+- **Identità tattica:** **disturbo, informazione e rubare vita** — rende la vita impossibile ai nemici invece di curare. (Distinto da Elefante, difensivo: vedi Parte D.5.)
+- **Punti di forza:** silenzio, rivelazione, drenaggio.
+- **Debolezze:** danno diretto basso; fragile; abilità a bersaglio vicino.
+- **Schivata 🆕 — *Volo Radente*:** volo di 4 U con 0,2 s di invulnerabilità; l'**eco** rivela i nemici entro 6 U per 1 s. Ricarica 7 s.
+
+#### C.7.1 Liuto Funebre 🆕
+- **Aspetto e descrizione:** liuto a forma di ala di pipistrello, corde nere.
+- **Identità tattica:** **zone sonore** — silenzia, rivela, rallenta.
+- **Attacco base modificato:** onda sonora a cono breve (4 U), 6 PV, **Rallentamento 15% per 1 s**, cadenza 0,7 s.
+- **Abilità 1 — Nota Stonata (CD 8 s):** cono 60° (5 U): 10 PV e **Silenzio 1,0 s**.
+- **Abilità 2 — Eco Rivelatore (CD 10 s):** impulso r 8 U: **rivela tutti** (mimetismo incluso) per 3 s.
+- **Abilità 3 — Ninna Nanna Funebre (CD 12 s):** zona r 3 U (fino a 7 U) per 2,5 s: Rallentamento 35%.
+- **Punti di forza:** contro assassini e incantatori.
+- **Debolezze:** danno basso; richiede posizione sicura.
+- **Counterplay:** uscire dai coni; abilità senza lancio; attaccarlo per primo.
+- **Complessità di implementazione Unity:** **Media**.
+
+#### C.7.2 Flauto Ipnotico 🆕
+- **Aspetto e descrizione:** flauto d'osso con note che fluttuano come fumo.
+- **Identità tattica:** **controllo di singolo bersaglio** — incanta, dissolve, fugge.
+- **Attacco base modificato:** tre note in ventaglio stretto (3 PV ciascuna, gittata 7 U, cadenza 0,8 s).
+- **Abilità 1 — Melodia Ipnotica (CD 10 s):** cast 0,8 s su un bersaglio entro 7 U: **incanto 0,8 s** (cammina verso di lui; si può comunque attaccare; **il danno ricevuto lo spezza**).
+- **Abilità 2 — Trillo Acuto (CD 9 s):** impulso r 3 U: 8 PV e **dissolve uno scudo** attivo.
+- **Abilità 3 — Fuga di Note (CD 10 s):** vola indietro di 4 U lasciando una zona r 2 U per 2 s con Rallentamento 25%.
+- **Punti di forza:** rompe gli scudi, ferma i caricatori.
+- **Debolezze:** incanto breve e spezzabile; danni bassi.
+- **Counterplay:** colpire l'incantato spezza l'effetto; evitare il cast da 0,8 s.
+- **Complessità di implementazione Unity:** **Media-Alta** (incanto con movimento forzato).
+
+#### C.7.3 Violino Spettrale 🆕
+- **Aspetto e descrizione:** violino traslucido con archetto di luce verde.
+- **Identità tattica:** **drenaggio e sostegno** — ruba vita e la passa.
+- **Attacco base modificato:** **fascio canalizzato** (tenendo premuto) di 5 U: 4 PV ogni 0,4 s, **cura il Pipistrello del 40% del danno inflitto**.
+- **Abilità 1 — Arcata Drenante (CD 9 s):** collega un bersaglio entro 6 U per 1,5 s: 15 PV totali e cura equivalente; si rompe oltre 7 U o senza linea di vista.
+- **Abilità 2 — Vibrato (CD 8 s):** cono 70° (5 U): 12 PV e Rallentamento 30% per 2 s.
+- **Abilità 3 — Danza Macabra (CD 12 s):** 3 s di **+10% furto di vita** per alleati entro 4 U.
+- **Punti di forza:** autosufficienza, sostegno di squadra.
+- **Debolezze:** deve restare vicino al bersaglio (collegamento).
+- **Counterplay:** rompere la linea di vista; distanziarsi oltre 7 U; interrompere con controllo.
+- **Complessità di implementazione Unity:** **Media**.
+
+### C.8 Tasso — Martello di Ferro
+- **Categoria:** Melee · **Ruolo:** Tank · **Distanza:** corta (1–4 U).
+- **Identità tattica:** **fabbro da guerra** — erige strutture di ferro e lega i nemici. Differenza da Mangusta: **strutture e controllo del campo**, non duello (Parte D.5).
+- **Punti di forza:** strutture, catene, resistenza.
+- **Debolezze:** lento, strutture distruggibili, poca mobilità.
+- **Schivata 🆕 — *Scavata*:** si infila nel terreno per 0,4 s (**non bersagliabile**) e riemerge entro 3 U, lasciando un piccolo cumulo (0,5 U). Ricarica 8 s.
+
+#### C.8.1 Martello da Forgia e Incudine 🆕
+- **Aspetto e descrizione:** martello da fabbro e incudine portatile sulla schiena.
+- **Identità tattica:** **strutture utili** — copertura, danno nel tempo, protezione.
+- **Attacco base modificato:** martellata 10 PV, arco 90°, cadenza 0,7 s.
+- **Abilità 1 — Incudine (CD 11 s):** posa un'incudine (60 PV, 6 s) che funge da copertura; **colpirla** con l'attacco base genera un'onda in linea (4 U): 12 PV.
+- **Abilità 2 — Ferro Rovente (CD 10 s):** per 4 s l'attacco base applica **Bruciatura 3 s** (non si somma).
+- **Abilità 3 — Armatura Forgiata (CD 12 s):** scudo da 35 PV per 4 s; chi lo colpisce in mischia subisce 4 PV di rimbalzo.
+- **Punti di forza:** copertura, danno nel tempo.
+- **Debolezze:** incudine statica.
+- **Counterplay:** distruggere l'incudine; non attaccare l'armatura in mischia.
+- **Complessità di implementazione Unity:** **Media** (strutture, onda dall'incudine).
+
+#### C.8.2 Tenaglie e Catene 🆕
+- **Aspetto e descrizione:** grandi tenaglie da forgia e catene tintinnanti.
+- **Identità tattica:** **cattura e controllo del posizionamento**.
+- **Attacco base modificato:** frustata di catena in linea (3,5 U), 7 PV, cadenza 0,6 s, attira di 0,5 U.
+- **Abilità 1 — Catena d'Ancoraggio (CD 10 s):** lega un bersaglio a un punto: non può allontanarsi oltre 4 U per 2,5 s (si può spezzare con distanza e danno).
+- **Abilità 2 — Presa di Tenaglia (CD 9 s):** afferra un bersaglio entro 2,5 U (preavviso 0,4 s) e lo **lancia 3 U dietro di sé**: 12 PV.
+- **Abilità 3 — Cintura di Catene (CD 11 s):** catene rotanti r 3 U per 2 s: **bloccano proiettili** e infliggono 5 PV.
+- **Punti di forza:** isola un bersaglio dal gruppo, difesa anti-proiettili.
+- **Debolezze:** abilità a corto raggio; la presa è leggibile.
+- **Counterplay:** schivare la presa; spezzare l'ancoraggio; aggirare.
+- **Complessità di implementazione Unity:** **Media**.
+
+#### C.8.3 Piccone Minatore 🆕
+- **Aspetto e descrizione:** piccone di ferro con lanterna appesa.
+- **Identità tattica:** **scavo e terreno** — anti-trappole e creazione di crateri.
+- **Attacco base modificato:** picconata 9 PV, cadenza 0,7 s; **distrugge istantaneamente trappole, mine, illusioni e strutture leggere nemiche**.
+- **Abilità 1 — Spuntone di Roccia (CD 9 s):** linea di 6 U (preavviso 0,7 s): 18 PV e **sollevamento 0,6 s**.
+- **Abilità 2 — Crollo (CD 11 s):** zona r 2,5 U fino a 5 U (preavviso 1,0 s): 16 PV e macerie con Rallentamento 30% per 3 s.
+- **Abilità 3 — Puntello (CD 10 s):** innalza un muro di sostegno (2 U larghezza, 50 PV, 5 s).
+- **Punti di forza:** contro Riccio, Cinghiale, Camaleonte; terreno.
+- **Debolezze:** nessun controllo duro; lento.
+- **Counterplay:** muoversi fuori dalle linee; distruggere il muro; usare abilità senza trappole.
+- **Complessità di implementazione Unity:** **Media**.
+
