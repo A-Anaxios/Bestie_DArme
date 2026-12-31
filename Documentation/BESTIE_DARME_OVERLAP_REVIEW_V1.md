@@ -1,6 +1,8 @@
 # BESTIE D'ARME — Revisione completa delle sovrapposizioni (V1)
 
-**Stato:** revisione **prima di qualunque implementazione**. **Nessuna proposta di questo documento è stata applicata**: ogni correzione (R1–R17) attende la tua approvazione. Nessun codice, v30, v31, `main` o release toccati.
+**Aggiornamento 30/12/2026:** **tutte le correzioni R1–R17 sono state approvate** (R17: la Planata del Gufo resta) e **applicate nella V3** del design (`BESTIE_DARME_WEAPON_DESIGN_V3.md`). Terzo colpo della combo: solo estetica. Ruoli: 4, con sottocategoria Ranged/Melee/Mage.
+
+**Stato originale (29/12):** revisione prima di qualunque implementazione; nessun codice, v30, v31, `main` o release toccati.
 
 Riferimento: `BESTIE_DARME_WEAPON_DESIGN_V2.md` (stesso branch `docs/weapon-design-v2`), con le tue decisioni del 29/12/2026 già applicate.
 
