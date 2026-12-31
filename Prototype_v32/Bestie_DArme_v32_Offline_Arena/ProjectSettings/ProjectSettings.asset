@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u! PlayerSettings
+PlayerSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 26
+  productGUID: 2f9f8c13a4a74a28b8f127d4b8b27027
+  AndroidBundleVersionCode: 1
+  AndroidMinSdkVersion: 23
+  AndroidTargetSdkVersion: 35
+  defaultScreenOrientation: 3
+  companyName: Bestie D'Arme Studio
+  productName: Bestie D'Arme - Offline Arena
+  applicationIdentifier:
+    Android: com.bestiedarme.offlinearena
+    Standalone: com.bestiedarme.offlinearena
+  scriptingBackend:
+    Android: 1
+  apiCompatibilityLevelPerPlatform:
+    Android: 6
+  activeInputHandler: 0
+  defaultIsNativeResolution: 1
+  runInBackground: 1
