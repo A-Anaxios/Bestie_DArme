@@ -25,6 +25,7 @@ public static class BestieSelfTest
         Run("traduzioni", TestLocalization);
         Run("salvataggi", TestPersistence);
         Run("logica", TestLogic);
+        Run("combo", TestCombo);
         Run("armi e abilita'", TestWeapons);
         Run("cast", TestCast);
         Run("puntamento", TestTargeting);
@@ -70,8 +71,8 @@ public static class BestieSelfTest
         Check("3 abilita' valide per personaggio", abil);
 
         BestieCharacter orso = BestieDatabase.GetCharacter("orso");
-        Check("combo Orso 20/25/35", Mathf.Approximately(orso.ComboDamage(0), 20f) && Mathf.Approximately(orso.ComboDamage(1), 25f) && Mathf.Approximately(orso.ComboDamage(2), 35f));
-        Check("terzo colpo con portata maggiore", orso.Range[2] > orso.Range[0]);
+        Check("combo Orso piatta 20/20/20", Mathf.Approximately(orso.ComboDamage(0), 20f) && Mathf.Approximately(orso.ComboDamage(1), 20f) && Mathf.Approximately(orso.ComboDamage(2), 20f));
+        Check("i tre colpi hanno la stessa portata", Mathf.Approximately(orso.Range[2], orso.Range[0]) && Mathf.Approximately(orso.Range[1], orso.Range[0]));
 
         Check("4 mappe", BestieDatabase.Maps.Length == 4);
         Check("prima mappa completa", BestieDatabase.Maps[0].Complete);
@@ -342,6 +343,26 @@ public static class BestieSelfTest
         Check("cono: dentro l'angolo e la portata", BestieAbilityTargeting.InCone(o, fwd, 4f, 90f, new Vector3(0f, 0f, 3f)));
         Check("cono: fuori dall'angolo", !BestieAbilityTargeting.InCone(o, fwd, 4f, 90f, new Vector3(3f, 0f, 0.5f)));
         Check("cono: oltre la portata", !BestieAbilityTargeting.InCone(o, fwd, 4f, 90f, new Vector3(0f, 0f, 5f)));
+    }
+
+    // ------------------------------------------------------------------ combo: tre colpi identici, terzo colpo solo estetico
+    private static void TestCombo()
+    {
+        bool flat = true, same = true;
+        foreach (BestieCharacter c in BestieDatabase.Characters)
+        {
+            flat &= Mathf.Approximately(c.ComboDamage(0), c.BaseDamage) && Mathf.Approximately(c.ComboDamage(1), c.BaseDamage) && Mathf.Approximately(c.ComboDamage(2), c.BaseDamage);
+            same &= Mathf.Approximately(c.Range[0], c.Range[1]) && Mathf.Approximately(c.Range[1], c.Range[2])
+                 && Mathf.Approximately(c.Lockout[0], c.Lockout[1]) && Mathf.Approximately(c.Lockout[1], c.Lockout[2])
+                 && Mathf.Approximately(c.MinDot[0], c.MinDot[1]) && Mathf.Approximately(c.MinDot[1], c.MinDot[2]);
+        }
+        Check("combo: i tre colpi infliggono lo stesso danno (nessun moltiplicatore), per tutti i personaggi", flat);
+        Check("combo: stessa portata, angolo e recupero nei tre colpi (terzo colpo solo estetico)", same);
+        Check("combo: nessun campo ComboMult in BestieCharacter", typeof(BestieCharacter).GetField("ComboMult") == null);
+        bool noRef = true;
+        foreach (string file in Directory.GetFiles("Assets/Scripts", "*.cs"))
+            if (File.ReadAllText(file).Contains("ComboMult")) noRef = false;
+        Check("combo: nessun riferimento a ComboMult nel codice di gioco", noRef);
     }
 
     // ------------------------------------------------------------------ logica

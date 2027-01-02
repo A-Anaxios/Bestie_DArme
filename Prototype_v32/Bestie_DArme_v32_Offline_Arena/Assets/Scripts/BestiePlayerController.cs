@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Controllo del giocatore: combo a 3 colpi (20/25/35 x moltiplicatore del personaggio), 3 abilita' dal database,
+// Controllo del giocatore: combo a 3 colpi con lo stesso danno (il terzo colpo e' solo estetico), abilita' con puntamento e cast, schivata.
 // schivata con scatto e invulnerabilita'. Funziona con qualunque personaggio (mischia ad arco o attacco a linea).
 public class BestiePlayerController : MonoBehaviour
 {
@@ -12,7 +12,6 @@ public class BestiePlayerController : MonoBehaviour
     private const float DodgeInvulnerability = 0.55f;
     private const float DashDuration = 0.12f;
     private const float DashSpeed = 18f;
-    private const float FinisherKnockback = 7f;
 
     private static readonly Color SlashLight = new Color(0.85f, 0.95f, 1f);
     private static readonly Color SlashMid = new Color(0.55f, 0.85f, 1f);
@@ -246,18 +245,17 @@ public class BestiePlayerController : MonoBehaviour
             if (dist > range) continue;
             Vector3 dir = dist > 0.01f ? d / dist : fwd;
             if (dist > 0.01f && Vector3.Dot(dir, fwd) < def.MinDot[step]) continue;
-            if (HitTarget(b, dmg, dir, step == 2 ? FinisherKnockback : 0f, step == 2)) hits++;
+            if (HitTarget(b, dmg, dir, 0f, step == 2)) hits++;
         }
         return hits;
     }
 
-    // Distanza: i primi due colpi colpiscono il nemico piu' vicino sulla linea, il terzo li attraversa tutti.
+    // Distanza: ogni colpo colpisce il nemico piu' vicino sulla linea; il terzo colpo ha solo effetti estetici (nessuna perforazione).
     private int ApplyLineHits(Vector3 pos, Vector3 fwd, int step)
     {
         float range = def.Range[step] + weapon.RangeBonus;
         float halfW = def.AttackWidth * 0.5f + HitRadius;
         float dmg = def.ComboDamage(step) * weapon.DamageMult;
-        bool pierce = step == 2;
         Vector3 side = new Vector3(fwd.z, 0f, -fwd.x);
         BestieActor nearest = null;
         float nearestF = float.MaxValue;
@@ -271,10 +269,9 @@ public class BestiePlayerController : MonoBehaviour
             float f = Vector3.Dot(d, fwd);
             if (f < -0.3f || f > range + HitRadius) continue;
             if (Mathf.Abs(Vector3.Dot(d, side)) > halfW) continue;
-            if (pierce) { if (HitTarget(b, dmg, fwd, FinisherKnockback * 0.5f, true)) hits++; }
-            else if (f < nearestF) { nearestF = f; nearest = b; }
+            if (f < nearestF) { nearestF = f; nearest = b; }
         }
-        if (!pierce && nearest != null && HitTarget(nearest, dmg, fwd, 0f, false)) hits++;
+        if (nearest != null && HitTarget(nearest, dmg, fwd, 0f, step == 2)) hits++;
         return hits;
     }
 

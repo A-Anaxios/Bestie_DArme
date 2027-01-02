@@ -37,8 +37,8 @@ public class BestieCharacter
     public BestieAbility[] Abilities;
     public Color[] SkinColors;                      // colore principale delle 3 skin
     public string ModelResource;                    // percorso Resources del futuro modello (prefab FBX), es. Characters/orso
-    public static readonly float[] ComboMult = { 1f, 1.25f, 1.75f };
-    public float ComboDamage(int step) { return BaseDamage * ComboMult[step]; }
+    // Danno piatto: i tre colpi della combo infliggono lo stesso danno (nessun moltiplicatore, decisione 29-30/12/2026).
+    public float ComboDamage(int step) { return BaseDamage; }
 }
 
 public class BestieMap
@@ -99,7 +99,7 @@ public static class BestieDatabase
             {
                 Id = "orso", NameKey = "ch_orso_n", DescKey = "ch_orso_d", RoleKey = "ch_orso_r", StrengthKey = "ch_orso_s", WeaknessKey = "ch_orso_w",
                 MaxHealth = 130f, Speed = 3.9f, BaseDamage = 20f, Shape = BestieAttackShape.Arc,
-                Range = new[] { 2.6f, 2.6f, 3.6f }, Lockout = new[] { 0.38f, 0.42f, 0.70f }, MinDot = new[] { 0.35f, 0.35f, -0.25f },
+                Range = new[] { 2.6f, 2.6f, 2.6f }, Lockout = new[] { 0.38f, 0.38f, 0.38f }, MinDot = new[] { 0.35f, 0.35f, 0.35f },
                 SkinColors = Skins(0.55f, 0.29f, 0.16f, 0.22f, 0.24f, 0.34f, 0.76f, 0.60f, 0.20f), ModelResource = "Characters/orso",
                 Abilities = BestieWeaponDatabase.DefaultAbilities("orso")
             },
@@ -107,7 +107,7 @@ public static class BestieDatabase
             {
                 Id = "lupo", NameKey = "ch_lupo_n", DescKey = "ch_lupo_d", RoleKey = "ch_lupo_r", StrengthKey = "ch_lupo_s", WeaknessKey = "ch_lupo_w",
                 MaxHealth = 80f, Speed = 4.6f, BaseDamage = 14f, Shape = BestieAttackShape.Line, AttackWidth = 0.9f,
-                Range = new[] { 7f, 7f, 8f }, Lockout = new[] { 0.34f, 0.36f, 0.60f }, MinDot = new[] { 0f, 0f, 0f },
+                Range = new[] { 7f, 7f, 7f }, Lockout = new[] { 0.34f, 0.34f, 0.34f }, MinDot = new[] { 0f, 0f, 0f },
                 SkinColors = Skins(0.50f, 0.52f, 0.56f, 0.18f, 0.20f, 0.26f, 0.85f, 0.88f, 0.92f), ModelResource = "Characters/lupo",
                 Abilities = BestieWeaponDatabase.DefaultAbilities("lupo")
             },
@@ -115,7 +115,7 @@ public static class BestieDatabase
             {
                 Id = "cervo", NameKey = "ch_cervo_n", DescKey = "ch_cervo_d", RoleKey = "ch_cervo_r", StrengthKey = "ch_cervo_s", WeaknessKey = "ch_cervo_w",
                 MaxHealth = 110f, Speed = 4.1f, BaseDamage = 18f, Shape = BestieAttackShape.Arc,
-                Range = new[] { 2.9f, 2.9f, 3.8f }, Lockout = new[] { 0.40f, 0.44f, 0.72f }, MinDot = new[] { 0.40f, 0.40f, -0.10f },
+                Range = new[] { 2.9f, 2.9f, 2.9f }, Lockout = new[] { 0.40f, 0.40f, 0.40f }, MinDot = new[] { 0.40f, 0.40f, 0.40f },
                 SkinColors = Skins(0.70f, 0.52f, 0.30f, 0.90f, 0.88f, 0.82f, 0.25f, 0.45f, 0.28f), ModelResource = "Characters/cervo",
                 Abilities = BestieWeaponDatabase.DefaultAbilities("cervo")
             },
@@ -123,7 +123,7 @@ public static class BestieDatabase
             {
                 Id = "volpe", NameKey = "ch_volpe_n", DescKey = "ch_volpe_d", RoleKey = "ch_volpe_r", StrengthKey = "ch_volpe_s", WeaknessKey = "ch_volpe_w",
                 MaxHealth = 75f, Speed = 5.2f, BaseDamage = 16f, Shape = BestieAttackShape.Arc,
-                Range = new[] { 2.4f, 2.4f, 3.2f }, Lockout = new[] { 0.30f, 0.32f, 0.55f }, MinDot = new[] { 0.30f, 0.30f, -0.30f },
+                Range = new[] { 2.4f, 2.4f, 2.4f }, Lockout = new[] { 0.30f, 0.30f, 0.30f }, MinDot = new[] { 0.30f, 0.30f, 0.30f },
                 SkinColors = Skins(0.90f, 0.45f, 0.15f, 0.60f, 0.60f, 0.62f, 0.70f, 0.12f, 0.15f), ModelResource = "Characters/volpe",
                 Abilities = BestieWeaponDatabase.DefaultAbilities("volpe")
             },
@@ -131,7 +131,7 @@ public static class BestieDatabase
             {
                 Id = "gufo", NameKey = "ch_gufo_n", DescKey = "ch_gufo_d", RoleKey = "ch_gufo_r", StrengthKey = "ch_gufo_s", WeaknessKey = "ch_gufo_w",
                 MaxHealth = 70f, Speed = 4.3f, BaseDamage = 13f, Shape = BestieAttackShape.Line, AttackWidth = 1f,
-                Range = new[] { 6f, 6f, 7f }, Lockout = new[] { 0.40f, 0.42f, 0.70f }, MinDot = new[] { 0f, 0f, 0f },
+                Range = new[] { 6f, 6f, 6f }, Lockout = new[] { 0.40f, 0.40f, 0.40f }, MinDot = new[] { 0f, 0f, 0f },
                 SkinColors = Skins(0.50f, 0.42f, 0.33f, 0.40f, 0.25f, 0.60f, 0.90f, 0.90f, 0.95f), ModelResource = "Characters/gufo",
                 Abilities = BestieWeaponDatabase.DefaultAbilities("gufo")
             }
